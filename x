@@ -32,6 +32,7 @@ PLE harness workspace
   ./x figures             regenerate docs/writeup/figures/*
   ./x label <task> <run> <label> [--note "..."]
   ./x tag <run> <tag>     name an experiment
+  ./x trace <task> <run>  where that task's trajectory and final message live
   ./x wc                  writeup word count against the 2,000 cap
 
 Task ids: grep '^- id:' ple/eval/dev_set.yaml
@@ -48,6 +49,7 @@ case "${1:-}" in
   label)    shift; $LEDGER label "$@" ;;
   tag)      shift; $LEDGER tag "$@" ;;
   note)     shift; $LEDGER note "$@" ;;
+  trace)    shift; $LEDGER trace "$@" ;;
 
   wc)
     $PY - <<'EOF'

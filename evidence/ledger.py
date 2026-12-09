@@ -686,6 +686,32 @@ def status() -> int:
   return 0 if ready else 1
 
 
+def trace(run_id: str, task: str) -> int:
+  """Prints where a task's trajectory lives: for writing the reasoning section."""
+  run_dir = RUNS / run_id
+  if not run_dir.is_dir():
+    print(f"no run directory {run_dir}", file=sys.stderr)
+    return 1
+  trials = sorted(run_dir.glob(f"attempt*/jobs/dev/{task}__*"))
+  print(f"task:  {task}")
+  print(f"run:   {run_id}")
+  print(f"final: {HARNESS / 'artifacts' / task / 'final_message.md'}")
+  print(f"traj:  {HARNESS / 'artifacts' / task / 'trajectory.json'}")
+  if not trials:
+    print(f"\nno trial directory under {run_dir}/attempt*/jobs/dev/ — was the "
+          "task run in this run?")
+    return 1
+  print("\ntrials:")
+  for t in trials:
+    print(f"  {t}")
+    for sub in ("agent", "verifier"):
+      d = t / sub
+      if d.is_dir():
+        files = sorted(p.name for p in d.iterdir() if p.is_file())[:8]
+        print(f"    {sub}/: {', '.join(files)}")
+  return 0
+
+
 # --------------------------------------------------------------------- main
 def main(argv: Optional[List[str]] = None) -> int:
   ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -711,6 +737,10 @@ def main(argv: Optional[List[str]] = None) -> int:
   p.add_argument("label")
   p.add_argument("--note", default="")
 
+  p = sub.add_parser("trace", help="show where a task's trajectory and final message live")
+  p.add_argument("task")
+  p.add_argument("run_id")
+
   p = sub.add_parser("report", help="write docs/writeup/figures/*")
   p.add_argument("--out", help=argparse.SUPPRESS)
 
@@ -735,6 +765,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     return annotate_run(args.run_id, "note", args.text)
   if args.cmd == "label":
     return label(args.task, args.run_id, args.label, args.note)
+  if args.cmd == "trace":
+    return trace(run_id=args.run_id, task=args.task)
   if args.cmd == "report":
     return write_reports()
   if args.cmd == "status":
