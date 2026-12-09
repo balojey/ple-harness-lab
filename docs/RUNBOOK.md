@@ -1,0 +1,211 @@
+# RUNBOOK
+
+Every command we use, in the order we use it. Run from the workspace root
+(`/home/hp/hackathons/kaggle`) unless a step says otherwise.
+
+---
+
+## 0. What is missing on this machine right now
+
+`./evidence/ledger.py status` is the live answer. At setup time it reports:
+
+```
+❌ docker on PATH    ❌ uv on PATH
+⚠  HF_TOKEN          ⚠  MODEL_PROXY_URL
+```
+
+Nothing can run the dev set until Docker and uv exist. Both are one-time
+installs:
+
+```bash
+# uv (user-level, no root)
+curl -LsSf https://astral.sh/uv/install.sh | sh
+exec $SHELL            # or: source ~/.local/bin/env
+
+# Docker Engine (needs root; follow the official repo steps for your distro)
+# https://docs.docker.com/engine/install/
+docker run --rm hello-world
+
+# Harbor, pinned to the version the kit expects
+uv tool install harbor==0.20.0 --with websockets
+```
+
+Sanity check the wiring:
+
+```bash
+python3 --version     # 3.9 is fine for the ledger; the kit runs its own 3.12 via uv
+uv --version && docker --version
+```
+
+The ledger intentionally uses only the standard library, so it keeps working
+whatever Python the kit pulls.
+
+---
+
+## 1. Dev-set dataset (once)
+
+The 29 dev tasks live in a **gated** Hugging Face dataset.
+
+1. Sign in and accept the terms: <https://huggingface.co/datasets/google/physical-engineerings-last-exam>
+2. Create a read token: <https://huggingface.co/settings/tokens>
+3. `export HF_TOKEN=hf_...` (shell or `--env-file`, never in a repo)
+
+`eval/run.py` downloads the latest dataset commit into `~/.cache/plebench/tasks`
+and records that commit in `results.json`, so a later `--regrade` uses the same
+tasks.
+
+---
+
+## 2. Local model proxy (once per session)
+
+`google-cloud/*` models are served by a LiteLLM proxy backed by **your** Vertex
+AI project for local runs. In evaluation Google supplies the key; locally you pay.
+
+```bash
+gcloud auth application-default login
+export VERTEXAI_PROJECT=<your-gcp-project>
+export MODEL_PROXY_KEY=$(openssl rand -hex 24)
+kit/model_proxy/start.sh &            # serves google-cloud models on :4000
+export MODEL_PROXY_URL=http://localhost:4000
+```
+
+Prefer a file over exports:
+
+```bash
+cat > ~/ple.env <<'EOF'
+HF_TOKEN=hf_...
+VERTEXAI_PROJECT=my-project
+MODEL_PROXY_KEY=...
+MODEL_PROXY_URL=http://localhost:4000
+EOF
+# then add --env-file ~/ple.env to kit/eval commands
+```
+
+Two gotchas the kit documents, both real:
+
+- The proxy must listen on `0.0.0.0` (not `127.0.0.1`) for verifier containers
+  to reach the judge on Linux.
+- A `google-cloud` entry's key works only for its declared model at evaluation
+  time, but your local proxy serves all eleven. Do not read cross-model success
+  locally as proof it works in Stage 2.
+
+---
+
+## 3. Check the entry
+
+```bash
+uv run python -m kit check harness            # builds, serves, smoke + MCP test
+uv run python -m kit validate harness         # submission.yaml only, no Docker
+uv run python -m kit artifacts harness        # artifacts/ rules only
+```
+
+`kit check` ends with `ready to submit` only when the entry is committed, the
+artifacts are valid and the model is a `google-cloud/<id>`. Logs land in
+`~/.cache/plebench/<name>/`.
+
+Fast iteration when only the harness code changed:
+
+```bash
+uv run python -m kit check harness --no-smoke
+```
+
+---
+
+## 4. Iterate on one task
+
+```bash
+uv run python eval/run.py harness --tasks wind-diaphragm-shear
+```
+
+That writes `ple/runs/harness-<timestamp>/` and refreshes only that task's folder
+in `harness/artifacts/`. Use a fixed subset of ~8 tasks for the daily loop (one
+or two per discipline) and the full set every few experiments.
+
+Judge-graded tasks need a judge endpoint; the proxy is used by default:
+
+```bash
+export JUDGE_MODEL=claude-opus-5-5        # optional
+# or point at any OpenAI-compatible judge:
+export JUDGE_BASE_URL=... JUDGE_API_KEY=...
+```
+
+---
+
+## 5. Full dev-set run (the expensive one)
+
+```bash
+uv run python eval/run.py harness
+./evidence/ledger.py ingest --all
+./evidence/ledger.py tag harness-<timestamp> "+short-name-of-the-change"
+./evidence/ledger.py note harness-<timestamp> "hypothesis: ..."
+./evidence/ledger.py report
+```
+
+Then commit harness + artifacts together, in `harness/`:
+
+```bash
+git -C harness add -A
+git -C harness commit -m "dev run: <what changed>"
+git -C harness rev-parse HEAD      # this SHA goes in the writeup
+```
+
+Regrade without re-running the harness (judge was down, etc.):
+
+```bash
+uv run python eval/run.py --regrade ple/runs/harness-<timestamp>
+uv run python eval/run.py --artifacts harness
+```
+
+---
+
+## 6. Label failures
+
+Diagnose while the trace is fresh. Traces are in
+`ple/runs/<run>/attempt*/jobs/dev/<task>__*/agent/` and in
+`harness/artifacts/<task>/trajectory.json`.
+
+```bash
+./evidence/ledger.py label wind-diaphragm-shear harness-20261201-101500 \
+    code_clause_wrong --note "used ASCE 7-16 §12.10.1 instead of the 7-22 table"
+```
+
+Valid labels are the eight in `evidence/taxonomy.json`; the tool refuses anything
+else on purpose. `./evidence/ledger.py status` lists what is still unlabelled.
+
+---
+
+## 7. Figures and readiness
+
+```bash
+./evidence/ledger.py report     # scoreboard, score-vs-cost, failures, cross-model
+./evidence/ledger.py status     # rubric checklist + single next action
+```
+
+All four reports regenerate from `evidence/data/*.csv`; nothing is hand-typed.
+Fill `evidence/prices.json` before quoting costs — the ledger prints `—` rather
+than inventing a number.
+
+---
+
+## 8. Submission checklist
+
+1. `kit check harness` → `ready to submit`
+2. Full dev run with the final `model_api`, committed, clean tree
+3. `ledger.py status` → no dirty runs, cross-model table filled
+4. Writeup: ≤2,000 words, 5 rubric sections, 3 figures, 40-char SHA at the top
+5. GitHub: repo public (or PLE-submission app installed), `artifacts/` committed
+   as an unpacked folder, no LFS, under 512 MiB / 10,000 files
+6. Kaggle → Writeups → New Writeup → attach repo + SHA → Submit
+
+---
+
+## 9. Known failure modes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `Harbor is not installed` | wrong env | `uv tool install harbor==0.20.0 --with websockets` |
+| judge unreachable from verifier | proxy bound to loopback | bind `0.0.0.0`, or use the bridge gateway |
+| `ContextWindowExceededError` | harness feeds whole files | add compaction / tool-output truncation; label `budget_exhausted` |
+| task scores 0 with `ended: ok` | wrong deliverable path or empty file | read the task's `deliverables` in `eval/dev_set.yaml`; label `premature_done` |
+| artifacts rejected | edited by hand, LFS, or `.gitignore`d | regenerate with `eval/run.py`, `git add -f artifacts` |
+| score not reproducible | run from a dirty tree | commit first, then run |

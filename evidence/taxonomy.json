@@ -1,0 +1,54 @@
+{
+  "_readme": {
+    "purpose": "The failure labels for the writeup's 'insight & failure analysis' criterion (25 points). Frozen at eight: if a failure fits none of these, that is a finding about the taxonomy, not a reason to add a ninth label mid-competition.",
+    "how": "./evidence/ledger.py label TASK RUN LABEL --note 'what you saw in the trace'",
+    "rules": [
+      "Label at the moment you diagnose it, not in week 6.",
+      "One label per failed task; put nuance in --note.",
+      "A label is a diagnosis, not an excuse: 'tool_misuse' is only correct if you can name the call that went wrong.",
+      "The 'group' field is what makes the writeup insight: 'most failures are process, not knowledge' is a sentence you can only write if you grouped them."
+    ]
+  },
+  "labels": {
+    "drawing_callout_misread": {
+      "group": "perception",
+      "means": "Got the drawing, schedule, or callout wrong",
+      "hint": "Wrong grid line, reversed dimension, missed a note, read a detail from the wrong sheet. Cite the sheet and the callout in the note."
+    },
+    "code_clause_wrong": {
+      "group": "domain",
+      "means": "Applied the wrong code clause, table, or edition",
+      "hint": "Right method, wrong reference. Note the clause it used and the one it should have used."
+    },
+    "unit_or_scale_error": {
+      "group": "numeracy",
+      "means": "Right method, wrong units or scale",
+      "hint": "mm vs in, kN vs kip, kPa vs psi, per-metre vs per-foot, 1:100 vs full size."
+    },
+    "arithmetic_error": {
+      "group": "numeracy",
+      "means": "Setup correct, arithmetic or algebra wrong",
+      "hint": "Off by a transcription slip, a summed column, a swapped term. If the method was also wrong, use the method label instead."
+    },
+    "tool_misuse": {
+      "group": "process",
+      "means": "Used a tool wrong, or did not use one that was provided",
+      "hint": "Python library misused, MCP tool ignored, solver run with bad inputs, wrote to the wrong path. Name the call in the note."
+    },
+    "premature_done": {
+      "group": "process",
+      "means": "Declared done before verifying the deliverable",
+      "hint": "Wrong output path, empty file, placeholder text, skipped the final check, never re-read the ask."
+    },
+    "scope_miss": {
+      "group": "process",
+      "means": "Did part of the ask and not the rest",
+      "hint": "Missed a sub-question, a second building pad, a second memo recipient, or an appendix the grader reads."
+    },
+    "budget_exhausted": {
+      "group": "process",
+      "means": "Ran out of context window, tokens, or the six hours",
+      "hint": "Context overflow, runaway loop, timeout with no done frame. A task that never finishes scores 0.0, same as a wrong answer, and costs the most."
+    }
+  }
+}

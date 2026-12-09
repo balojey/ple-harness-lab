@@ -1,0 +1,25 @@
+# nested git repos — each is its own project with its own history
+/ple/
+/harness/
+
+# secrets
+.env
+*.env
+!*.env.example
+
+# python / node
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# raw run output is large; the derived CSVs in evidence/data/ are the record
+/evidence/data/*.tmp

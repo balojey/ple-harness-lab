@@ -1,0 +1,19 @@
+{
+  "_note": {
+    "what": "USD per 1,000,000 tokens. The ledger refuses to compute a cost for a model with any field null, so a made-up number cannot leak into the writeup.",
+    "source": "https://cloud.google.com/model-garden/pricing and https://cloud.google.com/model-garden/partner-models/pricing",
+    "fill": "Fill input/cache/output the day you first run the dev set. 'cache' is the cached-input read rate; if the price sheet quotes a cache write rate separately, use the read rate and note the difference in docs/DECISIONS.md.",
+    "why": "Stage 2 ranks on a score-vs-cost Pareto frontier, and the efficiency criterion is 20 points. Without prices, the ledger falls back to tokens as the budget axis, which is weaker evidence."
+  },
+  "google-cloud/gemini-4-carbon": {"input": null, "cache": null, "output": null},
+  "google-cloud/gemini-4-neon": {"input": null, "cache": null, "output": null},
+  "google-cloud/gemini-4-hydrogen": {"input": null, "cache": null, "output": null},
+  "google-cloud/gemini-4-argon": {"input": null, "cache": null, "output": null},
+  "google-cloud/gemini-3.8-flash": {"input": null, "cache": null, "output": null},
+  "google-cloud/gemini-3.1-pro-preview": {"input": null, "cache": null, "output": null},
+  "google-cloud/claude-opus-5-5": {"input": null, "cache": null, "output": null},
+  "google-cloud/gpt-oss-120b": {"input": null, "cache": null, "output": null},
+  "google-cloud/glm-5.2": {"input": null, "cache": null, "output": null},
+  "google-cloud/gemma-4-26b": {"input": null, "cache": null, "output": null},
+  "google-cloud/llama-4-maverick": {"input": null, "cache": null, "output": null}
+}

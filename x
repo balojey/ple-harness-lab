@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+# Workspace control: one interface, no make required.
+#
+#   ./x            list commands
+#   ./x status     rubric readiness + the single next action
+set -euo pipefail
+cd "$(dirname "$0")"
+
+PY=${PY:-python3}
+PLE=ple
+ENTRY=harness
+LEDGER="$PY evidence/ledger.py"
+
+die() { printf '%s\n' "$*" >&2; exit 2; }
+
+need() {
+  command -v "$1" >/dev/null 2>&1 || die "missing: $1 — see docs/RUNBOOK.md §0"
+}
+
+usage() {
+  cat <<'EOF'
+PLE harness workspace
+
+  ./x status              rubric readiness + the single next action
+  ./x check               kit check: build + smoke-test the entry (needs Docker)
+  ./x validate            submission.yaml only (no Docker)
+  ./x task <task-id>      run one dev task
+  ./x dev                 run all 29 dev tasks, export artifacts/ (hours), ingest
+  ./x regrade <run-dir>   re-grade a finished run without re-running the harness
+  ./x ingest              ledger every run in ple/runs/
+  ./x baseline            import the template's committed artifacts as tpl-baseline
+  ./x figures             regenerate docs/writeup/figures/*
+  ./x label <task> <run> <label> [--note "..."]
+  ./x tag <run> <tag>     name an experiment
+  ./x wc                  writeup word count against the 2,000 cap
+
+Task ids: grep '^- id:' ple/eval/dev_set.yaml
+EOF
+}
+
+case "${1:-}" in
+  ""|-h|--help|help) usage ;;
+
+  status)   $LEDGER status ;;
+  baseline) $LEDGER baseline ;;
+  ingest)   $LEDGER ingest --all ;;
+  figures|report) $LEDGER report ;;
+  label)    shift; $LEDGER label "$@" ;;
+  tag)      shift; $LEDGER tag "$@" ;;
+  note)     shift; $LEDGER note "$@" ;;
+
+  wc)
+    $PY - <<'EOF'
+import pathlib, re
+t = pathlib.Path("docs/writeup/WRITEUP.md").read_text()
+t = re.sub(r"<!--.*?-->", " ", t, flags=re.S)
+t = re.sub(r"^#.*$", " ", t, flags=re.M)
+n = len(t.split())
+print(f"{n} words / 2000 ({'ok' if n <= 2000 else 'OVER'})")
+EOF
+    ;;
+
+  validate)
+    need uv
+    ( cd "$PLE" && uv run python -m kit validate "../$ENTRY" ) ;;
+
+  check)
+    need uv; need docker
+    ( cd "$PLE" && uv run python -m kit check "../$ENTRY" ) ;;
+
+  task)
+    [ $# -ge 2 ] || die "usage: ./x task <task-id>"
+    need uv; need docker
+    ( cd "$PLE" && uv run python eval/run.py "../$ENTRY" --tasks "$2" )
+    $LEDGER ingest --all ;;
+
+  dev)
+    need uv; need docker
+    echo "full dev set: 29 tasks, up to 6 h each. Commit the harness first."
+    ( cd "$PLE" && uv run python eval/run.py "../$ENTRY" )
+    $LEDGER ingest --all
+    $LEDGER report ;;
+
+  regrade)
+    [ $# -ge 2 ] || die "usage: ./x regrade ple/runs/<run-id>"
+    need uv; need docker
+    ( cd "$PLE" && uv run python eval/run.py --regrade "$2" )
+    $LEDGER ingest --all ;;
+
+  *) die "unknown command: $1 (try ./x)" ;;
+esac
