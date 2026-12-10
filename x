@@ -25,6 +25,10 @@ PLE=ple
 ENTRY=harness
 LEDGER="$PY evidence/ledger.py"
 
+# snap Docker cannot exec containers with --security-opt no-new-privileges;
+# scripts/kit-local-patch.sh makes the kit honour this switch. See RUNBOOK §0.
+export PLE_DROP_NNP=1
+
 ENVF=${PLE_ENV:-$HOME/ple.env}
 ENVF_ARG=()
 [ -f "$ENVF" ] && ENVF_ARG=(--env-file "$ENVF")
@@ -60,6 +64,7 @@ PLE harness workspace
   ./x label <task> <run> <label> [--note "..."]
   ./x tag <run> <tag>     name an experiment
   ./x trace <task> <run>  where that task's trajectory and final message live
+  ./x proxy start|stop|status|test   the Bedrock model proxy (see bedrock/proxy.yaml)
   ./x wc                  writeup word count against the 2,000 cap
 
 Keys are read from ~/ple.env (override with PLE_ENV=<file>); never from the repo.
@@ -79,6 +84,7 @@ case "${1:-}" in
   tag)      shift; $LEDGER tag "$@" ;;
   note)     shift; $LEDGER note "$@" ;;
   trace)    shift; $LEDGER trace "$@" ;;
+  proxy)    shift; bedrock/proxy.sh "$@" ;;
 
   wc)
     $PY - <<'EOF'

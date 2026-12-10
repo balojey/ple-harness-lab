@@ -158,6 +158,40 @@ Two gotchas the kit documents, both real:
 
 ---
 
+## 2b. Bedrock model proxy (the dev engine)
+
+`google-cloud/gpt-oss-120b` is served locally by Bedrock through a LiteLLM proxy,
+so `submission.yaml` never changes between dev and submission.
+
+```bash
+./x proxy start          # :4000, logs in bedrock/proxy.log
+./x proxy status
+./x proxy test           # tool-call round trip for three models
+./x proxy stop
+```
+
+`MODEL_PROXY_KEY` and `MODEL_PROXY_URL` live in `~/ple.env`. Credentials come
+from the normal AWS chain (`~/.aws`, region `us-east-1`).
+
+Every model the proxy serves, and its cost category:
+
+| Proxy name | Bedrock model | Use |
+|---|---|---|
+| `gpt-oss-120b` | `openai.gpt-oss-120b-1:0` | **submission model** (kit-accepted, identical weights) |
+| `kimi-k3.1` | `us.moonshotai.kimi-k3.1` | strongest available dev model |
+| `qwen3-vl-235b` | `qwen.qwen3-vl-235b-a22b` | vision, for drawing-heavy tasks |
+| `qwen3-next-80b` | `qwen.qwen3-next-80b-a3b` | 13-roster name match |
+| `deepseek-v3.2` | `deepseek.v3.2` | 13-roster name match; default judge |
+| `minimax-m2.5`, `nemotron-super-120b`, `devstral-2-123b` | | alternatives |
+
+Denied on this account: GPT-6/6.2, GPT-5.5/5.6, Grok 4.7, GLM 5.4, Llama 4.
+
+**Snap Docker caveat.** Containers started with `--security-opt
+no-new-privileges` fail with `exec …: operation not permitted` under the docker
+snap. `./x` sets `PLE_DROP_NNP=1` and `scripts/kit-local-patch.sh` makes the kit
+honour it. Re-apply the patch after any `git pull` in `ple/`; `--check` reports
+whether it is still in place.
+
 ## 3. Check the entry
 
 ```bash

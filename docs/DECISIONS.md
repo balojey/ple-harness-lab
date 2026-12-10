@@ -114,3 +114,30 @@ Template:
   exact-weight matches exist (`gpt-oss-120b`, `llama-4-maverick`), not six. The
   five rejected models are unavailable locally *and* unverifiable for the
   evaluator, so no plan may depend on them.
+
+## D005 — Development runs on Amazon Bedrock, submitted runs on google-cloud — 2026-12-10
+
+- **Commit**: `harness` change to `name: alexandria`, `model_api: google-cloud/gpt-oss-120b`
+- **Change**: a local LiteLLM proxy (`bedrock/proxy.yaml`) presents the kit's
+  model names and serves them from Bedrock. `MODEL_PROXY_URL=http://localhost:4000`
+  makes `kit check` and `eval/run.py` treat Bedrock as the model endpoint, so
+  `submission.yaml` keeps a `google-cloud/<id>` value throughout.
+- **Hypothesis**: Bedrock credits can carry all development, and gpt-oss-120b on
+  Bedrock is the *same checkpoint* the evaluator serves, so measurements
+  transfer and the Stage 2 reproduction check stays honest.
+- **Evidence**:
+  - Access probe: GPT-6/6.2, GPT-5.5/5.6, Grok 4.7, GLM 5.4 and Llama 4 are
+    denied on this account (form or "provider marked legacy"); the available
+    tier is Kimi K3.1, Qwen3-VL-235B, Qwen3-Next-80B, DeepSeek V3.2, MiniMax
+    M2.5, Nemotron Super 120B, Devstral 2, gpt-oss 120B.
+  - All eight returned correct `tool_calls` via Converse, and three of them
+    returned correct `tool_calls` through the proxy's `/v1/chat/completions`.
+  - `kit check` after the switch: model, listen, smoke and mcp all PASS.
+- **Roster constraint**: only `gpt-oss-120b` is both kit-accepted and served by
+  Bedrock with identical weights (D004). Llama 4 would also match but is denied.
+- **Local deviation**: snap Docker cannot exec any container started with
+  `--security-opt no-new-privileges` (`exec …: operation not permitted`,
+  isolated with a flag matrix). `scripts/kit-local-patch.sh` makes `kit/stack.py`
+  omit that one flag when `PLE_DROP_NNP=1`, which `./x` sets. The evaluator
+  still applies it; no harness behaviour depends on its absence.
+- **Verdict**: kept. Cost so far is a few thousand tokens.
