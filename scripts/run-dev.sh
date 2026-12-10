@@ -30,5 +30,11 @@ TASKS=${1:-}
 ARGS=(../harness --env-file "$HOME/ple.env")
 [ -n "$TASKS" ] && ARGS+=(--tasks "$TASKS")
 
-echo "started $(date -u +%FT%TZ)  tasks=${TASKS:-all}  log=${LOG:-/dev/stdout}"
-exec uv run python eval/run.py "${ARGS[@]}"
+echo "started $(date -u +%FT%TZ)  tasks=${TASKS:-all}"
+uv run python eval/run.py "${ARGS[@]}"
+rc=$?
+echo "eval exited $rc at $(date -u +%FT%TZ)"
+cd ..
+python3 evidence/ledger.py ingest --all || true
+python3 evidence/ledger.py report || true
+exit $rc

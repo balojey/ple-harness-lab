@@ -23,3 +23,6 @@ Thumbs.db
 
 # raw run output is large; the derived CSVs in evidence/data/ are the record
 /evidence/data/*.tmp
+
+# local run logs (the ledger keeps the numbers)
+/runs-logs/
