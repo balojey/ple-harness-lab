@@ -29,6 +29,7 @@ import os
 import pathlib
 import re
 import shutil
+import subprocess
 import sys
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -623,10 +624,23 @@ def status() -> int:
   def add(ok: bool, item: str, action: str, warn: bool = False) -> None:
     checks.append(("⚠" if warn else ("✅" if ok else "❌"), item, action))
 
-  docker = shutil.which("docker") is not None
+  docker_bin = shutil.which("docker") is not None
+  docker = False
+  if docker_bin:
+    try:
+      docker = subprocess.run(["docker", "info"], capture_output=True,
+                              timeout=20, check=False).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+      docker = False
   uv = shutil.which("uv") is not None
-  add(docker, "docker on PATH (required by kit check and eval/run.py)",
-      "install Docker Engine; nothing can run the dev set without it")
+  if docker:
+    add(True, "docker usable (daemon reachable)", "")
+  elif docker_bin:
+    add(False, "docker installed but not usable (socket permission)",
+        'sudo usermod -aG docker "$USER" && newgrp docker  (then: id -nG | grep -qw docker)')
+  else:
+    add(False, "docker on PATH (required by kit check and eval/run.py)",
+        "install Docker Engine; nothing can run the dev set without it")
   add(uv, "uv on PATH (required by the kit)",
       "curl -LsSf https://astral.sh/uv/install.sh | sh")
   add(bool(os.environ.get("HF_TOKEN")), "HF_TOKEN set (gated dev-set dataset)",
