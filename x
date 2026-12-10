@@ -6,6 +6,10 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
+# uv installs to ~/.local/bin, which is not on PATH in a fresh shell
+PATH="$HOME/.local/bin:$PATH"
+export PATH
+
 PY=${PY:-python3}
 PLE=ple
 ENTRY=harness
@@ -17,13 +21,21 @@ need() {
   command -v "$1" >/dev/null 2>&1 || die "missing: $1 — see docs/RUNBOOK.md §0"
 }
 
+need_docker() {
+  need docker
+  docker info >/dev/null 2>&1 || die "Docker is installed but not usable (usually the socket group):
+  sudo usermod -aG docker \"$USER\" && newgrp docker     # then: id -nG | grep -qw docker
+  see docs/RUNBOOK.md §0"
+}
+
 usage() {
   cat <<'EOF'
 PLE harness workspace
 
   ./x status              rubric readiness + the single next action
   ./x check               kit check: build + smoke-test the entry (needs Docker)
-  ./x validate            submission.yaml only (no Docker)
+  ./x validate            submission.yaml only (no Docker, no model)
+  ./x build               build the entry bundle + serve image (no model, no key)
   ./x task <task-id>      run one dev task
   ./x dev                 run all 29 dev tasks, export artifacts/ (hours), ingest
   ./x regrade <run-dir>   re-grade a finished run without re-running the harness
@@ -66,18 +78,22 @@ EOF
     need uv
     ( cd "$PLE" && uv run python -m kit validate "../$ENTRY" ) ;;
 
+  build)
+    need uv; need_docker
+    ( cd "$PLE" && uv run python -m kit build "../$ENTRY" ) ;;
+
   check)
-    need uv; need docker
+    need uv; need_docker
     ( cd "$PLE" && uv run python -m kit check "../$ENTRY" ) ;;
 
   task)
     [ $# -ge 2 ] || die "usage: ./x task <task-id>"
-    need uv; need docker
+    need uv; need_docker
     ( cd "$PLE" && uv run python eval/run.py "../$ENTRY" --tasks "$2" )
     $LEDGER ingest --all ;;
 
   dev)
-    need uv; need docker
+    need uv; need_docker
     echo "full dev set: 29 tasks, up to 6 h each. Commit the harness first."
     ( cd "$PLE" && uv run python eval/run.py "../$ENTRY" )
     $LEDGER ingest --all
@@ -85,7 +101,7 @@ EOF
 
   regrade)
     [ $# -ge 2 ] || die "usage: ./x regrade ple/runs/<run-id>"
-    need uv; need docker
+    need uv; need_docker
     ( cd "$PLE" && uv run python eval/run.py --regrade "$2" )
     $LEDGER ingest --all ;;
 

@@ -21,14 +21,24 @@ installs:
 # uv (user-level, no root)
 curl -LsSf https://astral.sh/uv/install.sh | sh
 exec $SHELL            # or: source ~/.local/bin/env
+                       # ./x already prepends ~/.local/bin, so it works either way
 
-# Docker Engine (needs root; follow the official repo steps for your distro)
+# Docker Engine (needs root; snap or the official repo steps for your distro)
 # https://docs.docker.com/engine/install/
 docker run --rm hello-world
+
+# if that says `permission denied ... /var/run/docker.sock` (this machine):
+sudo usermod -aG docker "$USER"
+newgrp docker          # or log out and back in; `id -nG` must list docker
 
 # Harbor, pinned to the version the kit expects
 uv tool install harbor==0.20.0 --with websockets
 ```
+
+A system-wide Docker install still needs the socket group. Until `id -nG |
+grep -qw docker` succeeds, `./x build`, `./x check` and `./x dev` all fail at the
+first Docker call. These work without Docker: `./x validate`, `./x status`,
+`./x ingest`, `./x figures`, `./x trace`, `./x wc`, plus reading artifacts by hand.
 
 Sanity check the wiring:
 

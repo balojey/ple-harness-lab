@@ -2,8 +2,13 @@
 
 Focus run: `tpl-baseline` (google-cloud/claude-opus-5-5, mean 0.491), 14 of 29 tasks below 0.5.
 
-No failure labels on this run yet.
+| label | group | what it means | count |
+|---|---|---|---|
+| `premature_done` | process | Declared done before verifying the deliverable | 2 |
 
+By group: **process** 2.
+
+Labelled 2 of 14 failures (14%).
 
 Unlabelled failures (label these before the writeup):
 
@@ -11,8 +16,6 @@ Unlabelled failures (label these before the writeup):
 |---|---|---|
 | `data-hall-mep-routing` | Mechanical engineering | 0.000 |
 | `data-hall-mep-routing-offset` | Mechanical engineering | 0.000 |
-| `foundation-strategy` | Civil engineering | 0.000 |
-| `solar-witness-test-package` | Electrical engineering | 0.000 |
 | `solar-supplemental-review` | Electrical engineering | 0.208 |
 | `pre-application-capacity-response` | Electrical engineering | 0.231 |
 | `roof-deck-design` | Structural engineering | 0.286 |

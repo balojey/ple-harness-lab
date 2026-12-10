@@ -52,9 +52,41 @@ Template:
   large gap means an environment difference (task dataset revision, judge model,
   Docker version), not a harness difference — investigate before tuning.
 - **Tasks**: all 29.
-- **Result**: not yet run — blocked on Docker + uv + proxy (see RUNBOOK §0).
-- **Verdict**: open. The per-task baseline is already in
-  `docs/writeup/figures/failures.md`: 14 of 29 tasks score below 0.5, with four
-  at exactly 0.000 (`data-hall-mep-routing`, `data-hall-mep-routing-offset`,
-  `foundation-strategy`, `solar-witness-test-package`). Those four are the first
-  thing to read end to end.
+- **Result**: not yet reproduced on our hardware — blocked on Docker socket
+  permissions (RUNBOOK §0). A free forensic pass over the committed artifacts
+  already yields two confident diagnoses without running anything:
+  - `foundation-strategy` (0.000, `checks-judge`, reads `submission.zip` from two
+    paths): **zero deliverable files**, and `final_message.md` is the literal
+    string `[tool call]`. The harness sent `done` while the model was mid-tool-call
+    and never wrote the deliverable.
+  - `solar-witness-test-package` (0.000, `rubric`): **zero deliverable files**,
+    final message ends at *"Now the case tracking in OpenProject. Let me check API
+    access."* The agent drifted out of the engineering task into project tracking
+    and never produced the memo.
+  - `data-hall-mep-routing` and `-offset` (0.000, `checks`): the `solution.py`
+    deliverable **is** present — 758 and ~1200 lines of geometry **hardcoded from
+    the drawings** ("the PNG sheets are never opened", hash-derived GUIDs), a
+    different file per seed. The agent reports "my own checks all pass… the
+    grader itself wasn't available". Both seeds still score 0, so its private
+    model of the acceptance criteria is wrong. Cause not yet established: needs
+    the 3.3 MB trajectory in `harness/artifacts/data-hall-mep-routing/`.
+- **Verdict**: two of the four zeros are **process** failures, not domain
+  failures — that is the headline the rubric pays for, and it cost $0 to find.
+  Both are labelled `premature_done` in the ledger.
+
+## D003 — Refuse to send `done` on a dangling tool call — 2026-12-09
+
+- **Commit**: not yet written   **Run**: pending   **Tag**: `+no-dangling-done`
+- **Change**: in the harness loop, when the model's turn ends with an
+  unterminated/parse-failed tool call (or an empty assistant message), continue
+  the turn instead of sending `done`; and refuse to send `done` when no
+  deliverable path has been written.
+- **Hypothesis**: recovers `foundation-strategy` from 0.000 to something
+  non-zero, and any other task where the message ends in `[tool call]`. Should
+  be neutral-to-positive elsewhere; if the dev mean drops, the check is too
+  aggressive (a task may legitimately have no file deliverable — see `rubric`
+  tasks whose deliverable is the memo).
+- **Tasks**: all 29, plus `foundation-strategy` alone for the fast loop.
+- **Result**: pending — cannot run until Docker works.
+- **Verdict**: open. This is the first harness change to test, because it is a
+  pure process bug with a quoted trace, not a modelling guess.

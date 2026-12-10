@@ -1,0 +1,3 @@
+run_id,task,label,group,note,date
+tpl-baseline,foundation-strategy,premature_done,process,final_message.md is the literal string '[tool call]'; zero deliverable files; harness sent done while the model was mid-tool-call,2026-12-10T09:37:50Z
+tpl-baseline,solar-witness-test-package,premature_done,process,"ended mid-plan at 'Now the case tracking in OpenProject. Let me check API access.'; no memo, 0 of 3 deliverables; drifted from the engineering ask into project tracking",2026-12-10T09:37:50Z
