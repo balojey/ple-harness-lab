@@ -112,7 +112,7 @@ def env_value(name: str) -> str:
   """Reads a setting from the environment, then from ~/ple.env (PLE_ENV)."""
   if os.environ.get(name):
     return os.environ[name]
-  path = pathlib.Path(os.environ.get("PLE_ENV") or pathlib.Path.home() / ".ple.env")
+  path = pathlib.Path(os.environ.get("PLE_ENV") or pathlib.Path.home() / "ple.env")
   if not path.is_file():
     return ""
   try:
