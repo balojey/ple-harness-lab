@@ -56,13 +56,31 @@ succeeds *without* sudo, `./x build`, `./x check` and `./x dev` all fail at the
 first Docker call. These work without Docker: `./x validate`, `./x status`,
 `./x ingest`, `./x figures`, `./x trace`, `./x wc`, plus reading artifacts by hand.
 
-On this machine (Ubuntu 21.04, docker from snap) the failure chain was:
-`usermod: group 'docker' does not exist` → socket `root:root` even after
-`usermod` → socket still `root:root` after a clean `snap restart` (the snap's
-confinement blocks dockerd's own `chown`). The systemd drop-in above fixes it at
-the right layer. `./x` also re-execs through `sg docker` when the current shell
-predates the group, so an already-running terminal (or agent process) does not
-need to be restarted.
+On this machine (Ubuntu 21.04, docker from snap) two separate sandbox quirks had
+to be fixed, in order:
+
+1. **Socket group.** `usermod: group 'docker' does not exist` → socket `root:root`
+   even after `usermod` → still `root:root` after a clean `snap restart`, because
+   the snap's confinement blocks dockerd's own `chown`. Fixed by the systemd
+   drop-in above. `./x` also re-execs through `sg docker` when the current shell
+   predates the group, so an already-running terminal (or agent process) does not
+   need restarting.
+2. **Hidden build context.** `./x build` then failed at the *serve* image with
+   `failed to read dockerfile: open Dockerfile: no such file or directory`, while
+   the builder image built fine. The snap `home` interface excludes dot-files, so
+   the kit's context under `~/.cache/plebench` is invisible to the daemon and it
+   receives an empty context. Proven with a control: the same Dockerfile builds
+   from `~/snaptest-visible` and fails from `~/.cache/snaptest-hidden`. Fixed by
+   pointing the cache at a visible directory — AppArmor checks the resolved path,
+   so the symlink is transparent:
+
+   ```bash
+   mv ~/.cache/plebench ~/plebench-cache
+   ln -s ~/plebench-cache ~/.cache/plebench
+   ```
+
+   Anything else that must be bind-mounted or built from (`~/.cache/plebench/tasks`
+   included) needs to live outside a dot-directory for the same reason.
 
 Sanity check the wiring:
 
@@ -238,6 +256,8 @@ than inventing a number.
 | Symptom | Cause | Fix |
 |---|---|---|
 | `Harbor is not installed` | wrong env | `uv tool install harbor==0.20.0 --with websockets` |
+| `permission denied ... /var/run/docker.sock` | no socket group (snap) | RUNBOOK §0: create the group, then the systemd drop-in |
+| builder image builds, then `failed to read dockerfile: open Dockerfile: no such file or directory` | snap `home` interface excludes dot-directories, so the build context under `~/.cache/plebench` is invisible to the daemon | point `~/.cache/plebench` at a visible directory (below) |
 | judge unreachable from verifier | proxy bound to loopback | bind `0.0.0.0`, or use the bridge gateway |
 | `ContextWindowExceededError` | harness feeds whole files | add compaction / tool-output truncation; label `budget_exhausted` |
 | task scores 0 with `ended: ok` | wrong deliverable path or empty file | read the task's `deliverables` in `eval/dev_set.yaml`; label `premature_done` |
