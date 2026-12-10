@@ -6,16 +6,16 @@
 # Isolated on 2026-12-10 (Ubuntu 21.04 + docker snap 29.10.0): the flag alone is
 # enough to break exec, with or without apparmor=unconfined / seccomp=unconfined.
 #
-# The patch makes kit/stack.py omit the flag when PLE_DROP_NNP=1. `./x` sets
-# that for local runs. The evaluator still applies the flag, so nothing we test
-# depends on its absence. Reverting is `git -C ple checkout kit/stack.py`.
+# The patch makes kit/stack.py omit the flag unless PLE_KEEP_NNP=1 (default:
+# omitted). The evaluator still applies the flag, so nothing we test depends on
+# its absence. Reverting is `git -C ple checkout kit/stack.py`.
 #
 #   scripts/kit-local-patch.sh          # apply (idempotent)
 #   scripts/kit-local-patch.sh --check  # exit 1 if not applied
 set -euo pipefail
 cd "$(dirname "$0")/.."
 FILE=ple/kit/stack.py
-MARK=PLE_DROP_NNP
+MARK=PLE_KEEP_NNP
 
 applied() { grep -q "$MARK" "$FILE"; }
 
@@ -35,11 +35,11 @@ p = pathlib.Path(sys.argv[1])
 s = p.read_text()
 old = '        "--security-opt",\n        "no-new-privileges",\n'
 new = ('        # local-only: snap Docker cannot exec with this flag (see scripts/kit-local-patch.sh)\n'
-       '        *([] if __import__("os").environ.get("PLE_DROP_NNP") else ["--security-opt", "no-new-privileges"]),\n')
+       '        *(["--security-opt", "no-new-privileges"] if __import__("os").environ.get("PLE_KEEP_NNP") else []),\n')
 n = s.count(old)
 if n != 2:
     sys.exit(f"expected 2 occurrences of the flag pair, found {n}; upstream changed, re-check the patch")
 p.write_text(s.replace(old, new))
 print(f"patched {n} call sites in {p}")
 PY
-echo "now run with PLE_DROP_NNP=1 (./x does this for you)"
+echo "the flag is now omitted by default (PLE_KEEP_NNP=1 restores it)"

@@ -26,8 +26,7 @@ ENTRY=harness
 LEDGER="$PY evidence/ledger.py"
 
 # snap Docker cannot exec containers with --security-opt no-new-privileges;
-# scripts/kit-local-patch.sh makes the kit honour this switch. See RUNBOOK §0.
-export PLE_DROP_NNP=1
+# scripts/kit-local-patch.sh drops the flag by default. See RUNBOOK §0.
 
 ENVF=${PLE_ENV:-$HOME/ple.env}
 ENVF_ARG=()

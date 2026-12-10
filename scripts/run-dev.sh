@@ -21,7 +21,11 @@ if ! docker info >/dev/null 2>&1; then
 fi
 
 # snap Docker cannot exec with --security-opt no-new-privileges (RUNBOOK §0)
-export PLE_DROP_NNP=1
+
+# Harbor writes its compose files into tempfile dirs; keep them out of /tmp,
+# which the confined docker CLI has been unable to open (RUNBOOK §0)
+mkdir -p "$HOME/tmp"
+export TMPDIR="$HOME/tmp"
 
 # eval/run.py lives in the competition repo; `../harness` is relative to it
 cd ple

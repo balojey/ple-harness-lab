@@ -141,3 +141,30 @@ Template:
   omit that one flag when `PLE_DROP_NNP=1`, which `./x` sets. The evaluator
   still applies it; no harness behaviour depends on its absence.
 - **Verdict**: kept. Cost so far is a few thousand tokens.
+
+## D006 — First measured run: the harness completes, the work is placeholder — 2026-12-10
+
+- **Commit**: `harness` b30d910   **Run**: `alexandria-20261210-162157`   **Tag**: `+first-measured`
+- **Change**: enable the run path on this machine. Four environment fixes were
+  needed, all snap-Docker hazards (RUNBOOK §0): pre-build task images outside
+  the kit's 60-minute cap; move Harbor's build context out of `~/.local`;
+  point `TMPDIR` at a visible dir for Harbor's compose files; drop
+  `--security-opt no-new-privileges` by default.
+- **Hypothesis**: with the pipeline green, the harness would score near the
+  template's 0.316/0.000 on these two tasks.
+- **Result**: both measured, both **0.000**.
+  - `wind-diaphragm-shear`: 0.6 min, 46,994 in / 3,753 out tokens. Produced
+    `submission.zip`; its own summary says the nine worksheets were
+    "populated with placeholder rows".
+  - `foundation-strategy`: 1.0 min, 107,340 in / 7,789 out tokens. Created all
+    six files by name and admits "foundation_feasibility_matrix.md (placeholder)".
+  - Both labelled `premature_done` in the ledger (2/2 failures, group: process).
+- **Verdict**: kept as the local zero point. The finding is not "the model is
+  too weak" — it is that the agent never attempted the engineering: it read
+  little, computed nothing, wrote placeholders, and declared done. Against a
+  6-hour budget it used 0.6–1.0 minutes, so **~99% of the task budget is
+  unspent**. That is the headroom, and it is a harness problem before it is a
+  model problem.
+- **Next experiment**: the same two tasks on `kimi-k3.1` through the same proxy.
+  If Kimi also ships placeholders, the harness is the cause; if Kimi does the
+  work, capability is. Two tasks, minutes, cents.

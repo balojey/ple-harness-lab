@@ -15,22 +15,22 @@
 
 model_list:
   # --- exact matches to the kit's sponsored roster (google-cloud/<id>) ---
-  - {model_name: gpt-oss-120b, litellm_params: {model: bedrock/converse/openai.gpt-oss-120b-1:0, aws_region_name: us-east-1}}
+  - {model_name: gpt-oss-120b, litellm_params: {model: bedrock/converse/openai.gpt-oss-120b-1:0, aws_region_name: us-east-1, additional_drop_params: ["temperature", "top_p", "top_k"]}}
   # Llama 4 is denied on this account (provider marked it legacy); kept for reference.
-  - {model_name: llama-4-maverick, litellm_params: {model: bedrock/converse/us.meta.llama4-maverick-17b-instruct-v1:0, aws_region_name: us-east-1}}
+  - {model_name: llama-4-maverick, litellm_params: {model: bedrock/converse/us.meta.llama4-maverick-17b-instruct-v1:0, aws_region_name: us-east-1, additional_drop_params: ["temperature", "top_p", "top_k"]}}
 
   # --- the strongest available tier (dev / exploration only) ---
-  - {model_name: kimi-k3.1, litellm_params: {model: bedrock/converse/us.moonshotai.kimi-k3.1, aws_region_name: us-east-1}}
-  - {model_name: qwen3-vl-235b, litellm_params: {model: bedrock/converse/qwen.qwen3-vl-235b-a22b, aws_region_name: us-east-1}}
-  - {model_name: qwen3-next-80b, litellm_params: {model: bedrock/converse/qwen.qwen3-next-80b-a3b, aws_region_name: us-east-1}}
-  - {model_name: deepseek-v3.2, litellm_params: {model: bedrock/converse/deepseek.v3.2, aws_region_name: us-east-1}}
-  - {model_name: minimax-m2.5, litellm_params: {model: bedrock/converse/minimax.minimax-m2.5, aws_region_name: us-east-1}}
-  - {model_name: nemotron-super-120b, litellm_params: {model: bedrock/converse/nvidia.nemotron-super-3-120b, aws_region_name: us-east-1}}
-  - {model_name: devstral-2-123b, litellm_params: {model: bedrock/converse/mistral.devstral-2-123b, aws_region_name: us-east-1}}
+  - {model_name: kimi-k3.1, litellm_params: {model: bedrock/converse/us.moonshotai.kimi-k3.1, aws_region_name: us-east-1, additional_drop_params: ["temperature", "top_p", "top_k"]}}
+  - {model_name: qwen3-vl-235b, litellm_params: {model: bedrock/converse/qwen.qwen3-vl-235b-a22b, aws_region_name: us-east-1, additional_drop_params: ["temperature", "top_p", "top_k"]}}
+  - {model_name: qwen3-next-80b, litellm_params: {model: bedrock/converse/qwen.qwen3-next-80b-a3b, aws_region_name: us-east-1, additional_drop_params: ["temperature", "top_p", "top_k"]}}
+  - {model_name: deepseek-v3.2, litellm_params: {model: bedrock/converse/deepseek.v3.2, aws_region_name: us-east-1, additional_drop_params: ["temperature", "top_p", "top_k"]}}
+  - {model_name: minimax-m2.5, litellm_params: {model: bedrock/converse/minimax.minimax-m2.5, aws_region_name: us-east-1, additional_drop_params: ["temperature", "top_p", "top_k"]}}
+  - {model_name: nemotron-super-120b, litellm_params: {model: bedrock/converse/nvidia.nemotron-super-3-120b, aws_region_name: us-east-1, additional_drop_params: ["temperature", "top_p", "top_k"]}}
+  - {model_name: devstral-2-123b, litellm_params: {model: bedrock/converse/mistral.devstral-2-123b, aws_region_name: us-east-1, additional_drop_params: ["temperature", "top_p", "top_k"]}}
 
   # --- judges: the kit appends "-judge" to JUDGE_MODEL, so mirror the names ---
-  - {model_name: kimi-k3.1-judge, litellm_params: {model: bedrock/converse/us.moonshotai.kimi-k3.1, aws_region_name: us-east-1}}
-  - {model_name: deepseek-v3.2-judge, litellm_params: {model: bedrock/converse/deepseek.v3.2, aws_region_name: us-east-1}}
+  - {model_name: kimi-k3.1-judge, litellm_params: {model: bedrock/converse/us.moonshotai.kimi-k3.1, aws_region_name: us-east-1, additional_drop_params: ["temperature", "top_p", "top_k"]}}
+  - {model_name: deepseek-v3.2-judge, litellm_params: {model: bedrock/converse/deepseek.v3.2, aws_region_name: us-east-1, additional_drop_params: ["temperature", "top_p", "top_k"]}}
 
 litellm_settings:
   drop_params: true

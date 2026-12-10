@@ -1,2 +1,9 @@
 run_id,date,harness,model_api,git_sha,dirty,mean_score,n_tasks,n_measured,tokens_input,tokens_cache,tokens_output,cost_usd,wall_s,tag,note,source
+alexandria-20261210-130906,2026-12-10T12:47:53Z,alexandria,google-cloud/gpt-oss-120b,b30d9100d778370c8101076111f56f4c7af9483f,false,0.0,3,0,,,,,,+image-build-failed,,results.json
+alexandria-20261210-160321,2026-12-10T15:04:02Z,alexandria,google-cloud/gpt-oss-120b,b30d9100d778370c8101076111f56f4c7af9483f,false,0.0,2,0,,,,,,,,results.json
+alexandria-20261210-160452,2026-12-10T15:05:29Z,alexandria,google-cloud/gpt-oss-120b,b30d9100d778370c8101076111f56f4c7af9483f,false,0.0,2,0,,,,,,,,results.json
+alexandria-20261210-160659,2026-12-10T15:09:44Z,alexandria,google-cloud/gpt-oss-120b,b30d9100d778370c8101076111f56f4c7af9483f,false,0.0,2,0,,,,,,,,results.json
+alexandria-20261210-161626,2026-12-10T15:18:35Z,alexandria,google-cloud/gpt-oss-120b,b30d9100d778370c8101076111f56f4c7af9483f,false,0.0,1,1,3190,,1619,,17,,,results.json
+alexandria-20261210-161706,2026-12-10T15:21:55Z,alexandria,google-cloud/gpt-oss-120b,,,0.0,2,1,364376,,15107,,152,,,results.json
+alexandria-20261210-162157,2026-12-10T15:25:23Z,alexandria,google-cloud/gpt-oss-120b,b30d9100d778370c8101076111f56f4c7af9483f,false,0.0,2,2,154334,,11542,,100,+first-measured,,results.json
 tpl-baseline,2026-10-20T03:33:56Z,my-harness,google-cloud/claude-opus-5-5,6ab05b9f5f256b4ce148c20498b255712fdfbf26,false,0.491242,29,29,,,,,,baseline,committed template artifacts (no token counts),manifest.json
