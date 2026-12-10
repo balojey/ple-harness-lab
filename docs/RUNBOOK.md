@@ -36,17 +36,33 @@ sudo snap restart docker             # dockerd re-creates the socket in that gro
 # then open a NEW shell (or `newgrp docker`) and check:
 id -nG | grep -qw docker && docker info --format '{{.ServerVersion}}'
 
-# still root:root after the restart? chgrp the socket (lasts until reboot):
-sudo chgrp docker /var/run/docker.sock && sudo chmod 660 /var/run/docker.sock
+# still root:root after the restart (the snap sandbox blocks dockerd's own
+# chown)? fix the socket from outside the sandbox, and make it survive restarts:
+sudo chgrp docker /run/docker.sock          # immediate, no restart needed
+sudo mkdir -p /etc/systemd/system/snap.docker.dockerd.service.d
+sudo tee /etc/systemd/system/snap.docker.dockerd.service.d/10-socket-group.conf >/dev/null <<'EOF'
+[Service]
+ExecStartPost=/bin/sh -c 'for i in $(seq 1 100); do [ -S /run/docker.sock ] && chgrp docker /run/docker.sock && chmod 660 /run/docker.sock && exit 0; sleep 0.1; done; exit 0'
+EOF
+sudo systemctl daemon-reload
+sudo systemctl restart snap.docker.dockerd
 
 # Harbor, pinned to the version the kit expects
 uv tool install harbor==0.20.0 --with websockets
 ```
 
-A system-wide Docker install still needs the socket group. Until `id -nG |
-grep -qw docker` succeeds, `./x build`, `./x check` and `./x dev` all fail at the
+A system-wide Docker install still needs the socket group. Until `docker info`
+succeeds *without* sudo, `./x build`, `./x check` and `./x dev` all fail at the
 first Docker call. These work without Docker: `./x validate`, `./x status`,
 `./x ingest`, `./x figures`, `./x trace`, `./x wc`, plus reading artifacts by hand.
+
+On this machine (Ubuntu 21.04, docker from snap) the failure chain was:
+`usermod: group 'docker' does not exist` → socket `root:root` even after
+`usermod` → socket still `root:root` after a clean `snap restart` (the snap's
+confinement blocks dockerd's own `chown`). The systemd drop-in above fixes it at
+the right layer. `./x` also re-execs through `sg docker` when the current shell
+predates the group, so an already-running terminal (or agent process) does not
+need to be restarted.
 
 Sanity check the wiring:
 
