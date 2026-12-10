@@ -636,9 +636,8 @@ def status() -> int:
   if docker:
     add(True, "docker usable (daemon reachable)", "")
   elif docker_bin:
-    add(False, "docker installed but not usable (socket permission)",
-        'sudo groupadd docker && sudo usermod -aG docker "$USER" && sudo snap '
-        "restart docker  (then a new shell: id -nG | grep -qw docker)")
+    add(False, "docker installed but not usable (socket group)",
+        "sudo chgrp docker /run/docker.sock — docs/RUNBOOK.md §0 has the durable fix")
   else:
     add(False, "docker on PATH (required by kit check and eval/run.py)",
         "install Docker Engine; nothing can run the dev set without it")
