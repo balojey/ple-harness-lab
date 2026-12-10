@@ -10,6 +10,16 @@ cd "$(dirname "$0")"
 PATH="$HOME/.local/bin:$PATH"
 export PATH
 
+# Docker group membership only applies to sessions started after `usermod`, so a
+# terminal opened before the fix (and any agent process spawned from it) still
+# gets "permission denied". Re-exec through `sg`, which re-reads the group file.
+if [ -z "${PLE_X_SG:-}" ] && ! docker info >/dev/null 2>&1; then
+  if getent group docker 2>/dev/null | cut -d: -f4 | tr ',' '\n' | grep -qx "${USER:-$(id -un)}"; then
+    export PLE_X_SG=1
+    exec sg docker -c "$(printf '%q ' "$0" "$@")"
+  fi
+fi
+
 PY=${PY:-python3}
 PLE=ple
 ENTRY=harness
