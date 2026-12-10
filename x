@@ -25,6 +25,10 @@ PLE=ple
 ENTRY=harness
 LEDGER="$PY evidence/ledger.py"
 
+ENVF=${PLE_ENV:-$HOME/ple.env}
+ENVF_ARG=()
+[ -f "$ENVF" ] && ENVF_ARG=(--env-file "$ENVF")
+
 die() { printf '%s\n' "$*" >&2; exit 2; }
 
 need() {
@@ -57,6 +61,8 @@ PLE harness workspace
   ./x tag <run> <tag>     name an experiment
   ./x trace <task> <run>  where that task's trajectory and final message live
   ./x wc                  writeup word count against the 2,000 cap
+
+Keys are read from ~/ple.env (override with PLE_ENV=<file>); never from the repo.
 
 Task ids: grep '^- id:' ple/eval/dev_set.yaml
 EOF
@@ -95,25 +101,25 @@ EOF
 
   check)
     need uv; need_docker
-    ( cd "$PLE" && uv run python -m kit check "../$ENTRY" ) ;;
+    ( cd "$PLE" && uv run python -m kit check "../$ENTRY" "${ENVF_ARG[@]}" ) ;;
 
   task)
     [ $# -ge 2 ] || die "usage: ./x task <task-id>"
     need uv; need_docker
-    ( cd "$PLE" && uv run python eval/run.py "../$ENTRY" --tasks "$2" )
+    ( cd "$PLE" && uv run python eval/run.py "../$ENTRY" --tasks "$2" "${ENVF_ARG[@]}" )
     $LEDGER ingest --all ;;
 
   dev)
     need uv; need_docker
     echo "full dev set: 29 tasks, up to 6 h each. Commit the harness first."
-    ( cd "$PLE" && uv run python eval/run.py "../$ENTRY" )
+    ( cd "$PLE" && uv run python eval/run.py "../$ENTRY" "${ENVF_ARG[@]}" )
     $LEDGER ingest --all
     $LEDGER report ;;
 
   regrade)
     [ $# -ge 2 ] || die "usage: ./x regrade ple/runs/<run-id>"
     need uv; need_docker
-    ( cd "$PLE" && uv run python eval/run.py --regrade "$2" )
+    ( cd "$PLE" && uv run python eval/run.py --regrade "$2" "${ENVF_ARG[@]}" )
     $LEDGER ingest --all ;;
 
   *) die "unknown command: $1 (try ./x)" ;;

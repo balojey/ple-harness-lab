@@ -98,13 +98,28 @@ whatever Python the kit pulls.
 
 The 29 dev tasks live in a **gated** Hugging Face dataset.
 
-1. Sign in and accept the terms: <https://huggingface.co/datasets/google/physical-engineerings-last-exam>
-2. Create a read token: <https://huggingface.co/settings/tokens>
-3. `export HF_TOKEN=hf_...` (shell or `--env-file`, never in a repo)
+1. Sign in and accept the terms, with the same account the token belongs to:
+   <https://huggingface.co/datasets/google/physical-engineerings-last-exam>
+2. Create a **read** token: <https://huggingface.co/settings/tokens>
+   (a fine-grained token needs explicit access to that gated dataset)
+3. Put it in `~/ple.env` — outside the workspace, never in the entry:
+
+   ```bash
+   cat > ~/ple.env <<'EOF'
+   HF_TOKEN=hf_your_read_token_here
+   EOF
+   chmod 600 ~/ple.env
+   ```
+
+`./x` passes `--env-file ~/ple.env` to `kit check`, `task`, `dev` and `regrade`
+automatically (`PLE_ENV=<file>` overrides the path), and `./x status` reads it to
+report whether the key is present. Nothing reads `HF_TOKEN` from the repo, so a
+key there would be useless as well as disqualifying.
 
 `eval/run.py` downloads the latest dataset commit into `~/.cache/plebench/tasks`
 and records that commit in `results.json`, so a later `--regrade` uses the same
-tasks.
+tasks. On this machine that path is a symlink to `~/plebench-cache` — keep it out
+of a dot-directory or snap Docker cannot mount it (RUNBOOK §0).
 
 ---
 

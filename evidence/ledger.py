@@ -108,6 +108,26 @@ def now() -> str:
   return datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def env_value(name: str) -> str:
+  """Reads a setting from the environment, then from ~/ple.env (PLE_ENV)."""
+  if os.environ.get(name):
+    return os.environ[name]
+  path = pathlib.Path(os.environ.get("PLE_ENV") or pathlib.Path.home() / ".ple.env")
+  if not path.is_file():
+    return ""
+  try:
+    for line in path.read_text(encoding="utf-8").splitlines():
+      line = line.strip()
+      if not line or line.startswith("#") or "=" not in line:
+        continue
+      key, value = line.split("=", 1)
+      if key.strip() == name:
+        return value.strip().strip("'\"")
+  except OSError:
+    return ""
+  return ""
+
+
 # ------------------------------------------------------------- dev-set lookup
 def dev_set() -> Dict[str, Dict[str, str]]:
   """Parses task -> {domain, grading} from ple/eval/dev_set.yaml.
@@ -622,7 +642,8 @@ def status() -> int:
   checks: List[Tuple[str, str, str]] = []  # (mark, item, action)
 
   def add(ok: bool, item: str, action: str, warn: bool = False) -> None:
-    checks.append(("⚠" if warn else ("✅" if ok else "❌"), item, action))
+    # satisfied → ✅; missing but optional → ⚠; missing and required → ❌
+    checks.append(("✅" if ok else ("⚠" if warn else "❌"), item, action))
 
   docker_bin = shutil.which("docker") is not None
   docker = False
@@ -643,9 +664,9 @@ def status() -> int:
         "install Docker Engine; nothing can run the dev set without it")
   add(uv, "uv on PATH (required by the kit)",
       "curl -LsSf https://astral.sh/uv/install.sh | sh")
-  add(bool(os.environ.get("HF_TOKEN")), "HF_TOKEN set (gated dev-set dataset)",
-      "accept the dataset terms on Hugging Face, then export HF_TOKEN", warn=True)
-  add(bool(os.environ.get("MODEL_PROXY_URL")), "MODEL_PROXY_URL set (local model proxy)",
+  add(bool(env_value("HF_TOKEN")), "HF_TOKEN set (gated dev-set dataset)",
+      "accept the dataset terms on Hugging Face, then add HF_TOKEN to ~/ple.env", warn=True)
+  add(bool(env_value("MODEL_PROXY_URL")), "MODEL_PROXY_URL set (local model proxy)",
       "gcloud auth application-default login && kit/model_proxy/start.sh", warn=True)
 
   add(bool(tasks), "ledger has task rows", "run ./evidence/ledger.py ingest --all")
