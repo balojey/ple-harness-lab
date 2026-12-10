@@ -90,3 +90,27 @@ Template:
 - **Result**: pending — cannot run until Docker works.
 - **Verdict**: open. This is the first harness change to test, because it is a
   pure process bug with a quoted trace, not a modelling guess.
+
+## D004 — The model roster: the kit is the authority, not the docs — 2026-12-10
+
+- **Commit**: workspace only   **Run**: none
+- **Change**: none; a correction of record.
+- **Hypothesis**: n/a.
+- **Finding**: three sources disagreed on the Google-sponsored models.
+
+  | Source | Count | Contents |
+  |---|---|---|
+  | Live Kaggle overview (10 Dec) | 11 | Gemini 4 Carbon/Neon/Hydrogen/Argon, 3.8 Flash, 3.1 Pro, Opus 5.5, gpt-oss 120B, GLM 5.2, Gemma 4 26B, Llama 4 Maverick |
+  | `google-research/ple` main `5cf736f` (`kit/models.py`, `kit/model_proxy/config.yaml`) | 11 | identical |
+  | `submission-template` AGENTS.md (main) | 13 | Argon, 3.8 Flash, 3.1 Pro, Opus 5.5, gpt-oss, **Qwen3 Coder 480B, Qwen3-Next 80B, DeepSeek-V3.2, Kimi K2, MiniMax M2**, GLM 5.2, Gemma 4, Llama 4 |
+
+  `kit validate` accepts the 11 and rejects all five of the extra models named in
+  the template's AGENTS.md, e.g. `model_api: google-cloud serves … (not
+  'deepseek-v3.2')`.
+- **Verdict**: **`uv run python -m kit models` and `kit validate` are the
+  authority for the roster.** The template's AGENTS.md is stale in both
+  directions (missing the three post-launch Gemini 4 variants, listing five
+  models the kit refuses). Consequence for the Bedrock plan: exactly **two**
+  exact-weight matches exist (`gpt-oss-120b`, `llama-4-maverick`), not six. The
+  five rejected models are unavailable locally *and* unverifiable for the
+  evaluator, so no plan may depend on them.

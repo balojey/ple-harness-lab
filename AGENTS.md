@@ -45,6 +45,12 @@ When two sources disagree, the more specific wins:
 3. This file — how *we* work and what we record
 4. Anything you remember from training — never trust it over the above
 
+**For the model roster, the binary beats all four:** `uv run python -m kit
+models` (and `kit validate`) is the only list that matters. On 2026-12-10 the
+docs disagreed with it — the template's AGENTS.md listed 13 models and the kit
+accepted 11, refusing Qwen3/DeepSeek/Kimi/MiniMax. See `docs/DECISIONS.md` D004.
+Never plan around a model you have not seen `kit validate` accept.
+
 Never invent a flag, a file format, or a score. If you are unsure, read the spec
 or run the tool with `--help`.
 
