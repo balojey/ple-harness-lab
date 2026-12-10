@@ -64,6 +64,7 @@ PLE harness workspace
   ./x label <task> <run> <label> [--note "..."]
   ./x tag <run> <tag>     name an experiment
   ./x trace <task> <run>  where that task's trajectory and final message live
+  ./x hf                  can the token actually read the gated dev-set files?
   ./x proxy start|stop|status|test   the Bedrock model proxy (see bedrock/proxy.yaml)
   ./x wc                  writeup word count against the 2,000 cap
 
@@ -85,6 +86,7 @@ case "${1:-}" in
   note)     shift; $LEDGER note "$@" ;;
   trace)    shift; $LEDGER trace "$@" ;;
   proxy)    shift; bedrock/proxy.sh "$@" ;;
+  hf)       ( cd "$PLE" && uv run python ../scripts/hf-check.py ) ;;
 
   wc)
     $PY - <<'EOF'

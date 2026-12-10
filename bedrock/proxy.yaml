@@ -28,8 +28,9 @@ model_list:
   - {model_name: nemotron-super-120b, litellm_params: {model: bedrock/converse/nvidia.nemotron-super-3-120b, aws_region_name: us-east-1}}
   - {model_name: devstral-2-123b, litellm_params: {model: bedrock/converse/mistral.devstral-2-123b, aws_region_name: us-east-1}}
 
-  # --- judge candidates: different family from the solver, strict but cheap ---
-  - {model_name: judge, litellm_params: {model: bedrock/converse/deepseek.v3.2, aws_region_name: us-east-1}}
+  # --- judges: the kit appends "-judge" to JUDGE_MODEL, so mirror the names ---
+  - {model_name: kimi-k3.1-judge, litellm_params: {model: bedrock/converse/us.moonshotai.kimi-k3.1, aws_region_name: us-east-1}}
+  - {model_name: deepseek-v3.2-judge, litellm_params: {model: bedrock/converse/deepseek.v3.2, aws_region_name: us-east-1}}
 
 litellm_settings:
   drop_params: true

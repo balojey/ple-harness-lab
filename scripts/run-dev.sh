@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Run the dev set (or a subset) against the Bedrock proxy, detached-friendly.
+#
+#   scripts/run-dev.sh                          # all 29 dev tasks
+#   scripts/run-dev.sh wind-diaphragm-shear     # one
+#   scripts/run-dev.sh a,b,c                    # several, comma separated
+#   LOG=/tmp/x.log scripts/run-dev.sh ...       # choose the log
+#
+# Re-execs itself through `sg docker` when the calling shell predates the docker
+# group, so it works from an old terminal, a systemd unit, or an agent.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export PATH="$HOME/.local/bin:$PATH"
+
+if ! docker info >/dev/null 2>&1; then
+  if getent group docker 2>/dev/null | cut -d: -f4 | tr ',' '\n' | grep -qx "${USER:-$(id -un)}"; then
+    exec sg docker -c "$(printf '%q ' "$0" "$@")"
+  fi
+  echo "docker is not usable: see docs/RUNBOOK.md §0" >&2
+  exit 1
+fi
+
+# snap Docker cannot exec with --security-opt no-new-privileges (RUNBOOK §0)
+export PLE_DROP_NNP=1
+
+# eval/run.py lives in the competition repo; `../harness` is relative to it
+cd ple
+
+TASKS=${1:-}
+ARGS=(../harness --env-file "$HOME/ple.env")
+[ -n "$TASKS" ] && ARGS+=(--tasks "$TASKS")
+
+echo "started $(date -u +%FT%TZ)  tasks=${TASKS:-all}  log=${LOG:-/dev/stdout}"
+exec uv run python eval/run.py "${ARGS[@]}"
