@@ -24,7 +24,8 @@ need() {
 need_docker() {
   need docker
   docker info >/dev/null 2>&1 || die "Docker is installed but not usable (usually the socket group):
-  sudo usermod -aG docker \"$USER\" && newgrp docker     # then: id -nG | grep -qw docker
+  sudo groupadd docker && sudo usermod -aG docker \"$USER\" && sudo snap restart docker
+  then a NEW shell: id -nG | grep -qw docker
   see docs/RUNBOOK.md §0"
 }
 

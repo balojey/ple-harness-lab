@@ -28,8 +28,16 @@ exec $SHELL            # or: source ~/.local/bin/env
 docker run --rm hello-world
 
 # if that says `permission denied ... /var/run/docker.sock` (this machine):
+sudo groupadd docker                 # snap docker passes --group docker but
+                                     # never creates the group, so the socket
+                                     # falls back to root:root
 sudo usermod -aG docker "$USER"
-newgrp docker          # or log out and back in; `id -nG` must list docker
+sudo snap restart docker             # dockerd re-creates the socket in that group
+# then open a NEW shell (or `newgrp docker`) and check:
+id -nG | grep -qw docker && docker info --format '{{.ServerVersion}}'
+
+# still root:root after the restart? chgrp the socket (lasts until reboot):
+sudo chgrp docker /var/run/docker.sock && sudo chmod 660 /var/run/docker.sock
 
 # Harbor, pinned to the version the kit expects
 uv tool install harbor==0.20.0 --with websockets
