@@ -94,6 +94,23 @@ whatever Python the kit pulls.
 
 ---
 
+### After a reboot
+
+Power loss kills any run and every container (they come back as `Exited (255)`),
+and the model proxy is a plain background process that does not restart itself.
+Recovery is four commands, and the build cache means the next run starts at once:
+
+```bash
+sg docker -c "docker ps -aq --filter name=plebench | xargs -r docker rm -f"   # dead containers
+./x proxy start && ./x proxy test                                             # proxy + tool calls
+sg docker -c "docker images | grep plebench-task"                             # task images survive
+./x status                                                                    # what is left to fix
+```
+
+What survives a reboot: the Docker images (task and serve), the bundle cache
+keyed by harness files, `ple/runs/` evidence, and the ledger. What does not: any
+run in flight, the containers, and the proxy process.
+
 ## 1. Dev-set dataset (once)
 
 The 29 dev tasks live in a **gated** Hugging Face dataset.

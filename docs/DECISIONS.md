@@ -249,3 +249,24 @@ Template:
 - **Caveats**: two tasks, not 29; `foundation-strategy` is judge-graded and the
   judge was the same model being graded, so 0.269 is an upper bound; the dev-set
   revision (9ca4de83) differs from the one behind the template's 0.491.
+
+## D010 — Harness v1: read first, no placeholders, verify every scenario — 2026-12-11
+
+- **Commit**: `harness` (this commit)   **Run**: pending   **Tag**: `+harness-v1`
+- **Change**: one prompt, six steps, appended to Pi's system prompt: inventory and
+  read the workspace before acting; state the exact deliverable paths and
+  constraints; compute with code, never by eye; never leave placeholder or example
+  values; verify that every deliverable exists, is complete, unit-consistent and
+  feasible in **every** scenario before finishing; only then summarise. Plus an
+  explicit "you have a large time budget, do not stop early".
+- **Hypothesis**: `wind-diaphragm-shear` rises above 0.176 (the failed item is a
+  hard-constraint feasibility check that a real re-check would catch), and
+  `foundation-strategy` above 0.269. gpt-oss-120b should move most, from 0.000,
+  because its failure was the absence of any attempt.
+- **Tasks**: the same two, same model (`kimi-k3.1`), same judge (`kimi-k3.1`), so
+  the only changed variable is the prompt.
+- **Result**: pending.
+- **Verdict**: open. If the delta is zero, the prompt is not the lever and the
+  next change is a mechanical guard: refuse `done` on deliverables that look like
+  placeholders, and re-prompt when an agent finishes in a small fraction of the
+  budget.
