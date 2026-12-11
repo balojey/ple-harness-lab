@@ -29,3 +29,7 @@ Thumbs.db
 
 # throwaway dev entries for non-submission models
 /.bench/
+
+# proxy logs (transient)
+/bedrock/proxy.log
+/bedrock/proxy.pid

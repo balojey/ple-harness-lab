@@ -20,6 +20,10 @@ if ! docker info >/dev/null 2>&1; then
   exit 1
 fi
 
+# a suspended machine freezes CLOCK_MONOTONIC, so every timeout pauses too (D008)
+INHIBIT=()
+command -v systemd-inhibit >/dev/null && INHIBIT=(systemd-inhibit --what=sleep:idle --mode=block --why="PLE dev run")
+
 MODEL=${1:?usage: run-dev-model.sh <model> <task-id[,task-id...]>}
 TASKS=${2:?usage: run-dev-model.sh <model> <task-id[,task-id...]>}
 SLUG=$(printf '%s' "$MODEL" | tr -c 'a-z0-9' '-' | sed 's/^-*//; s/-*$//')
