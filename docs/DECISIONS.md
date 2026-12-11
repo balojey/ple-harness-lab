@@ -220,3 +220,32 @@ Template:
   suspended mid-flight. Suspend is still possible manually; check
   `python3 -c "print(open('/proc/uptime').read())"` against `time.monotonic()`
   before trusting any wall-clock anomaly in a run.
+
+## D009 — Kimi control result: 0.222 mean, and the failure is feasibility, not effort — 2026-12-11
+
+- **Commit**: `harness` b30d910   **Run**: `alexandria-kimi-k3-1-20261211-102748`
+  **Tag**: `+control-kimi`
+- **Change**: same harness, same judge (`kimi-k3.1`), same two tasks as D006;
+  only the model changed (gpt-oss-120b → kimi-k3.1).
+- **Hypothesis**: if Kimi also ships placeholders, the harness is at fault.
+- **Result**: mean **0.222** over 2 tasks, complete.
+  - `wind-diaphragm-shear` **0.1762** (59.6 min, 12.8M in / 97k out)
+  - `foundation-strategy` **0.2687** (56.2 min, 12.5M in / 96k out)
+  - gpt-oss-120b on the same two tasks: 0.0000 / 0.0000.
+  - Artifacts corroborate it: Kimi's `submission.zip` is 151 KB (a 774 KB DXF, a
+    65 KB calculations PDF, a 4.9 KB design basis); gpt-oss's is 32 KB with a
+    469-byte design basis.
+- **Why 0.176 and not more** (from the verifier, not inferred):
+  `grader_reward 0.0779`; the paper rule is `0.4 p + 0.6 [h=1] O'` and
+  **`feasible_all_scenarios: False`**, so the 60% objective component paid
+  **0.0000** despite `objective_raw 0.694`. Hard-constraint mean 0.578, min 0.545
+  over 7 items; register recall_hard 0.727, precision 0.914, 3 wrong rows.
+  The agent's final message claimed "local audits passed for structural checks,
+  load equilibrium" — it checked feasibility in *a* scenario, not all of them.
+- **Verdict**: capability is confirmed as the dominant variable at this stage, and
+  the failure is now specific and fixable: **verify feasibility across every
+  scenario before optimising cost, and before sending `done`.** Labelled
+  `premature_done` (claimed a check it had not performed).
+- **Caveats**: two tasks, not 29; `foundation-strategy` is judge-graded and the
+  judge was the same model being graded, so 0.269 is an upper bound; the dev-set
+  revision (9ca4de83) differs from the one behind the template's 0.491.
