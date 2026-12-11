@@ -136,16 +136,22 @@ template's published 0.491**, which used Claude Opus 5.5 as judge.
 |---|---|---|---|---|
 | `tpl-baseline` | `claude-opus-5-5` | 29 | **0.491** | the template's committed artifacts (Opus judge) |
 | `alexandria-…-162157` | `gpt-oss-120b` | 2 | 0.000 | placeholder deliverables, 9 calls, 1 min |
-| `alexandria-kimi-…` | `kimi-k3.1` | 1 so far | **0.176** | 259+ calls, 59.6 min, 12.8M input tokens |
+| `alexandria-kimi-…` | `kimi-k3.1` | 2 | **0.222** | 448 calls, 116 min total, **25.4M input tokens** |
 
 ### Findings that matter
 
 1. **The agent ships placeholders and declares done.** gpt-oss produced
    `submission.zip` in 60 seconds and its own summary admitted the worksheets were
    "populated with placeholder rows". Labelled `premature_done`.
-2. **Capability dominates early.** Same harness, same judge, same task: 0.000 in
-   1 minute with gpt-oss, 0.176 in 60 minutes with Kimi, which ran two optimiser
-   scripts at ~175% CPU.
+2. **Capability dominates early.** Same harness, same judge, same two tasks:
+
+   | task | gpt-oss-120b | kimi-k3.1 |
+   |---|---|---|
+   | `wind-diaphragm-shear` | 0.00 | **0.18** |
+   | `foundation-strategy` | 0.00 | **0.27** |
+
+   Kimi ran two optimiser scripts at ~175% CPU inside the task container; gpt-oss
+   zipped placeholder spreadsheets in 60 seconds.
 3. **Cost is dominated by re-reading.** 12.8M input tokens for one task means the
    prompt is resent almost whole on every call. Prompt caching and compaction are
    the biggest lever on both score-per-dollar and the 128k context ceiling.

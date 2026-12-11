@@ -580,13 +580,16 @@ def cross_model() -> str:
   tasks = load_csv(DATA / "tasks.csv", TASK_FIELDS)
   by_model: Dict[str, List[Dict[str, str]]] = {}
   for r in runs:
-    if r["source"] == "results.json" and (num(r["n_tasks"]) or 0) >= 20:
+    # only runs we executed ourselves: the bootstrapped baseline used a different
+    # judge, so comparing it row-by-row would mix two rulers
+    if r["source"] == "results.json" and (num(r["n_measured"]) or 0) >= 1:
       by_model.setdefault(r["model_api"], []).append(r)
   lines = ["# Cross-model comparison (generated — do not edit)", ""]
   if len(by_model) < 2:
     lines += [
-        "Only one model has a dev-set run so far. Rubric criterion 3 (15 points) "
-        "wants the 29 dev tasks on **at least two models, ideally across families**.",
+        "Only one model has a measured dev-set run so far. Rubric criterion 3 "
+        "(15 points) wants the 29 dev tasks on **at least two models, ideally "
+        "across families**.",
         "",
         "Cheapest way to get there: keep the harness fixed and change `model_api` "
         "in `submission.yaml`, then run the dev set again. Same commit, other model.",
@@ -620,6 +623,11 @@ def cross_model() -> str:
   lines += ["", "Read the `spread` column: tasks where one model wins big are the "
                 "ones your harness is not making model-independent. Tasks both "
                 "score 0 on are harness problems, not model problems.", ""]
+  sizes = {m: int(num(latest[m]["n_measured"]) or 0) for m in model_names}
+  if len(set(sizes.values())) > 1:
+    lines += [f"Note: the runs compared different task counts "
+              f"({', '.join(f'{m.split(chr(47))[-1]}: {n}' for m, n in sizes.items())}); "
+              "a task missing from one model shows as —.", ""]
   return "\n".join(lines)
 
 

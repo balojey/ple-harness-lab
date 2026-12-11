@@ -1,5 +1,13 @@
 # Cross-model comparison (generated — do not edit)
 
-Only one model has a dev-set run so far. Rubric criterion 3 (15 points) wants the 29 dev tasks on **at least two models, ideally across families**.
+| task | gpt-oss-120b | openai-compatible/kimi-k3.1 | spread |
+|---|---|---|---|
+| `foundation-strategy` | 0.00 | 0.27 | 0.27 |
+| `wind-diaphragm-shear` | 0.00 | 0.18 | 0.18 |
 
-Cheapest way to get there: keep the harness fixed and change `model_api` in `submission.yaml`, then run the dev set again. Same commit, other model.
+| model | mean | tokens in/out | cost |
+|---|---|---|---|
+| gpt-oss-120b | **0.000** | 154334/11542 | — |
+| openai-compatible/kimi-k3.1 | **0.222** | 25353599/192437 | — |
+
+Read the `spread` column: tasks where one model wins big are the ones your harness is not making model-independent. Tasks both score 0 on are harness problems, not model problems.
