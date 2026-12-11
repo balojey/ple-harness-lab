@@ -47,7 +47,7 @@ sed -i 's|npm ci --prefix {src} --no-fund --no-audit|npm ci --prefix {src} --no-
 
 echo "=== dev entry: $ENTRY (model openai-compatible/$MODEL via $PROXY) ==="
 cd ple
-uv run python eval/run.py "$ENTRY" --tasks "$TASKS" \
+"${INHIBIT[@]}" uv run python eval/run.py "$ENTRY" --tasks "$TASKS" \
   --model-base-url "$PROXY/v1" --env-file "$HOME/ple.env"
 rc=$?
 echo "eval exited $rc at $(date -u +%FT%TZ)"

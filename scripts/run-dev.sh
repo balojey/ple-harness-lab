@@ -30,12 +30,17 @@ export TMPDIR="$HOME/tmp"
 # eval/run.py lives in the competition repo; `../harness` is relative to it
 cd ple
 
+# a suspended machine freezes CLOCK_MONOTONIC, so every timeout pauses too
+# (D008): hold the machine awake for the duration of the run
+INHIBIT=()
+command -v systemd-inhibit >/dev/null && INHIBIT=(systemd-inhibit --what=sleep:idle --mode=block --why="PLE dev run")
+
 TASKS=${1:-}
 ARGS=(../harness --env-file "$HOME/ple.env")
 [ -n "$TASKS" ] && ARGS+=(--tasks "$TASKS")
 
 echo "started $(date -u +%FT%TZ)  tasks=${TASKS:-all}"
-uv run python eval/run.py "${ARGS[@]}"
+"${INHIBIT[@]}" uv run python eval/run.py "${ARGS[@]}"
 rc=$?
 echo "eval exited $rc at $(date -u +%FT%TZ)"
 cd ..

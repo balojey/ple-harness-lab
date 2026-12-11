@@ -197,3 +197,26 @@ Template:
      `done` rather than block forever.
   Both matter beyond the dev loop: a hang on one hidden task costs that task and
   burns wall clock, and Stage 2 runs each finalist three times.
+
+## D008 — Correction to D007: the hang was suspend, not the harness — 2026-12-11
+
+- **Commit**: workspace only   **Run**: `alexandria-kimi-k3-1-20261210-171348`
+- **Finding**: the machine was suspended overnight. Measured on resume:
+  boot time (CLOCK_BOOTTIME, counts suspend) **24.04 h** vs `time.monotonic()`
+  (excludes suspend) **7.25 h**, i.e. **16.79 h suspended**, matching `pi`'s
+  17.02 h "elapsed". Python's `time.monotonic()` and asyncio's clock do not
+  advance during suspend, so Harbor's 6-hour agent limit and every timeout in
+  the harness were frozen too.
+- **What D007 got wrong**: it attributed the 17 hours to a hung tool call and
+  said Harbor's limit "did not fire". Both are explained by suspend. The Kimi
+  control is **void** — it must be re-run.
+- **What D007 still gets right**: after resume the WebSocket was dead and `pi`
+  waited in `ep_poll` with no sockets and 0% CPU, i.e. a lost connection with no
+  recovery. A network blip on an evaluation host would produce the same stall,
+  so the watchdog remains worthwhile — but it is robustness, not the explanation
+  for this run, and it is no longer the top priority.
+- **Mitigation**: `scripts/run-dev*.sh` now wrap the run in
+  `systemd-inhibit --what=sleep:idle --mode=block`, so a long run cannot be
+  suspended mid-flight. Suspend is still possible manually; check
+  `python3 -c "print(open('/proc/uptime').read())"` against `time.monotonic()`
+  before trusting any wall-clock anomaly in a run.
