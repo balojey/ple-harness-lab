@@ -164,6 +164,18 @@ installed" and "docker works" are different facts on this machine.
 
 ---
 
+## Repositories
+
+| Repo | What | Visibility |
+|---|---|---|
+| [balojey/ple-harness-lab](https://github.com/balojey/ple-harness-lab) | this lab: ledger, docs, scripts, Bedrock proxy | private |
+| [balojey/alexandria-ple](https://github.com/balojey/alexandria-ple) | the competition entry (`alexandria`): `submission.yaml`, `serve.py`, `harness.py`, `artifacts/` | private + PLE-submission GitHub App, public at competition close |
+
+The entry is a separate repo because the evaluator clones it, builds it, and
+grades its `artifacts/`; the kit requires it to be the root of its own repository.
+
+---
+
 ## Links
 
 - Competition: <https://www.kaggle.com/competitions/physical-engineerings-last-exam>

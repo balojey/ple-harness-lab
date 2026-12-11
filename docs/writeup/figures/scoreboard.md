@@ -9,6 +9,8 @@
 | `alexandria-20261210-161626` | 12-10T15:18 | gpt-oss-120b | b30d9100 | — | **0.000** | 1/1 | 3190/1619 | — |
 | `alexandria-20261210-161706` | 12-10T15:21 | gpt-oss-120b | — | — | **0.000** | 1/2 | 364376/15107 | — |
 | `alexandria-20261210-162157` | 12-10T15:25 | gpt-oss-120b | b30d9100 | +first-measured | **0.000** | 2/2 | 154334/11542 | — |
+| `alexandria-kimi-k3-1-20261210-171348` | 12-11T09:16 | openai-compatible/kimi-k3.1 | — | — | **0.000** | 0/2 | 2715229/52770 | — |
+| `alexandria-kimi-k3-1-20261211-102748` | 12-11T11:25 | openai-compatible/kimi-k3.1 | — | — | **0.222** | 2/2 | 25353599/192437 | — |
 | `tpl-baseline` | 10-20T03:33 | claude-opus-5-5 | 6ab05b9f | baseline | **0.491** | 29/29 | — | — |
 
 Best: **0.491** on `tpl-baseline` (google-cloud/claude-opus-5-5, commit 6ab05b9f). Stage 2 needs a mean of at least **0.138** to reach the prize frontier.
