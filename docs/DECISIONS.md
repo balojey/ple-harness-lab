@@ -168,3 +168,32 @@ Template:
 - **Next experiment**: the same two tasks on `kimi-k3.1` through the same proxy.
   If Kimi also ships placeholders, the harness is the cause; if Kimi does the
   work, capability is. Two tasks, minutes, cents.
+
+## D007 — The Kimi control hung: no watchdog, and one task blocked the set — 2026-12-11
+
+- **Commit**: `harness` b30d910   **Run**: `alexandria-kimi-k3-1-20261210-171348`
+- **Change**: the D006 control — same two tasks, `kimi-k3.1` instead of
+  gpt-oss-120b, same judge, through the same proxy.
+- **Hypothesis**: if Kimi also ships placeholders the harness is at fault; if it
+  does the calculations, model capability is.
+- **Result**: no score. Kimi made **65 model calls** (gpt-oss made 9) and was
+  still working, then `pi` hung:
+  - `pi` process state `Ssl`, **0.0% CPU**, `wchan=ep_poll`, **no open sockets**
+    for 17 hours. It is not waiting on the model; it is waiting on a tool result
+    that never arrived.
+  - The proxy stayed healthy throughout (65 × HTTP 200), so the model path is
+    not the cause. The stall is in the tool/relay path.
+  - Harbor's 6-hour agent limit **did not fire**; the trial ran 17 h.
+  - Because `eval/run.py` runs tasks sequentially, `foundation-strategy` never
+    started. One stuck tool call blocked the whole set.
+- **Verdict**: the control is inconclusive on capability and decisive on
+  robustness. Two defects to fix in our harness, in this order:
+  1. **A hard deadline that does not depend on events.** `run_process`'s
+     `stop_before_sec` check only runs when Pi emits an event, so an agent that
+     goes silent is never stopped. A timer must terminate Pi and send `done`
+     with the last final message.
+  2. **A no-progress watchdog.** If no model call and no tool result arrives for
+     N minutes, or a relay request has no reply, the session must end with
+     `done` rather than block forever.
+  Both matter beyond the dev loop: a hang on one hidden task costs that task and
+  burns wall clock, and Stage 2 runs each finalist three times.

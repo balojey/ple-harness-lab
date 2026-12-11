@@ -26,3 +26,6 @@ Thumbs.db
 
 # local run logs (the ledger keeps the numbers)
 /runs-logs/
+
+# throwaway dev entries for non-submission models
+/.bench/
