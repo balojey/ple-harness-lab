@@ -1,6 +1,6 @@
 # Failure breakdown (generated — do not edit)
 
-Focus run: `alexandria-kimi-k3-1-20261211-102748` (openai-compatible/kimi-k3.1, mean 0.222), 2 of 2 tasks below 0.5.
+Focus run: `alexandria-kimi-k3-1-20261214-095331` (openai-compatible/kimi-k3.1, mean 0.065), 2 of 2 tasks below 0.5.
 
 | label | group | what it means | count |
 |---|---|---|---|
@@ -14,12 +14,12 @@ Unlabelled failures (label these before the writeup):
 
 | task | domain | score |
 |---|---|---|
-| `foundation-strategy` | Civil engineering | 0.269 |
+| `wind-diaphragm-shear` | Structural engineering | 0.130 |
 
 
 ## By domain
 
 | domain | mean | tasks |
 |---|---|---|
-| Structural engineering | 0.176 | 1 |
-| Civil engineering | 0.269 | 1 |
+| Civil engineering | 0.000 | 1 |
+| Structural engineering | 0.130 | 1 |

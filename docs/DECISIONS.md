@@ -270,3 +270,36 @@ Template:
   next change is a mechanical guard: refuse `done` on deliverables that look like
   placeholders, and re-prompt when an agent finishes in a small fraction of the
   budget.
+
+## D011 — Both prompt rewrites lost; the template's prompt is the better harness — 2026-12-14
+
+- **Runs**: `alexandria-kimi-k3-1-20261211-102748` (v0, 0.222),
+  `…-20261211-163749` (v1, killed at 87 min with no deliverable),
+  `…-20261214-095331` (v2, 0.065).
+- **Change**: two successive rewrites of the prompt Pi receives.
+  - **v1**: six mandatory steps — inventory and read first, state deliverable
+    paths, compute with code, never leave placeholders, verify feasibility in
+    every scenario, then summarise; "you have a large time budget, do not stop
+    early".
+  - **v2**: v1 plus "write a complete first version as soon as you have the
+    numbers, then refine it in place".
+- **Result** (same model `kimi-k3.1`, same judge, same two tasks):
+
+  | prompt | wind | foundation | mean | foundation duration |
+  |---|---|---|---|---|
+  | template (v0) | **0.176** | **0.269** | **0.222** | 56.2 min |
+  | v1 | — | — | killed | (nothing written at 87 min) |
+  | v2 | 0.130 | 0.000 | 0.065 | 14.6 min |
+
+- **Verdict**: reverted both, restoring the template's prompt verbatim
+  (`54b8d4d`). Two mechanisms, both plausible:
+  1. A six-step checklist displaces computation. v1 spent its budget reading and
+     checking and never produced a file.
+  2. "Write a complete first version early" licenses stopping. v2 cut
+     `foundation-strategy` from 56.2 to 14.6 minutes and from 0.269 to 0.000 — the
+     agent treated its first version as the deliverable.
+- **Keep**: vendoring `node_modules` (build 62 min → **90 s**), which is unrelated
+  to behaviour and unlocks iteration speed.
+- **Lesson for the writeup**: the prompt is a load-bearing part of the harness and
+  longer is not better. Every future prompt change is one clause at a time, on 8
+  tasks, against the template as the control.
