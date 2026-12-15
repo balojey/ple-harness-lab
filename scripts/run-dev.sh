@@ -33,7 +33,11 @@ cd ple
 # a suspended machine freezes CLOCK_MONOTONIC, so every timeout pauses too
 # (D008): hold the machine awake for the duration of the run
 INHIBIT=()
-command -v systemd-inhibit >/dev/null && INHIBIT=(systemd-inhibit --what=sleep:idle --mode=block --why="PLE dev run")
+# only where it actually works: on EC2 there is no session for polkit and
+# systemd-inhibit refuses without running the command at all
+if command -v systemd-inhibit >/dev/null 2>&1 && systemd-inhibit --what=sleep:idle --mode=block --why=probe true 2>/dev/null; then
+  INHIBIT=(systemd-inhibit --what=sleep:idle --mode=block --why="PLE dev run")
+fi
 
 TASKS=${1:-}
 ARGS=(../harness --env-file "$HOME/ple.env")

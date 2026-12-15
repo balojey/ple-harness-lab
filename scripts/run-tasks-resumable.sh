@@ -41,15 +41,14 @@ for t in "${LIST[@]}"; do
     continue
   fi
   echo "== task $t   $(date -u +%FT%TZ)"
-  if scripts/run-dev-model.sh "$MODEL" "$t"; then
-    if measured "$t"; then
-      echo "$t" >> "$STATE"
-      echo "== done $t"
-    else
-      echo "!! $t ran but is not measured; not recording it"
-    fi
+  scripts/run-dev-model.sh "$MODEL" "$t" || true
+  # record on the evidence (measured), not on eval's exit code: eval exits 1 for
+  # warnings even when the task was measured
+  if measured "$t"; then
+    echo "$t" >> "$STATE"
+    echo "== done $t"
   else
-    echo "!! $t failed; leaving it unrecorded"
+    echo "!! $t ran but is not measured; not recording it"
   fi
 done
 echo "== completed: $(tr '\n' ' ' < "$STATE")"

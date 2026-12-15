@@ -12,4 +12,13 @@ alexandria-kimi-k3-1-20261211-163749,2026-12-11T17:05:34Z,alexandria-kimi-k3-1,o
 alexandria-kimi-k3-1-20261214-095331,2026-12-14T10:07:59Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.065079,2,2,15952899,15000331,121702,,4351,+v2-early-write,,results.json
 alexandria-kimi-k3-1-20261214-160429,2026-12-14T15:06:13Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,,0.0,1,0,,,,,,,,results.json
 alexandria-kimi-k3-1-20261215-123714,2026-12-15T12:15:20Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.153968,1,1,7385780,7068891,108482,,2202,,,results.json
+alexandria-kimi-k3-1-20261215-150421,2026-12-15T16:14:24Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,,0.192857,1,1,24344973,23442327,229440,,4073,,,results.json
+alexandria-kimi-k3-1-20261215-152231,2026-12-15T14:56:14Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,,0.0,1,0,,,,,,,,results.json
+alexandria-kimi-k3-1-20261215-153243,2026-12-15T16:42:00Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,,0.246753,1,1,2807414,2652666,55956,,571,,,results.json
+alexandria-kimi-k3-1-20261215-161428,2026-12-15T16:33:16Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,,0.0,1,1,5449194,4799134,40091,,1004,,,results.json
+alexandria-kimi-k3-1-20261215-163318,2026-12-15T16:39:21Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,,0.0,1,1,974578,931371,55830,,318,,,results.json
+alexandria-kimi-k3-1-20261215-163923,2026-12-15T17:16:06Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,,0.770847,1,1,16353005,15636907,154494,,2088,,,results.json
+alexandria-kimi-k3-1-20261215-164202,2026-12-15T16:53:47Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,,0.0,1,1,3392158,2974725,16195,,598,,,results.json
+alexandria-kimi-k3-1-20261215-171607,2026-12-15T17:41:08Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,,0.0,1,1,5326068,4315134,39932,,1446,,,results.json
+alexandria-kimi-k3-1-20261215-174109,2026-12-15T17:49:45Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,,0.317073,1,1,2131168,2030253,26757,,239,,,results.json
 tpl-baseline,2026-10-20T03:33:56Z,my-harness,google-cloud/claude-opus-5-5,6ab05b9f5f256b4ce148c20498b255712fdfbf26,false,0.491242,29,29,,,,,,baseline,committed template artifacts (no token counts),manifest.json

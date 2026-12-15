@@ -22,7 +22,11 @@ fi
 
 # a suspended machine freezes CLOCK_MONOTONIC, so every timeout pauses too (D008)
 INHIBIT=()
-command -v systemd-inhibit >/dev/null && INHIBIT=(systemd-inhibit --what=sleep:idle --mode=block --why="PLE dev run")
+# only where it actually works: on EC2 there is no session for polkit and
+# systemd-inhibit refuses without running the command at all
+if command -v systemd-inhibit >/dev/null 2>&1 && systemd-inhibit --what=sleep:idle --mode=block --why=probe true 2>/dev/null; then
+  INHIBIT=(systemd-inhibit --what=sleep:idle --mode=block --why="PLE dev run")
+fi
 
 MODEL=${1:?usage: run-dev-model.sh <model> <task-id[,task-id...]>}
 TASKS=${2:?usage: run-dev-model.sh <model> <task-id[,task-id...]>}
@@ -40,6 +44,8 @@ for f in serve.py harness.py taskbridge.py task-tools.ts package.json package-lo
          requirements.txt LICENSE; do
   [ -f "harness/$f" ] && cp "harness/$f" "$ENTRY/"
 done
+# vendored deps: copy so the builder skips npm ci
+[ -d harness/node_modules ] && cp -r harness/node_modules "$ENTRY/"
 { sed -e "s/^name: .*/name: alexandria-$SLUG/" \
       -e "s|^model_api: .*|model_api: openai-compatible/$MODEL|" \
       harness/submission.yaml

@@ -349,3 +349,47 @@ Template:
      means we tuned to the flagship, not the harness — record it as such.
   4. **Record the flagship decision and every cycle** (which changes, flagship
      score, 8-task scores) so the writeup's ablation table writes itself.
+
+## D014 — 8-task baseline (template prompt, kimi-k3.1, rev cff3e546): mean 0.2102 — 2026-12-16
+
+- **Runs**: `alexandria-kimi-k3-1-20261215-123714` (wind) + seven
+  `…-20261215-15*`/`16*` runs on EC2. 8/8 measured.
+- **Conditions**: template prompt, `kimi-k3.1` (via Bedrock proxy), judge
+  `kimi-k3.1`, dataset `cff3e546812e`, 41–68 min/task, 64.8M input / 0.71M
+  output tokens total.
+
+  | task | grading | score | min |
+  |---|---|---|---|
+  | lv-cable-sizing | checks-judge | **0.771** | 34.8 |
+  | les-mesh-resolution | rubric | 0.317 | 4.0 |
+  | solar-supplemental-review | rubric | 0.247 | 9.5 |
+  | roof-deck-design | checks | 0.193 | 67.9 |
+  | wind-diaphragm-shear | checks | 0.154 | 36.7 |
+  | data-center-site-model | checks | 0.000 | 5.3 |
+  | foundation-strategy | checks-judge | 0.000 | 16.7 |
+  | heat-rejection-life-cycle-cost | checks | 0.000 | 24.1 |
+  | **mean** | | **0.2102** | |
+
+- **Failures**:
+  - `foundation-strategy`: agent stopped mid-work at 16.7 min; verifier
+    `ERR_NO_SUBMISSION` — no `submission.zip` → `premature_done`.
+  - `heat-rejection-life-cycle-cost`: stopped mid-thought at 24.1 min, no files
+    collected → `premature_done`.
+  - `data-center-site-model`: model.ifc delivered but verifier
+    `GEOMETRY_INVALID` ("DH_P1 overlaps SUB") — the only structural failure of
+    the three zeros; not yet labelled (needs diagnosis).
+- **Comparison** (same tasks, template's committed Opus 5.5 artifacts, older
+  revision, Opus judge): 0.316 / 0.286 / 0.000 / 1.000 / 0.907 / 0.208 / 0.692 /
+  0.537, mean 0.491 — Kimi + template prompt is 0.21 vs Opus's 0.49, as expected.
+- **Verdict**: this is the baseline every ablation is measured against.
+
+## D015 — Flagship selected: `wind-diaphragm-shear` — 2026-12-16
+
+- **Choice**: `wind-diaphragm-shear` — `checks` task (deterministic), 37 min,
+  0.154, with a verifier that names every failing constraint family
+  (`feasible_all_scenarios: False`, `O_raw 0.774 → paid 0.000`).
+- **Why not the highest score**: `lv-cable-sizing` (0.771) has little headroom;
+  rubric tasks carry judge noise. The flagship is where a harness change has
+  room to show.
+- **Rule (D013)**: substantial changes run on the flagship only; after up to 3
+  that help, validate on the other 7.

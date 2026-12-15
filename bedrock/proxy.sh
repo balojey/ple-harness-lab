@@ -36,8 +36,13 @@ case "${1:-status}" in
   start)
     key
     [ -f "$PID" ] && kill -0 "$(cat "$PID")" 2>/dev/null && { echo "already running (pid $(cat "$PID"))"; exit 0; }
-    command -v aws >/dev/null || { echo "aws cli missing" >&2; exit 1; }
-    aws sts get-caller-identity >/dev/null 2>&1 || { echo "no working AWS credentials (aws sts get-caller-identity failed)" >&2; exit 1; }
+    if command -v aws >/dev/null 2>&1; then
+      aws sts get-caller-identity >/dev/null 2>&1 || { echo "no working AWS credentials (aws sts get-caller-identity failed)" >&2; exit 1; }
+    elif grep -qi amazon /sys/devices/virtual/dmi/id/sys_vendor 2>/dev/null; then
+      :  # EC2 instance role via IMDS; boto3 picks it up
+    else
+      echo "aws cli missing and not on EC2 (no instance role)" >&2; exit 1
+    fi
     nohup uv run --no-project --python 3.11 --with 'litellm[proxy]==1.90.0' litellm \
       --config "$CONF" --host "${MODEL_PROXY_HOST:-0.0.0.0}" --port "$PORT" \
       >"$LOG" 2>&1 &
