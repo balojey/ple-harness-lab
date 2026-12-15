@@ -393,3 +393,22 @@ Template:
   room to show.
 - **Rule (D013)**: substantial changes run on the flagship only; after up to 3
   that help, validate on the other 7.
+
+## D016 — Ablation 1 on the flagship: every constraint family, every load case — 2026-12-16
+
+- **Commit**: `harness` 275a631   **Run**: pending (`flagship-v3.log` on EC2)
+  **Tag**: `+v3-all-families`
+- **Change**: one sentence added to the template prompt (everything else
+  identical):
+  > "Before you finish, list every constraint family named in the criteria
+  > documents and check the design against each one in every load case; do not
+  > report all checks passed for a family you did not check."
+- **Hypothesis**: `wind-diaphragm-shear` rises above **0.154**. Specifically:
+  `feasible_all_scenarios` flips to True for the families the agent previously
+  ignored (G3_PIERS, G11_EMBED_SPACING, G14_SCHEDULE, F9–F12 agreement, D1), or
+  at least `register.recall_hard` rises above 0.727 and `mean_p` above 0.385.
+- **Falsification**: score ≤ 0.154 with the same failing families → the prompt
+  is not the lever; the next candidate is structural (a second verification
+  pass after the deliverable exists).
+- **Cost**: one flagship run, ~40–60 min, ~7–25M input tokens.
+- **Result**: pending.
