@@ -327,3 +327,25 @@ Template:
   against the template prompt as control; anything that touches `harness/` waits
   until the in-flight run finishes, because the runner re-copies the entry per
   task and an edit would contaminate the remaining tasks.
+
+## D013 — Flagship protocol: iterate on one task, validate on the other seven — 2026-12-15
+
+- **Rule**: once the 8-task baseline is complete, pick **one flagship task** from
+  the 8. Every substantial harness change runs **only** on the flagship. After up
+  to **3** substantial improvements that helped there, run the current harness on
+  the **other 7** to check the gains generalise. Repeat the cycle.
+- **Why**: an 8-task run is ~8 h of wall-clock and ~100 M tokens; a single task is
+  ~40–60 min. A funnel lets us try more ideas per day without pretending one task
+  is the dev set.
+- **Guardrails** (the parts that make it safe rather than wishful):
+  1. **Flagship = a `checks` task with headroom and a detailed verifier.** A
+     deterministic grader makes small deltas legible (a rubric task's judge noise
+     would swamp them). Preference: `wind-diaphragm-shear` — 0.154, 37 min, and
+     its verifier names the failing constraint families.
+  2. **One change at a time, even on the flagship.** Three accumulated changes
+     whose effects cannot be separated are three uncontrolled experiments.
+  3. **`foundation-strategy` (judge-graded) and the rubric tasks stay as the
+     honesty check.** A gain that shows on the flagship but not on the other 7
+     means we tuned to the flagship, not the harness — record it as such.
+  4. **Record the flagship decision and every cycle** (which changes, flagship
+     score, 8-task scores) so the writeup's ablation table writes itself.

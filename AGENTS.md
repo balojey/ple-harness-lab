@@ -123,6 +123,16 @@ gets us into the one that pays.
 
 ---
 
+## 5b. Flagship protocol (D013)
+
+Once the 8-task baseline is complete, pick one flagship task (prefer a `checks`
+task with headroom and a detailed verifier). Substantial harness changes run on
+the flagship only; after up to three that help there, run the other seven to
+check the gains generalise. One change at a time, record every cycle, and treat
+a flagship-only gain as a warning that we tuned to the flagship.
+
+---
+
 ## 6. Timeline — 27 days, not nine weeks
 
 Today is 9 Dec 2026. The deadline is **5 Jan 2027 23:59 UTC**. The competition
