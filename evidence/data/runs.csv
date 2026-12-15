@@ -10,4 +10,6 @@ alexandria-kimi-k3-1-20261210-171348,2026-12-11T09:16:28Z,alexandria-kimi-k3-1,o
 alexandria-kimi-k3-1-20261211-102748,2026-12-11T11:25:52Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.22247,2,2,25353599,24060642,192437,,6953,,,results.json
 alexandria-kimi-k3-1-20261211-163749,2026-12-11T17:05:34Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,,0.0,2,0,9026804,8826601,59239,,5243,,,results.json
 alexandria-kimi-k3-1-20261214-095331,2026-12-14T10:07:59Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.065079,2,2,15952899,15000331,121702,,4351,+v2-early-write,,results.json
+alexandria-kimi-k3-1-20261214-160429,2026-12-14T15:06:13Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,,0.0,1,0,,,,,,,,results.json
+alexandria-kimi-k3-1-20261215-123714,2026-12-15T12:15:20Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.153968,1,1,7385780,7068891,108482,,2202,,,results.json
 tpl-baseline,2026-10-20T03:33:56Z,my-harness,google-cloud/claude-opus-5-5,6ab05b9f5f256b4ce148c20498b255712fdfbf26,false,0.491242,29,29,,,,,,baseline,committed template artifacts (no token counts),manifest.json

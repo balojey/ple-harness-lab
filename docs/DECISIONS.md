@@ -303,3 +303,27 @@ Template:
 - **Lesson for the writeup**: the prompt is a load-bearing part of the harness and
   longer is not better. Every future prompt change is one clause at a time, on 8
   tasks, against the template as the control.
+
+## D012 — Scope locked to the 8-task baseline until the harness and writeup win — 2026-12-15
+
+- **Change**: no work on the other 21 dev tasks, no full-set runs, no new task
+  images, no runs outside the 8, until the harness and writeup are submission-grade.
+- **The 8** (2 per discipline; 4 `checks`, 2 `checks-judge`, 2 `rubric`):
+  `wind-diaphragm-shear`, `roof-deck-design` (structural);
+  `foundation-strategy`, `data-center-site-model` (civil);
+  `lv-cable-sizing`, `solar-supplemental-review` (electrical);
+  `heat-rejection-life-cycle-cost`, `les-mesh-resolution` (mechanical).
+- **Why**: image builds cost ~1 h each on this network, so 29 tasks is a 29-hour
+  tax that buys no information the 8 cannot give. The 8 cover every discipline
+  and every grading mode.
+- **What the final submission still needs (plan for, do not do now)**:
+  1. `artifacts/` for all 29 dev tasks in the submitted commit — missing folders
+     count 0, so a full 29-task run on the declared model happens once, after the
+     harness is frozen, with all 21 remaining images prebuilt overnight.
+  2. Rubric criterion 3 asks for the 29 dev tasks on ≥2 models; with 8 tasks we
+     report honestly and, if time allows, run the 29×2 sweep after the harness is
+     frozen (images already built by then).
+- **Ablation protocol on the 8**: one clause or one structural change at a time
+  against the template prompt as control; anything that touches `harness/` waits
+  until the in-flight run finishes, because the runner re-copies the entry per
+  task and an edit would contaminate the remaining tasks.
