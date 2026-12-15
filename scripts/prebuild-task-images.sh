@@ -22,7 +22,7 @@ if ! docker info >/dev/null 2>&1; then
 fi
 
 TASKS=${1:?usage: prebuild-task-images.sh <task-id[,task-id...]>}
-TASKS_REV=$(ls -d "$HOME"/plebench-cache/tasks/*/tasks 2>/dev/null | head -1)
+TASKS_REV=$(ls -dt "$HOME"/plebench-cache/tasks/*/tasks 2>/dev/null | head -1)
 [ -n "$TASKS_REV" ] || { echo "no downloaded dev tasks; run eval/run.py once" >&2; exit 1; }
 
 IFS=',' read -ra LIST <<< "$TASKS"

@@ -94,6 +94,17 @@ whatever Python the kit pulls.
 
 ---
 
+### The 8-task baseline after any reboot
+
+```bash
+scripts/resume-8.sh
+```
+
+Cleans dead containers, starts the proxy, and resumes the 8-task baseline. Tasks
+already measured are skipped (recorded in `runs-logs/done-kimi-k3-1.txt`); the
+rest are retried. Progress is per task, so a power-off costs at most the task in
+flight.
+
 ### After a reboot
 
 Power loss kills any run and every container (they come back as `Exited (255)`),
