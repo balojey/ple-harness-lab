@@ -445,3 +445,23 @@ Template:
   the same model does not catch it either; next move is a task-agnostic tool
   (IFC/schedule cross-check) or accept the ceiling and pivot to the writeup.
 - **Cost**: first pass + audit pass (~1.5× one run).
+
+## D019 — Ablation 2 result: the audit pass worked — 0.154 → 0.257 — 2026-12-16
+
+- **Run**: `alexandria-kimi-k3-1-20261216-004813` on `wind-diaphragm-shear`
+  (v4 = template prompt + independent audit pass).
+- **Result**: **0.2571** vs 0.154 baseline, **+0.103** (+67%). 43.8 min
+  (baseline 36.7), 14.1M in / 138k out. The audit pass ran (59 "audit" mentions
+  in the transcript; the agent wrote `work/audit.py`).
+- **Verifier**:
+  - `mean_p` **0.385 → 0.643** (+0.258) and `grader_reward` 0.060 → 0.165.
+  - **`G3_PIERS`, `G11_EMBED_SPACING`, `G14_SCHEDULE` no longer fail** — the
+    three families that were stuck at 7/7 in baseline and v3 are gone.
+  - Register: precision 0.878 → 0.976, wrong rows 5 → 1, recall_hard 0.727
+    (unchanged; rows filed 41).
+  - Still failing: `F9_SHEAR_AGREE` (7/7), `F10_REACT_AGREE` (7/7),
+    `F12_CHORD_AGREE` (4/7), `F4_PIER_BASE` (2/7). `feasible_all_scenarios`
+    still False → the 60% objective component still pays 0 (O_raw 0.586).
+- **Verdict**: **kept.** First change to beat the template prompt. The remaining
+  failures are the *_AGREE_* family — cross-deliverable consistency checks — and
+  feasibility, which is the next target.

@@ -38,6 +38,8 @@
 <text x="280.4" y="354.0" fill="#333">alexandria-kimi-k3-1-20261211-163749</text>
 <circle cx="340.0" cy="331.9" r="5" fill="#d62728" opacity="0.85"/>
 <text x="347.0" y="325.9" fill="#333">+v3-all-families</text>
+<circle cx="394.3" cy="282.9" r="5" fill="#d62728" opacity="0.85"/>
+<text x="401.3" y="276.9" fill="#333">+v4-audit-pass</text>
 <circle cx="437.5" cy="340.5" r="5" fill="#d62728" opacity="0.85"/>
 <text x="444.5" y="334.5" fill="#333">+v2-early-write</text>
 <circle cx="447.7" cy="128.7" r="5" fill="#d62728" opacity="0.85"/>
