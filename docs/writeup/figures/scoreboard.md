@@ -17,15 +17,25 @@
 | `alexandria-kimi-k3-1-20261215-163318` | 12-15T16:39 | openai-compatible/kimi-k3.1 | — | +baseline-8 | **0.000** | 1/1 | 974578/55830 | — |
 | `alexandria-kimi-k3-1-20261215-164202` | 12-15T16:53 | openai-compatible/kimi-k3.1 | — | +baseline-8 | **0.000** | 1/1 | 3392158/16195 | — |
 | `alexandria-kimi-k3-1-20261215-171607` | 12-15T17:41 | openai-compatible/kimi-k3.1 | — | +baseline-8 | **0.000** | 1/1 | 5326068/39932 | — |
+| `alexandria-kimi-k3-1-20261216-090438` | 12-16T09:05 | openai-compatible/kimi-k3.1 | — | — | **0.000** | 0/1 | — | — |
+| `alexandria-kimi-k3-1-20261216-090439` | 12-16T09:05 | openai-compatible/kimi-k3.1 | — | — | **0.000** | 0/1 | — | — |
+| `alexandria-kimi-k3-1-20261216-110429` | 12-16T12:21 | openai-compatible/kimi-k3.1 | — | +v4-audit-pass | **0.000** | 1/1 | 15976613/137688 | — |
+| `alexandria-kimi-k3-1-20261216-123954` | 12-16T12:59 | openai-compatible/kimi-k3.1 | — | — | **0.000** | 0/1 | — | — |
+| `alexandria-kimi-k3-1-20261216-111821` | 12-16T12:18 | openai-compatible/kimi-k3.1 | — | +v4-audit-pass | **0.057** | 1/1 | 11575509/86479 | — |
 | `alexandria-kimi-k3-1-20261214-095331` | 12-14T10:07 | openai-compatible/kimi-k3.1 | — | +v2-early-write | **0.065** | 2/2 | 15952899/121702 | — |
 | `alexandria-kimi-k3-1-20261215-235911` | 12-16T00:41 | openai-compatible/kimi-k3.1 | — | +v3-all-families | **0.094** | 1/1 | 11839006/81798 | — |
 | `alexandria-kimi-k3-1-20261215-123714` | 12-15T12:15 | openai-compatible/kimi-k3.1 | — | +baseline-8 | **0.154** | 1/1 | 7385780/108482 | — |
 | `alexandria-kimi-k3-1-20261215-150421` | 12-15T16:14 | openai-compatible/kimi-k3.1 | — | +baseline-8 | **0.193** | 1/1 | 24344973/229440 | — |
+| `alexandria-kimi-k3-1-20261216-014343` | 12-16T03:25 | openai-compatible/kimi-k3.1 | — | — | **0.198** | 1/1 | 16414983/126686 | — |
 | `alexandria-kimi-k3-1-20261211-102748` | 12-11T11:25 | openai-compatible/kimi-k3.1 | — | — | **0.222** | 2/2 | 25353599/192437 | — |
 | `alexandria-kimi-k3-1-20261215-153243` | 12-15T16:42 | openai-compatible/kimi-k3.1 | — | +baseline-8 | **0.247** | 1/1 | 2807414/55956 | — |
 | `alexandria-kimi-k3-1-20261216-004813` | 12-16T01:33 | openai-compatible/kimi-k3.1 | — | +v4-audit-pass | **0.257** | 1/1 | 14095137/138210 | — |
+| `alexandria-kimi-k3-1-20261216-090630-2` | 12-16T11:04 | openai-compatible/kimi-k3.1 | — | +v4-audit-pass | **0.267** | 1/1 | 35537137/286900 | — |
 | `alexandria-kimi-k3-1-20261215-174109` | 12-15T17:49 | openai-compatible/kimi-k3.1 | — | +baseline-8 | **0.317** | 1/1 | 2131168/26757 | — |
+| `alexandria-kimi-k3-1-20261216-121855` | 12-16T12:28 | openai-compatible/kimi-k3.1 | — | +v4-audit-pass | **0.329** | 1/1 | 3868355/48701 | — |
 | `tpl-baseline` | 10-20T03:33 | claude-opus-5-5 | 6ab05b9f | baseline | **0.491** | 29/29 | — | — |
+| `alexandria-kimi-k3-1-20261216-090630` | 12-16T11:18 | openai-compatible/kimi-k3.1 | — | +v4-audit-pass | **0.763** | 1/1 | 39745486/236900 | — |
 | `alexandria-kimi-k3-1-20261215-163923` | 12-15T17:16 | openai-compatible/kimi-k3.1 | — | +baseline-8 | **0.771** | 1/1 | 16353005/154494 | — |
+| `alexandria-kimi-k3-1-20261216-122143` | 12-16T12:39 | openai-compatible/kimi-k3.1 | — | +v4-audit-pass | **1.000** | 1/1 | 5505492/134306 | — |
 
-Best: **0.771** on `alexandria-kimi-k3-1-20261215-163923` (openai-compatible/kimi-k3.1, commit —). Stage 2 needs a mean of at least **0.138** to reach the prize frontier.
+Best: **1.000** on `alexandria-kimi-k3-1-20261216-122143` (openai-compatible/kimi-k3.1, commit —). Stage 2 needs a mean of at least **0.138** to reach the prize frontier.

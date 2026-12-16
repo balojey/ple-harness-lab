@@ -12,19 +12,26 @@ Axis: **tokens (input + output)**. Mark on the final figure where accuracy plate
 | `alexandria-kimi-k3-1-20261210-171348` | 2,767,999 | 0.000 | — |
 | `alexandria-kimi-k3-1-20261215-153243` | 2,863,370 | 0.247 | +baseline-8 |
 | `alexandria-kimi-k3-1-20261215-164202` | 3,408,353 | 0.000 | +baseline-8 |
+| `alexandria-kimi-k3-1-20261216-121855` | 3,917,056 | 0.329 | +v4-audit-pass |
 | `alexandria-kimi-k3-1-20261215-171607` | 5,366,000 | 0.000 | +baseline-8 |
 | `alexandria-kimi-k3-1-20261215-161428` | 5,489,285 | 0.000 | +baseline-8 |
+| `alexandria-kimi-k3-1-20261216-122143` | 5,639,798 | 1.000 | +v4-audit-pass |
 | `alexandria-kimi-k3-1-20261215-123714` | 7,494,262 | 0.154 | +baseline-8 |
 | `alexandria-kimi-k3-1-20261211-163749` | 9,086,043 | 0.000 | — |
+| `alexandria-kimi-k3-1-20261216-111821` | 11,661,988 | 0.057 | +v4-audit-pass |
 | `alexandria-kimi-k3-1-20261215-235911` | 11,920,804 | 0.094 | +v3-all-families |
 | `alexandria-kimi-k3-1-20261216-004813` | 14,233,347 | 0.257 | +v4-audit-pass |
 | `alexandria-kimi-k3-1-20261214-095331` | 16,074,601 | 0.065 | +v2-early-write |
+| `alexandria-kimi-k3-1-20261216-110429` | 16,114,301 | 0.000 | +v4-audit-pass |
 | `alexandria-kimi-k3-1-20261215-163923` | 16,507,499 | 0.771 | +baseline-8 |
+| `alexandria-kimi-k3-1-20261216-014343` | 16,541,669 | 0.198 | — |
 | `alexandria-kimi-k3-1-20261215-150421` | 24,574,413 | 0.193 | +baseline-8 |
 | `alexandria-kimi-k3-1-20261211-102748` | 25,546,036 | 0.222 | — |
+| `alexandria-kimi-k3-1-20261216-090630-2` | 35,824,037 | 0.267 | +v4-audit-pass |
+| `alexandria-kimi-k3-1-20261216-090630` | 39,982,386 | 0.763 | +v4-audit-pass |
 
-- Plateau: **0.771**, first reached by `alexandria-kimi-k3-1-20261215-163923` at 16,507,499 tokens.
-- Headroom: **0.229** of the 1.0 scale is still unclaimed.
+- Plateau: **1.000**, first reached by `alexandria-kimi-k3-1-20261216-122143` at 5,639,798 tokens.
+- Headroom: **0.000** of the 1.0 scale is still unclaimed.
 - Every run above the plateau is paying for nothing; every run left of it is leaving score on the table. A harness improvement should move the whole curve, not one point.
 
 Figure: `docs/writeup/figures/score-vs-cost.svg` (regenerate with `./x figures`; polish from `data/*.csv` if needed).

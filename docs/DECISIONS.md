@@ -499,3 +499,28 @@ Template:
   v3 (clause, worse) and v5 (re-derive step, worse); v4 (audit pass) is the one
   keeper. Per D013, **validate v4 on the other 7 tasks** now (state file reset;
   2 parallel runners on EC2).
+
+## D022 — v4 validation on the other 7: mean 0.205 → 0.382 (7 tasks); solar pending — 2026-12-16
+
+- **Runs**: `alexandria-kimi-k3-1-20261216-090630` … `-122143` (2 parallel runners
+  on EC2, isolated entry dirs), template prompt + v4 audit pass.
+- **Result** (7 of 8 measured; solar re-running after EC2 ran out of disk):
+
+  | task | baseline | v4 | Δ |
+  |---|---|---|---|
+  | data-center-site-model | 0.000 | **1.000** | +1.000 |
+  | wind-diaphragm-shear | 0.154 | **0.257** | +0.103 |
+  | roof-deck-design | 0.193 | **0.267** | +0.074 |
+  | heat-rejection-life-cycle-cost | 0.000 | 0.057 | +0.057 |
+  | les-mesh-resolution | 0.317 | 0.329 | +0.012 |
+  | lv-cable-sizing | 0.771 | 0.763 | −0.008 |
+  | foundation-strategy | 0.000 | 0.000 | 0 |
+  | solar-supplemental-review | 0.247 | pending (disk-full, re-run) | |
+  | **7-task mean** | **0.205** | **0.382** | **+0.177** |
+
+- **Notes**: `data-center-site-model` went from `GEOMETRY_INVALID` to a perfect
+  1.000; `foundation-strategy` still ended with `ERR_NO_SUBMISSION` after 76 min
+  (the audit did not save it); `lv-cable-sizing` unchanged at 3.7× the time.
+  EC2 root disk filled mid-solar (build cache 30 GB); pruned, re-running.
+- **Verdict**: v4 generalises. 1 of 2 changes after the baseline helped; validate
+  result recorded, next change or freeze once solar lands.
