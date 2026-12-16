@@ -465,3 +465,21 @@ Template:
 - **Verdict**: **kept.** First change to beat the template prompt. The remaining
   failures are the *_AGREE_* family — cross-deliverable consistency checks — and
   feasibility, which is the next target.
+
+## D020 — Ablation 3: audit re-derives the analysis and reconciles reported numbers — 2026-12-16
+
+- **Commit**: `harness` 95e46bb   **Run**: pending (`flagship-v5.log` on EC2)
+  **Tag**: `+v5-reanalysis`
+- **Change**: one added step in the audit pass (VERIFY prompt): after checking
+  every constraint family against its governing source, **re-derive the
+  governing analysis independently** from the criteria (fresh script), compare
+  every reported number (station unit shears, wall-line reactions and line
+  loads, chord/collector forces, deflections) against it, fix discrepancies.
+  First pass and everything else identical to v4.
+- **Hypothesis**: `wind-diaphragm-shear` > **0.257**; the failing
+  `F9_SHEAR_AGREE` (7/7), `F10_REACT_AGREE` (7/7), `F12_CHORD_AGREE` (4/7)
+  reduce or clear, `mean_p` > 0.643.
+- **Falsification**: ≤ 0.257 with the same agreement failures → the re-analysis
+  disagreement is a modelling assumption we cannot reach from the harness, and
+  the next move is to validate v4 on the other 7 tasks.
+- **Cost**: ~1 flagship run (v4 took 44 min, 14.1M in).
