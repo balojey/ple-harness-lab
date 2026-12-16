@@ -614,3 +614,16 @@ Template:
   cap — if a parameter is unclear, test it against the service; (3) run a
   configuration change on a single flagship and verify its record before
   launching anything else.
+
+## D028 — v7 limits re-applied on v4; flagship + foundation-strategy run in parallel — 2026-12-16
+
+- **Commit**: `harness` 7b8d983 (v4 audit pass + `KNOWN_LIMITS`: kimi-k3.1
+  contextWindow 1,000,000, maxTokens 524,288 per AWS, verified by probe).
+- **Runs**: two parallel evals on EC2, separate dev-entry dirs:
+  `PLE_BENCH_DIR=~/ple-bench-v7a` for `wind-diaphragm-shear` (flagship) and
+  `~/ple-bench-v7b` for `foundation-strategy`.
+- **Hypotheses**: flagship ≥ 0.257 (v4) — the 32k cap may have truncated replies
+  in the invalid v6 run; `foundation-strategy` > 0.000 — it died in a
+  56-compaction loop under 128k limits.
+- **Falsification**: flagship < 0.257 with the correct limits → limits are not a
+  lever and v4 is frozen.
