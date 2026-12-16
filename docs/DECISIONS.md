@@ -412,3 +412,36 @@ Template:
   pass after the deliverable exists).
 - **Cost**: one flagship run, ~40–60 min, ~7–25M input tokens.
 - **Result**: pending.
+
+## D017 — Ablation 1 result: the "every constraint family" clause made it worse — 2026-12-16
+
+- **Run**: `alexandria-kimi-k3-1-20261215-235911` on `wind-diaphragm-shear`.
+- **Result**: **0.094** vs 0.154 baseline. Falsified.
+  - `mean_p` 0.385 → 0.234; `objective_raw` 0.774 → 0.594;
+    `feasible_all_scenarios` still False; `recall_hard` 0.727 → 0.485;
+    `precision` 0.878 → 0.767; register rows 41 → 30, wrong 5 → 7.
+  - `G3_PIERS`, `G11_EMBED_SPACING`, `G14_SCHEDULE` still fail 7/7 scenarios.
+- **Reverted** (`0e5d7c3`). Prompts are not the lever: two prompt rewrites have
+  now both lost to the template prompt.
+- **What the criteria actually say** (read from the dev task's grader):
+  each family names a **governing source**, and the failing families cite the
+  as-built 2026 Federated IFC model and the connection vendor data — not the
+  drawings or the superseded archive. The agent read the IFC but did not test
+  the delivered schedule against it.
+
+## D018 — Ablation 2: an independent audit pass against each criterion's source — 2026-12-16
+
+- **Commit**: `harness` 1277ee1   **Run**: pending (`flagship-v4.log` on EC2)
+  **Tag**: `+v4-audit-pass`
+- **Change** (structural, not a prompt clause): after Pi's first session ends,
+  if time remains (> 20 min), a **fresh Pi session** audits the deliverables:
+  list every constraint family + its governing source, check the delivered files
+  against each in every load case, fix violations in place, re-check.
+  The first pass's prompt is back to the template verbatim.
+- **Hypothesis**: `wind-diaphragm-shear` > **0.154**; families that failed 7/7
+  because the wrong source was used (G3_PIERS, G11_EMBED_SPACING, G14_SCHEDULE)
+  flip to passing or at least `recall_hard` > 0.727 with `mean_p` > 0.385.
+- **Falsification**: ≤ 0.154 with the same families failing → a second pass of
+  the same model does not catch it either; next move is a task-agnostic tool
+  (IFC/schedule cross-check) or accept the ceiling and pivot to the writeup.
+- **Cost**: first pass + audit pass (~1.5× one run).
