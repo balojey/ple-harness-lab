@@ -26,10 +26,12 @@ Axis: **tokens (input + output)**. Mark on the final figure where accuracy plate
 | `alexandria-kimi-k3-1-20261216-110429` | 16,114,301 | 0.000 | +v4-audit-pass |
 | `alexandria-kimi-k3-1-20261215-163923` | 16,507,499 | 0.771 | +baseline-8 |
 | `alexandria-kimi-k3-1-20261216-014343` | 16,541,669 | 0.198 | — |
+| `alexandria-kimi-k3-1-20261216-162000` | 20,815,140 | 0.186 | +v7-aws-limits |
 | `alexandria-kimi-k3-1-20261215-150421` | 24,574,413 | 0.193 | +baseline-8 |
 | `alexandria-kimi-k3-1-20261211-102748` | 25,546,036 | 0.222 | — |
 | `alexandria-kimi-k3-1-20261216-090630-2` | 35,824,037 | 0.267 | +v4-audit-pass |
 | `alexandria-kimi-k3-1-20261216-090630` | 39,982,386 | 0.763 | +v4-audit-pass |
+| `alexandria-kimi-k3-1-20261216-162000-2` | 101,427,033 | 0.353 | +v7-aws-limits |
 
 - Plateau: **1.000**, first reached by `alexandria-kimi-k3-1-20261216-122143` at 5,639,798 tokens.
 - Headroom: **0.000** of the 1.0 scale is still unclaimed.

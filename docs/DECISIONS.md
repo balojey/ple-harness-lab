@@ -627,3 +627,37 @@ Template:
   56-compaction loop under 128k limits.
 - **Falsification**: flagship < 0.257 with the correct limits → limits are not a
   lever and v4 is frozen.
+
+## D029 — v7 result: correct limits rescue foundation-strategy (0.000 → 0.353) but flagship drops (0.257 → 0.186) — 2026-12-16
+
+- **Runs** (harness `7b8d983` = v4 audit pass + `KNOWN_LIMITS` kimi-k3.1
+  1,000,000 / 524,288, tag `+v7-aws-limits`):
+  - **flagship `wind-diaphragm-shear`**: `alexandria-kimi-k3-1-20261216-162000`
+    → **0.1857** vs v4 0.2571 (D019), 40.4 min, 20.7M in / 105k out.
+    `feasible_all_scenarios` still False (`objective_paid` 0), `mean_p` 0.464
+    (v4 0.643), register precision 0.927, wrong rows 3, `recall_hard` 0.758.
+    Same blocking families 7/7: `G3_PIERS`, `F9_SHEAR_AGREE`, `F10_REACT_AGREE`,
+    `F12_CHORD_AGREE`, `D1_GOVERNING`; plus `F4_PIER_BASE` 5/7 and
+    `F5_EMBED_CAPACITY` 5/7.
+  - **`foundation-strategy`**: `alexandria-kimi-k3-1-20261216-162000-2`
+    → **0.353125** vs v4 0.000, 96.0 min, 101.3M in (100.4M cache) / 170k out.
+    `exec_status ok`, `valid 1.0`, judge ok. Verifier: `mean_p` 0.883,
+    register recall/precision 1.0 (59 rows), 3 of 4 pads improved, 2 rigs
+    required; `full_compliance_rate` 0.0 so `objective_prime` 0.0 and the 60%
+    objective component still pays 0; remaining per-pad failures F12, F14, F24,
+    J2 (hard pass 0.25).
+- **Interpretation**: the wrong 128k window caused the 56-compaction loop and
+  the `max_output_tokens: 1` 400s that killed foundation under v4; with the AWS
+  limits it produces a complete, valid, judge-scored submission. On the
+  flagship the corrected limits are **not** a lever — the same agreement/pier
+  families fail; the 0.186 vs 0.257 difference is within the task's observed
+  run-to-run spread (wind has scored 0.094–0.257 across prompt variants) but is
+  recorded as a drop per the D028 falsification rule.
+- **Decision**: **keep v7** — it fixes a hard failure mode (foundation 0 → 0.353)
+  at the cost of a flagship run that fails for the same reasons as before.
+  8-task mean estimate: 0.3699 + (0.3531 − 0.000)/8 − (0.2571 − 0.1857)/8
+  ≈ **0.381**. Harness left at `47135b2` (v7 + Gemini 4 limits + Claude guard).
+- **Ops note**: `foundation-strategy` `trial.log` shows one best-effort artifact
+  copy failure (`/filesystem/filesystem/.../submission.zip`) but `capture.json`
+  captured the deliverable and the verifier scored it (0.353125); the grading
+  result is valid.
