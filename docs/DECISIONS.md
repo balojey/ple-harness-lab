@@ -580,3 +580,19 @@ Template:
   only the trade is negative on wind. Test v6 on its real target
   (`foundation-strategy`, where v4 died in a 56-compaction loop) before deciding:
   v6 beats v4 on the 8-task mean iff foundation scores > 0.049.
+
+## D026 — Correction: v6 used LiteLLM's derived limits, not AWS's; v7 uses 1,000,000 / 524,288 — 2026-12-16
+
+- **What was wrong in v6**: `limits_for()` trusted the proxy's `/v1/models`, which
+  reports `max_input_tokens 868,928 / max_output_tokens 131,072`. 868,928 is
+  exactly 1,000,000 − 131,072 — LiteLLM's derived input budget, not the model's
+  context window. I also imposed my own `min(out, 32768)` cap, from nowhere.
+- **AWS's numbers**: 1-million-token context window (AWS what's-new); Bedrock
+  accepts `max_tokens` 524,288 (HTTP 200) and rejects 1,048,576 (HTTP 400,
+  "The task request was rejected by the target"). So context ≈ 1,000,000 and
+  max output = 524,288.
+- **Change (v7, `harness` be0e89d)**: explicit `KNOWN_LIMITS = {"kimi-k3.1":
+  {contextWindow: 1000000, maxTokens: 524288}}` checked before `/v1/models`;
+  for models only the endpoint knows, contextWindow = input + output; no 32k cap.
+- **Test**: v6 foundation-strategy (in flight) still answers "does raising limits
+  off 128k rescue foundation"; v7 flagship (`+v7-aws-limits`) runs alongside.

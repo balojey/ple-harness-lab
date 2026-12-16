@@ -34,4 +34,5 @@ alexandria-kimi-k3-1-20261216-121855,2026-12-16T12:28:46Z,alexandria-kimi-k3-1,o
 alexandria-kimi-k3-1-20261216-122143,2026-12-16T12:39:52Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,,1.0,1,1,5505492,5386420,134306,,1046,+v4-audit-pass,,results.json
 alexandria-kimi-k3-1-20261216-123954,2026-12-16T12:59:35Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,,0.0,1,0,,,,,,,,results.json
 alexandria-kimi-k3-1-20261216-135331,2026-12-16T15:04:46Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,,0.285714,1,1,5158857,4825917,93103,,694,+v4-audit-pass,,results.json
+alexandria-kimi-k3-1-20261216-152238,2026-12-16T15:48:43Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,,0.207937,1,1,23178444,22774655,136551,,1444,+v6-real-limits,,results.json
 tpl-baseline,2026-10-20T03:33:56Z,my-harness,google-cloud/claude-opus-5-5,6ab05b9f5f256b4ce148c20498b255712fdfbf26,false,0.491242,29,29,,,,,,baseline,committed template artifacts (no token counts),manifest.json
