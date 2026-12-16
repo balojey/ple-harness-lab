@@ -548,3 +548,20 @@ Template:
 - **Ops**: EC2 root volume expanded 120 → 320 GB (the 32 GB solar image and
   9–32 GB build caches had been filling a 116 GB disk); les-mesh image rebuilt
   after disk emergency; prebuild script fixed for the EC2 cache path.
+
+## D024 — Ablation 4 (v6): use the model's real context/output limits — 2026-12-16
+
+- **Commit**: `harness` a766ba1   **Run**: pending (`flagship-v6.log` on EC2)
+  **Tag**: `+v6-real-limits`
+- **Change**: `UNKNOWN_MODEL` hardcoded `contextWindow 128000 / maxTokens 16384`;
+  the proxy reports Kimi K3.1 at **868,928 input / 131,072 output**. Pi was
+  compacting a 7× larger model at 128k (56 compactions in `foundation-strategy`),
+  then sending `max_output_tokens: 1` → Bedrock 400 → 600 requests → no
+  submission. `limits_for()` now reads the model's limits from the endpoint's
+  `/v1/models`, falling back to `UNKNOWN_MODEL` when the endpoint does not
+  answer.
+- **Hypothesis**: tasks that hit compaction loops stop dying — `foundation-strategy`
+  (0.000 at baseline and v4) rises off zero; flagship `wind-diaphragm-shear`
+  ≥ 0.257 (fewer compactions, fewer 400s).
+- **Falsification**: flagship < 0.257 with no change in compaction count.
+- **Test**: flagship first (D013).
