@@ -2,15 +2,13 @@
 
 Focus run: `alexandria-kimi-k3-1-20261216-162000-2` (openai-compatible/kimi-k3.1, mean 0.353), 1 of 1 tasks below 0.5.
 
-No failure labels on this run yet.
+| label | group | what it means | count |
+|---|---|---|---|
+| `scope_miss` | process | Did part of the ask and not the rest | 1 |
 
+By group: **process** 1.
 
-Unlabelled failures (label these before the writeup):
-
-| task | domain | score |
-|---|---|---|
-| `foundation-strategy` | Civil engineering | 0.353 |
-
+Labelled 1 of 1 failures (100%).
 
 ## By domain
 
