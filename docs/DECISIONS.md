@@ -661,3 +661,55 @@ Template:
   copy failure (`/filesystem/filesystem/.../submission.zip`) but `capture.json`
   captured the deliverable and the verifier scored it (0.353125); the grading
   result is valid.
+
+## D030 — Diagnosis of v7 flagship drop: criterion-conformance bugs in the agent's DIAPH-MT, not the context limits — 2026-12-16
+
+- **Question**: why did the flagship fall 0.257 (v4) → 0.186 (v7) when the only
+  change was the corrected context/output limits? Answer: it did not cause it.
+  Both runs have the same class of failure (reported quantities disagree with
+  the EOR re-analysis), and v7 additionally failed 3 hard families that v4
+  happened to pass.
+- **Proof of the v7 failure mechanism** (reproduced `/tmp/opencode/verify_rootcause.py`
+  against the frozen grader on the v7 submission):
+  - Replacing the grader's modeled line loads with (a) a **uniform average over
+    each wall line** instead of the piecewise per-patch loads of EOR §6.4/§9.5 and
+    (b) **flipped load direction on the two generator-yard lines N2 and E2**
+    reproduces every reported v7 quantity across all 12 scenarios:
+    max |diff| = 0.011 kip reactions, 0.99 plf stations, 0.12 kip chords,
+    0.0011 in drift (i.e. only rounding).
+- **What the agent missed in the criteria**:
+  1. **§6.4 / §9.5**: roof-level line load is piecewise per panel/patch (Cp
+     varies along each line; N1 has the 36-ft screen wall over N108–N111 with a
+     bigger parapet lever). v7 averaged the total line load uniformly over the
+     whole line, changing the shear distribution (F9/F10/F12/F13 agreement).
+  2. **§6.5**: line load acts along each wall's inward normal. The agent's LINES
+     table set inward normals for S/E/N1/W but **outward** for N2 and E2
+     (re-entrant generator-yard boundary), reversing those loads and
+     redistributing reactions away from E2/N2 → E201 under-designed for base
+     connection/embeds (F4/F5) and N202 unreinforced for overturning (F6).
+  3. **§5.4**: the 1.5-ft S14-P2 leg is to be neglected; v7 included it as a
+     `Piers` row with k=0 → extra unmatched row failed hard `G3_PIERS` in all
+     7 scenarios (v4 had 73 rows and passed).
+  4. The design (deck zones/chords/embeds/ties) was optimized against the wrong
+     load model, so hard checks failed under the EOR re-analysis; the v7
+     governing table also named W07 for line E where the correct re-analysis
+     has a near tie W10/W01/W05 (D1 soft fail).
+- **Why v4 scored higher**: v4 also failed F9/F10/F12 (same agreement class)
+  and F4 in 2 scenarios, but passed G3, F5, F6, F13 and D1. v7's extra hard
+  failures lower p from 0.643 to 0.464 (score 0.4·p + 0.6·[h=1]·O′ = 0.257 vs
+  0.186). The larger window only removed compactions (v4 had 8 compaction
+  events, v7 none); it did not make the analysis conform to the criteria.
+- **Harness change v8**: strengthen the fresh audit pass (VERIFY) with a
+  criteria-conformance protocol: map every analysis/load rule to code; derive
+  load/support signs from geometry including every re-entrant boundary; apply
+  the specified distribution rather than an average; omit neglected items from
+  schedules; regenerate all tables and hard-constraint checks from the final
+  model before cost optimization; test features the published verification
+  example does not exercise.
+- **Hypothesis for v8**: flagship > 0.257 — at minimum `G3_PIERS`, `F4/F5/F6`,
+  `F9/F10/F12`, `F13`, `D1` stop failing together; `feasible_all_scenarios`
+  may still be false only if the remaining model difference is genuinely
+  uncatchable.
+- **Falsification**: v8 ≤ 0.257 with the same load-distribution/normal/narrow-leg
+  errors ⇒ prompt-only audit is not enough; next move is structural (e.g.
+  cross-model audit pass or a harness-enforced conformance-test step).
