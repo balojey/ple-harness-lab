@@ -483,3 +483,19 @@ Template:
   disagreement is a modelling assumption we cannot reach from the harness, and
   the next move is to validate v4 on the other 7 tasks.
 - **Cost**: ~1 flagship run (v4 took 44 min, 14.1M in).
+
+## D021 — Ablation 3 result: re-derivation step hurt (0.198 vs 0.257); back to v4, validate on the other 7 — 2026-12-16
+
+- **Run**: `alexandria-kimi-k3-1-20261216-014343` on `wind-diaphragm-shear`
+  (v5 = v4 audit pass + "re-derive the analysis independently and reconcile
+  every reported number").
+- **Result**: **0.1984** vs v4 **0.2571**, 100.5 min (v4 43.8), 16.4M in / 127k out.
+  Falsified per D020.
+  - `mean_p` 0.643 → 0.496; register precision 0.976 → 0.927, wrong rows 1 → 3;
+    `recall_hard` 0.727 → 0.788.
+  - **G3_PIERS and G11_EMBED_SPACING are back at 7/7** (v4 had fixed them);
+    `F9_SHEAR_AGREE` / `F10_REACT_AGREE` still 7/7. `feasible_all` False.
+- **Verdict**: reverted to v4 (`2ccfadf`). Two changes tried after the baseline:
+  v3 (clause, worse) and v5 (re-derive step, worse); v4 (audit pass) is the one
+  keeper. Per D013, **validate v4 on the other 7 tasks** now (state file reset;
+  2 parallel runners on EC2).
