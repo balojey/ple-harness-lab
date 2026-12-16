@@ -565,3 +565,18 @@ Template:
   ≥ 0.257 (fewer compactions, fewer 400s).
 - **Falsification**: flagship < 0.257 with no change in compaction count.
 - **Test**: flagship first (D013).
+
+## D025 — v6 on the flagship: 0.208 vs v4 0.257; compactions 56→0, but score down — 2026-12-16
+
+- **Run**: `alexandria-kimi-k3-1-20261216-152238` (wind, v6 = v4 + real limits).
+- **Result**: **0.2079** vs v4 0.2571 (−0.049), 24.1 min (v4 43.8), 23.2M in.
+  - Mechanism worked: transcript has **0 compactions and 0 `max_output_tokens` 400s**.
+  - `mean_p` 0.643 → 0.520; precision 0.976 → 0.78; wrong rows 1 → 11;
+    `G3_PIERS` back 7/7.
+  - Plausible cause: with the window 7× larger, context grows to ~800k tokens
+    per call and quality drops, outweighing the compaction savings on this task.
+- **Decision**: the D024 falsification was "< 0.257 with no change in
+  compaction count"; the count did change, so the mechanism is not disproven —
+  only the trade is negative on wind. Test v6 on its real target
+  (`foundation-strategy`, where v4 died in a 56-compaction loop) before deciding:
+  v6 beats v4 on the 8-task mean iff foundation scores > 0.049.
