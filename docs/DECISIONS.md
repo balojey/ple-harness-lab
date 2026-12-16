@@ -596,3 +596,21 @@ Template:
   for models only the endpoint knows, contextWindow = input + output; no 32k cap.
 - **Test**: v6 foundation-strategy (in flight) still answers "does raising limits
   off 128k rescue foundation"; v7 flagship (`+v7-aws-limits`) runs alongside.
+
+## D027 — Incident: mis-sourced model limits invalidated the v6/v7 runs — 2026-12-16
+
+- **What happened**: v6 set Pi's limits from the proxy's `/v1/models` (868,928
+  input / 131,072 output = LiteLLM's derived input budget) and applied an
+  invented `min(out, 32768)` cap. The real AWS limits are 1,000,000 context and
+  524,288 output.
+- **Cost**: the v6 flagship run (23.2M in / 0.14M out) is invalid as an
+  experiment; two runs in flight (v6 foundation, v7 flagship) were killed.
+- **Actions**: all tasks stopped (EC2 evals 0, containers 0, local idle); the
+  v6 run removed from `evidence/data/{runs,tasks}.csv` and its raw directory
+  moved to `ple/runs-invalid/`; `harness.py` reverted to the validated v4
+  (`fe3dd23`, audit pass only, template limits restored).
+- **Rules added**: (1) take model limits from the provider's own documentation
+  or a direct API probe, never from a proxy's derived fields; (2) never invent a
+  cap — if a parameter is unclear, test it against the service; (3) run a
+  configuration change on a single flagship and verify its record before
+  launching anything else.
