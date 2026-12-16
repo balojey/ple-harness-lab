@@ -31,6 +31,7 @@
 | `alexandria-kimi-k3-1-20261215-153243` | 12-15T16:42 | openai-compatible/kimi-k3.1 | — | +baseline-8 | **0.247** | 1/1 | 2807414/55956 | — |
 | `alexandria-kimi-k3-1-20261216-004813` | 12-16T01:33 | openai-compatible/kimi-k3.1 | — | +v4-audit-pass | **0.257** | 1/1 | 14095137/138210 | — |
 | `alexandria-kimi-k3-1-20261216-090630-2` | 12-16T11:04 | openai-compatible/kimi-k3.1 | — | +v4-audit-pass | **0.267** | 1/1 | 35537137/286900 | — |
+| `alexandria-kimi-k3-1-20261216-135331` | 12-16T15:04 | openai-compatible/kimi-k3.1 | — | +v4-audit-pass | **0.286** | 1/1 | 5158857/93103 | — |
 | `alexandria-kimi-k3-1-20261215-174109` | 12-15T17:49 | openai-compatible/kimi-k3.1 | — | +baseline-8 | **0.317** | 1/1 | 2131168/26757 | — |
 | `alexandria-kimi-k3-1-20261216-121855` | 12-16T12:28 | openai-compatible/kimi-k3.1 | — | +v4-audit-pass | **0.329** | 1/1 | 3868355/48701 | — |
 | `tpl-baseline` | 10-20T03:33 | claude-opus-5-5 | 6ab05b9f | baseline | **0.491** | 29/29 | — | — |

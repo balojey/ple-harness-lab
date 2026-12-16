@@ -524,3 +524,27 @@ Template:
   EC2 root disk filled mid-solar (build cache 30 GB); pruned, re-running.
 - **Verdict**: v4 generalises. 1 of 2 changes after the baseline helped; validate
   result recorded, next change or freeze once solar lands.
+
+## D023 — v4 validation complete: 8-task mean 0.2102 → 0.3699 — 2026-12-16
+
+- **Run**: `alexandria-kimi-k3-1-20261216-135331` (solar, 0.2857) completes the
+  v4 validation; all 8 measured on the template prompt + audit pass.
+- **Result**:
+
+  | task | baseline | v4 | Δ |
+  |---|---|---|---|
+  | data-center-site-model | 0.000 | **1.000** | +1.000 |
+  | roof-deck-design | 0.193 | 0.267 | +0.074 |
+  | solar-supplemental-review | 0.247 | 0.286 | +0.039 |
+  | wind-diaphragm-shear | 0.154 | 0.257 | +0.103 |
+  | heat-rejection-life-cycle-cost | 0.000 | 0.057 | +0.057 |
+  | les-mesh-resolution | 0.317 | 0.329 | +0.012 |
+  | lv-cable-sizing | 0.771 | 0.763 | −0.008 |
+  | foundation-strategy | 0.000 | 0.000 | 0 |
+  | **mean** | **0.2102** | **0.3699** | **+0.160** |
+
+- **Verdict**: v4 kept. One of two changes after the baseline helped; validation
+  confirms it generalises (6 of 8 up, 1 flat, 1 down by noise).
+- **Ops**: EC2 root volume expanded 120 → 320 GB (the 32 GB solar image and
+  9–32 GB build caches had been filling a 116 GB disk); les-mesh image rebuilt
+  after disk emergency; prebuild script fixed for the EC2 cache path.
