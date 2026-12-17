@@ -24,6 +24,7 @@
 | `alexandria-kimi-k3-1-20261216-111821` | 12-16T12:18 | openai-compatible/kimi-k3.1 | — | +v4-audit-pass | **0.057** | 1/1 | 11575509/86479 | — |
 | `alexandria-kimi-k3-1-20261214-095331` | 12-14T10:07 | openai-compatible/kimi-k3.1 | — | +v2-early-write | **0.065** | 2/2 | 15952899/121702 | — |
 | `alexandria-kimi-k3-1-20261215-235911` | 12-16T00:41 | openai-compatible/kimi-k3.1 | — | +v3-all-families | **0.094** | 1/1 | 11839006/81798 | — |
+| `alexandria-kimi-k3-1-20261216-182955` | 12-16T19:54 | openai-compatible/kimi-k3.1 | — | +v8-conformance-audit | **0.149** | 1/1 | 27629595/121496 | — |
 | `alexandria-kimi-k3-1-20261215-123714` | 12-15T12:15 | openai-compatible/kimi-k3.1 | — | +baseline-8 | **0.154** | 1/1 | 7385780/108482 | — |
 | `alexandria-kimi-k3-1-20261216-162000` | 12-16T17:01 | openai-compatible/kimi-k3.1 | — | +v7-aws-limits | **0.186** | 1/1 | 20709679/105461 | — |
 | `alexandria-kimi-k3-1-20261215-150421` | 12-15T16:14 | openai-compatible/kimi-k3.1 | — | +baseline-8 | **0.193** | 1/1 | 24344973/229440 | — |

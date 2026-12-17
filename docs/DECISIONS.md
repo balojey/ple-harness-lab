@@ -713,3 +713,42 @@ Template:
 - **Falsification**: v8 ≤ 0.257 with the same load-distribution/normal/narrow-leg
   errors ⇒ prompt-only audit is not enough; next move is structural (e.g.
   cross-model audit pass or a harness-enforced conformance-test step).
+
+## D031 — v8 conformance-audit result: worse (0.149 vs v7 0.186, v4 0.257) — 2026-12-17
+
+- **Run**: `alexandria-kimi-k3-1-20261216-182955` on `wind-diaphragm-shear`
+  (harness `e67d508`, tag `+v8-conformance-audit`), 83.5 min, 27.6M in / 121k out,
+  installed cost 190,480.15.
+- **Result**: **0.1492** — mean_p 0.373 (v7 0.464, v4 0.643). Falsified per
+  D030. `feasible_all_scenarios` still False. Failing families per scenario:
+  `G3_PIERS`, `G11_EMBED_SPACING`, `G14_SCHEDULE`, `F4_PIER_BASE`,
+  `F5_EMBED_CAPACITY`, `F6_OVERTURNING`, `F7_DIAPH_DRIFT`, `F9_SHEAR_AGREE`,
+  `F10_REACT_AGREE`, `F12_CHORD_AGREE` (7–10 families vs v7's 6–9).
+- **What the audit pass actually did** (negative result, not noise):
+  - It did **fix two things**: E2 load direction and omission of the 1.5-ft
+    S14 leg (Piers now 73 rows, matching 73 reference piers; E201/E2 direction
+    now tracks the reference better).
+  - It **introduced schedule regressions** while regenerating deliverables:
+    * `Piers.k_kip_per_in` is **12× too large** (6691.7 vs 557.6 kip/in — wrote
+      the model's kip/ft spring constant into the kip/in column) → `G3_PIERS`;
+    * `Diaphragm` sheet is **all zeros** for every scenario/station → `F9`;
+    * embed counts cut to the spacing minimum without the minimum-count rule
+      (2 for a 12-ft panel vs 3 required) → `G11_EMBED_SPACING` and `F5`;
+    * a `TOTAL INSTALLED COST` row was added to the Cost sheet, so the grader
+      (which sums item rows) saw double the cost (380,960 vs 190,480) →
+      `G14_SCHEDULE`;
+    * the cheaper deck layout made drift 0.553 > 0.55 (`F7`) and left N204,
+      N110, N111 overturning (`F6`), E201 base 17.5 > 14.0 (`F4`).
+  - Load modeling improved only partially: `F10` now fails only N2/N1 (reported
+    10.3 vs 15.6, 13.1 vs 21.7 in W02), while E/E2/S/W agree; the line-load
+    averaging / remaining normal issue persists.
+- **Why it regressed**: the v8 prompt told the audit session to "regenerate all
+  reported schedules ... from the final model", triggering a broad rewrite of
+  the submission generator in the audit session (28 min) without re-verifying
+  the new generator's units, empty columns, minimum counts and Cost-sheet
+  format. Prompt-only audit pressure caused tool/unit regressions.
+- **Verdict**: **revert VERIFY to the v4 prompt** (keep the v7 limits), i.e.
+  harness back to `47135b2` state for prompts; `+v8-conformance-audit` kept in
+  ledger as a negative result. Next structural step per D030: cross-model
+  audit pass (fresh session with a different capable model) or
+  harness-enforced generator checks, not more prompt text.

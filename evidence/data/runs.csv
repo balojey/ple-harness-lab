@@ -22,7 +22,7 @@ alexandria-kimi-k3-1-20261215-164202,2026-12-15T16:53:47Z,alexandria-kimi-k3-1,o
 alexandria-kimi-k3-1-20261215-171607,2026-12-15T17:41:08Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,,0.0,1,1,5326068,4315134,39932,,1446,+baseline-8,,results.json
 alexandria-kimi-k3-1-20261215-174109,2026-12-15T17:49:45Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,,0.317073,1,1,2131168,2030253,26757,,239,+baseline-8,,results.json
 alexandria-kimi-k3-1-20261215-235911,2026-12-16T00:41:43Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,,0.093651,1,1,11839006,11457337,81798,,2492,+v3-all-families,,results.json
-alexandria-kimi-k3-1-20261216-004813,2026-12-16T01:33:02Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,,0.257143,1,1,14095137,13506127,138210,,2628,+v4-audit-pass,,results.json
+alexandria-kimi-k3-1-20261216-004813,2026-12-16T01:33:02Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.257143,1,1,14095137,13506127,138210,,2628,+v4-audit-pass,,results.json
 alexandria-kimi-k3-1-20261216-014343,2026-12-16T03:25:15Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,,0.198413,1,1,16414983,15878966,126686,,6030,,,results.json
 alexandria-kimi-k3-1-20261216-090438,2026-12-16T09:05:01Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,,0.0,1,0,,,,,,,,results.json
 alexandria-kimi-k3-1-20261216-090439,2026-12-16T09:05:01Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,,0.0,1,0,,,,,,,,results.json
@@ -36,4 +36,5 @@ alexandria-kimi-k3-1-20261216-123954,2026-12-16T12:59:35Z,alexandria-kimi-k3-1,o
 alexandria-kimi-k3-1-20261216-135331,2026-12-16T15:04:46Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,,0.285714,1,1,5158857,4825917,93103,,694,+v4-audit-pass,,results.json
 alexandria-kimi-k3-1-20261216-162000,2026-12-16T17:01:27Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.185714,1,1,20709679,20143584,105461,,2421,+v7-aws-limits,,results.json
 alexandria-kimi-k3-1-20261216-162000-2,2026-12-16T17:57:28Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.353125,1,1,101256958,100372389,170075,,5762,+v7-aws-limits,,results.json
+alexandria-kimi-k3-1-20261216-182955,2026-12-16T19:54:21Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.149206,1,1,27629595,27253847,121496,,5008,+v8-conformance-audit,,results.json
 tpl-baseline,2026-10-20T03:33:56Z,my-harness,google-cloud/claude-opus-5-5,6ab05b9f5f256b4ce148c20498b255712fdfbf26,false,0.491242,29,29,,,,,,baseline,committed template artifacts (no token counts),manifest.json
