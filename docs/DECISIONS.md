@@ -889,3 +889,19 @@ Template:
   audit pass; next move is a different workflow (separate read-only review then
   fix) or accept v4 ceiling.
 - **Cost**: one flagship Kimi run with 2 audits (~1.3–1.5×).
+
+## D038 — v10 (two v4 audit passes): 0.222, keeps — 2026-12-17
+
+- **Run**: `alexandria-kimi-k3-1-20261217-131706` (`+v10-double-audit`),
+  flagship, 33.0 min, 27.4M in / 209k out.
+- **Result**: **0.2222**, p=0.556 (v7 0.464), precision 0.82 (9 wrong register
+  rows), feasible_all=False. Beats D037's primary threshold (>0.1857) but not
+  the 0.257 stretch target. **Keep.**
+- **Improvement vs v7**: `G3_PIERS`, `D1_GOVERNING`, `F13_DRIFT` pass in six
+  scenarios; F4/F5 now only W05/W08; F6 only 3 scenarios.
+- **Remaining**: `G11_EMBED_SPACING` and `G14_SCHEDULE` fail all 7;
+  `F9_SHEAR_AGREE`, `F10_REACT_AGREE` all 7; `F12_CHORD_AGREE` 5/7; F4/F5/F1
+  in W08 (F4 W05). Register precision .82.
+- **Next**: with double audit kept, next workflow candidate is a **separate
+  read-only review pass before fixes** (or a final schedule-integrity pass)
+  aimed at G11/G14 + register precision, run once on flagship.
