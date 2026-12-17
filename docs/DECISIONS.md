@@ -925,3 +925,19 @@ Template:
 - **Falsification**: ≤0.222 with G11/G14 still failing → revert integrity
   pass; next move is structural check inside the main audit or accept.
 - **Cost**: one flagship Kimi run with 2 audits + 1 integrity pass.
+
+## D040 — v11 (mechanical-integrity pass): **0.2603**, new best under aligned limits — 2026-12-17
+
+- **Run**: `alexandria-kimi-k3-1-20261217-141428` (`+v11-integrity-pass`),
+  flagship, 50.7 min, 28.3M in / 199k out.
+- **Result**: **0.2603** (p=0.651; v10 0.222 / p=.556; v4 old-limits 0.257).
+  New best. `feasible_all_scenarios=False`, objective raw 0.7476 unpaid;
+  register precision 0.84 (8 wrong rows of 50); installed cost $229,294.54.
+- **What the integrity pass fixed**: `G11_EMBED_SPACING` and `G14_SCHEDULE`
+  now pass in all 7 scenarios — embeds corrected to `ceil(L/8)+1` (198 total),
+  cost rows reconcile, no TOTAL row; `F5_EMBED_CAPACITY` cleared.
+- **Remaining**: `G3_PIERS` regressed all 7 (was passing in v10), `F9/F10/F12`
+  agreement all/some, `F6_OVERTURNING` in W02/W03/W06/W08, `F4_PIER_BASE` W05.
+- **Verdict**: keep v11. Next: diagnose the G3 regression (likely Piers
+  schedule row/width/k after re-propagation) and the agreement families; one
+  flagship run at a time.
