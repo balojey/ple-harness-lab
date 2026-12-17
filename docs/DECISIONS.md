@@ -752,3 +752,19 @@ Template:
   ledger as a negative result. Next structural step per D030: cross-model
   audit pass (fresh session with a different capable model) or
   harness-enforced generator checks, not more prompt text.
+
+## D032 — Mean check and freeze decision — 2026-12-17
+
+- **Arithmetic correction to D029**: replacing v4's two measured tasks with
+  v7's results gives 0.3699 + (0.3531 − 0.000)/8 + (0.1857 − 0.2571)/8 =
+  **0.4051**, not 0.381. The full-dev mean has not fallen: the only complete
+  8-task measurement is v4 = **0.3699**; v7's two measured tasks project
+  **≈0.405**; v8 was a single-task experiment (0.149) and is reverted.
+- **Freeze**: harness `a2365f1` (validated v4 prompt + corrected 1M/524k Kimi
+  limits + Gemini/Claude guards). No further prompt-only audit changes without
+  a full-dev measurement. Single-task flagship variance (0.094–0.257 across
+  prompt variants) is not the mean.
+- **Priority shift**: finish required qualification/Stage-2 evidence (GCP
+  google-cloud model access, locked 8-task validation, cross-model sweep,
+  efficiency sweep, prices/figures, writeup) before attempting more harness
+  changes; structural changes only (e.g. cross-model audit) if time remains.
