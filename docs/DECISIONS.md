@@ -962,3 +962,19 @@ Template:
   ≥.272), with F6/F4/F9/F10/F12 still the remaining gaps.
 - **Falsification**: ≤0.2603 or G3 still failing / G11/G14 lost → revert to
   v11; next move is post-integrity v4 audit pass.
+
+## D042 — v12 (integrity read-only guard) falsified at 0.192; revert to v11 (0.260) — 2026-12-17
+
+- **Run**: `alexandria-kimi-k3-1-20261217-152422` (`+v12-integrity-guard`),
+  flagship, 20.0 min, 22.3M in / 203k out.
+- **Result**: **0.1921**, p=0.480 (v11 p=.651, score .260). Falsified per D041.
+  The read-only geometry instruction made the integrity session declare "no
+  corrections were necessary": `G11_EMBED_SPACING` regressed (134 embeds, missing
+  +1 term), `G3_PIERS` still failed, `D1_GOVERNING` regressed; F5/F6/F9/F10/F12
+  remain; register precision .784.
+- **Action**: reverted harness to v11 `f1e0aea` (best flagship .2603); v12 run
+  ingested/tagged/labelled; D042 recorded.
+- **Next structural candidate (v13)**: restore v11 integrity pass, then run one
+  final validated v4 audit pass after it (audit1 → audit2 → integrity → audit3)
+  to catch the Piers-geometry regression introduced by integrity while keeping
+  its G11/G14 fixes.
