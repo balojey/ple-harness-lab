@@ -768,3 +768,21 @@ Template:
   google-cloud model access, locked 8-task validation, cross-model sweep,
   efficiency sweep, prices/figures, writeup) before attempting more harness
   changes; structural changes only (e.g. cross-model audit) if time remains.
+
+## D033 — Budget-constrained plan: DeepSeek V3.2 dev baseline, GCP reserved for frozen final gate — 2026-12-17
+
+- **Constraint**: GCP trial credits (~$300) are a final-gate budget only; AWS budget
+  is ~$2000 total (~$400 already spent, mostly Kimi K3.1 exploration). Kimi is
+  retired as the exploration model; gpt-oss is not used as a capability model.
+- **Locked config**: harness `a2365f1` (v4 audit prompt + corrected Kimi limits
+  + Gemini/Claude guards). No harness edits during the baseline.
+- **Main dev model**: DeepSeek V3.2 on Bedrock ($0.62/$1.85 per 1M tokens vs
+  Kimi list $4/$22). Qwen3-Next-80B ($0.14/$1.20) is available for cheap smoke
+  screens later. Kimi only for a final confirmation of a candidate change.
+- **Action now**: run the locked harness on all 8 dev tasks with DeepSeek V3.2
+  (two parallel runners on EC2, isolated entry dirs) to establish a second
+  model column and a cheap iteration baseline. Writeup deferred per user;
+  GCP remains locked until harness is frozen.
+- **Hypothesis**: DeepSeek baseline is measurable/parseable across the 8 tasks
+  (no image or Harness-level failures), giving a reference for screening
+  structural changes and cross-model evidence at low cost.
