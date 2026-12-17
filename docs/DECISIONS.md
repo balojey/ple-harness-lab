@@ -852,3 +852,24 @@ Template:
   v4 audit exhausted, try structural workflow change (e.g., repeat audit) or
   accept 0.257-class ceiling.
 - **Cost**: one flagship Kimi run (~$10–20).
+
+## D036 — v9 result: 0.162 (falsified); revert audit prompt, align Kimi maxTokens to 65,536 — 2026-12-17
+
+- **Run**: `alexandria-kimi-k3-1-20261217-121443` (`+v9-targeted-audit`),
+  flagship `wind-diaphragm-shear`, 30.5 min, 25.8M in / 148k out.
+- **Result**: **0.1619** vs v7 0.1857 / v4 0.257 — falsified per D035.
+  `feasible_all_scenarios=False`, p=0.162, 16 wrong register rows
+  (precision 0.686 vs v7 0.927).
+- **What improved**: the targeted audit did fix the diagnosed model bugs:
+  averaged wall loads replaced by panel/patch-varying consistent loads,
+  N2/E2 inward normals corrected, S14 narrow leg omitted. `G3_PIERS`, `F4`,
+  `D1_GOVERNING`, `F13` no longer fail.
+- **What remained/new**: `F9_SHEAR_AGREE`, `F10_REACT_AGREE`, `F12_CHORD_AGREE`
+  still fail; new `G11_EMBED_SPACING` + `F5_EMBED_CAPACITY` in every scenario
+  (under-counted embeds) and `F6_OVERTURNING` in five; register wrong rows rose
+  3→16 from regenerated citations. Falsified: targeted prompt edits keep
+  causing regressions elsewhere.
+- **Actions**: revert harness to validated v4 audit prompt (47135b2) and align
+  Kimi dev `maxTokens` from 524,288 to **65,536** (verified accepted; matches
+  Gemini 4 Argon's 65,536 and is below Claude Opus 5.5's 128,000) while keeping
+  1,000,000 context. Commit pushed; v9 run ingested/tagged/labelled.
