@@ -811,3 +811,10 @@ Template:
     model id; Kimi/target model paths unchanged.
 - **Next**: restart proxy, verify `/v1/models` + tool-call round trip and
   reasoning, then one flagship pilot on Nova 2 Lite with frozen harness behavior.
+
+- **D034 addendum (verified live)**: LiteLLM maps `reasoning_effort` to Nova 2
+  `reasoningConfig`. Nova rejects `reasoning_effort: high` when a `maxTokens`
+  cap is sent ("maxTokens must be unset ..."); `low` and `medium` accept the
+  cap. Pi's `--thinking max` is therefore mapped to `medium` through
+  `thinkingLevelMap` (`max`/`xhigh` -> `medium`), with `maxTokens` 65,536 kept.
+  `/v1/models` already reports nova-2-lite 1,000,000 / 64,000.
