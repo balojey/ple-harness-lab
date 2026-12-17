@@ -818,3 +818,9 @@ Template:
   cap. Pi's `--thinking max` is therefore mapped to `medium` through
   `thinkingLevelMap` (`max`/`xhigh` -> `medium`), with `maxTokens` 65,536 kept.
   `/v1/models` already reports nova-2-lite 1,000,000 / 64,000.
+
+- **D034 addendum 2 (invalid pilot)**: first Nova pilot
+  (`alexandria-nova-2-lite-20261217-114155`) died in 4 s with 400 "maximum
+  tokens you requested exceeds the model limit of 65535" because `maxTokens`
+  was 65536; set to **65535** and moved the invalid run dir to
+  `ple/runs-invalid/` (never ingested). Relaunched pilot as `nova2`.
