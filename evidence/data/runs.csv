@@ -6,13 +6,14 @@ alexandria-20261210-160659,2026-12-10T15:09:44Z,alexandria,google-cloud/gpt-oss-
 alexandria-20261210-161626,2026-12-10T15:18:35Z,alexandria,google-cloud/gpt-oss-120b,b30d9100d778370c8101076111f56f4c7af9483f,false,0.0,1,1,3190,,1619,,17,,,results.json
 alexandria-20261210-161706,2026-12-10T15:21:55Z,alexandria,google-cloud/gpt-oss-120b,,,0.0,2,1,364376,,15107,,152,,,results.json
 alexandria-20261210-162157,2026-12-10T15:25:23Z,alexandria,google-cloud/gpt-oss-120b,b30d9100d778370c8101076111f56f4c7af9483f,false,0.0,2,2,154334,,11542,,100,+first-measured,,results.json
-alexandria-deepseek-v3-2-20261217-101056,2026-12-17T10:33:45Z,alexandria-deepseek-v3-2,openai-compatible/deepseek-v3.2,,false,0.011111,1,1,2222391,,61565,,1325,,,results.json
-alexandria-deepseek-v3-2-20261217-101056-2,2026-12-17T10:30:09Z,alexandria-deepseek-v3-2,openai-compatible/deepseek-v3.2,,false,0.091429,1,1,3177852,,50498,,1084,,,results.json
-alexandria-deepseek-v3-2-20261217-103010,2026-12-17T10:48:49Z,alexandria-deepseek-v3-2,openai-compatible/deepseek-v3.2,,false,0.0,1,1,4813415,,38903,,1083,,,results.json
-alexandria-deepseek-v3-2-20261217-103346,2026-12-17T10:41:36Z,alexandria-deepseek-v3-2,openai-compatible/deepseek-v3.2,,false,0.0,1,1,1183912,,18291,,418,,,results.json
-alexandria-deepseek-v3-2-20261217-104138,2026-12-17T11:08:35Z,alexandria-deepseek-v3-2,openai-compatible/deepseek-v3.2,,false,0.0,1,1,6876677,,57769,,1557,,,results.json
-alexandria-deepseek-v3-2-20261217-104851,2026-12-17T11:09:22Z,alexandria-deepseek-v3-2,openai-compatible/deepseek-v3.2,,false,0.012987,1,1,5397443,,16745,,754,,,results.json
-alexandria-deepseek-v3-2-20261217-110837,2026-12-17T11:18:34Z,alexandria-deepseek-v3-2,openai-compatible/deepseek-v3.2,,false,0.02439,1,1,2797374,,16788,,496,,,results.json
+alexandria-deepseek-v3-2-20261217-101056,2026-12-17T10:33:45Z,alexandria-deepseek-v3-2,openai-compatible/deepseek-v3.2,,false,0.011111,1,1,2222391,,61565,,1325,+deepseek-v3.2-baseline,,results.json
+alexandria-deepseek-v3-2-20261217-101056-2,2026-12-17T10:30:09Z,alexandria-deepseek-v3-2,openai-compatible/deepseek-v3.2,,false,0.091429,1,1,3177852,,50498,,1084,+deepseek-v3.2-baseline,,results.json
+alexandria-deepseek-v3-2-20261217-103010,2026-12-17T10:48:49Z,alexandria-deepseek-v3-2,openai-compatible/deepseek-v3.2,,false,0.0,1,1,4813415,,38903,,1083,+deepseek-v3.2-baseline,,results.json
+alexandria-deepseek-v3-2-20261217-103346,2026-12-17T10:41:36Z,alexandria-deepseek-v3-2,openai-compatible/deepseek-v3.2,,false,0.0,1,1,1183912,,18291,,418,+deepseek-v3.2-baseline,,results.json
+alexandria-deepseek-v3-2-20261217-104138,2026-12-17T11:08:35Z,alexandria-deepseek-v3-2,openai-compatible/deepseek-v3.2,,false,0.0,1,1,6876677,,57769,,1557,+deepseek-v3.2-baseline,,results.json
+alexandria-deepseek-v3-2-20261217-104851,2026-12-17T11:09:22Z,alexandria-deepseek-v3-2,openai-compatible/deepseek-v3.2,,false,0.012987,1,1,5397443,,16745,,754,+deepseek-v3.2-baseline,,results.json
+alexandria-deepseek-v3-2-20261217-110837,2026-12-17T11:18:34Z,alexandria-deepseek-v3-2,openai-compatible/deepseek-v3.2,,false,0.02439,1,1,2797374,,16788,,496,+deepseek-v3.2-baseline,,results.json
+alexandria-deepseek-v3-2-20261217-110923,2026-12-17T11:29:46Z,alexandria-deepseek-v3-2,openai-compatible/deepseek-v3.2,,false,0.0,1,1,1142093,,47597,,1179,+deepseek-v3.2-baseline,,results.json
 alexandria-kimi-k3-1-20261210-171348,2026-12-11T09:16:28Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,,0.0,2,0,2715229,2564315,52770,,61331,,,results.json
 alexandria-kimi-k3-1-20261211-102748,2026-12-11T11:25:52Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.22247,2,2,25353599,24060642,192437,,6953,,,results.json
 alexandria-kimi-k3-1-20261211-163749,2026-12-11T17:05:34Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,,0.0,2,0,9026804,8826601,59239,,5243,,,results.json
@@ -47,4 +48,5 @@ alexandria-kimi-k3-1-20261216-182955,2026-12-16T19:54:21Z,alexandria-kimi-k3-1,o
 alexandria-kimi-k3-1-20261217-121443,2026-12-17T12:46:09Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.161905,1,1,25782998,25327899,148235,,1831,+v9-targeted-audit,,results.json
 alexandria-kimi-k3-1-20261217-131706,2026-12-17T13:51:02Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.222222,1,1,27438537,26754249,209145,,1977,+v10-double-audit,,results.json
 alexandria-kimi-k3-1-20261217-141428,2026-12-17T15:06:08Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.260317,1,1,28285457,27572074,199246,,3043,+v11-integrity-pass,,results.json
+alexandria-nova-2-lite-20261217-114449,2026-12-17T11:55:05Z,alexandria-nova-2-lite,openai-compatible/nova-2-lite,,false,0.0,1,1,1292282,,66756,,561,+nova-2-lite-pilot,,results.json
 tpl-baseline,2026-10-20T03:33:56Z,my-harness,google-cloud/claude-opus-5-5,6ab05b9f5f256b4ce148c20498b255712fdfbf26,false,0.491242,29,29,,,,,,baseline,committed template artifacts (no token counts),manifest.json

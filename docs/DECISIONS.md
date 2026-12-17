@@ -941,3 +941,24 @@ Template:
 - **Verdict**: keep v11. Next: diagnose the G3 regression (likely Piers
   schedule row/width/k after re-propagation) and the agreement families; one
   flagship run at a time.
+
+## D041 — Cleanup DeepSeek/Nova; v12: integrity pass must not alter geometry/analysis — 2026-12-17
+
+- **Cleanup**: all 8 DeepSeek V3.2 baseline runs synced, ingested, tagged
+  `+deepseek-v3.2-baseline` and labelled; Nova 2 Lite pilot synced, ingested,
+  tagged `+nova-2-lite-pilot`, labelled `premature_done`. The invalid
+  off-by-one Nova run remains in `ple/runs-invalid/`. Ledger status clean
+  (0 unlabelled on newest run).
+- **v11 result context**: 0.2603 new best; integrity pass fixed G11 (embed
+  min-count formula) and G14 (cost rows reconcile, no TOTAL row), cleared F5,
+  but rebuilt the Piers schedule and treated the opening interval as a pier
+  leg → 85 rows vs 73 reference, G3_PIERS failed all 7 (12 unmatched).
+- **v12 change (harness prompt of integrity pass only)**: mark geometry and
+  analysis quantities read-only in the INTEGRITY session — do not rebuild or
+  add/remove rows in pier/analysis schedules; keep existing geometry columns
+  and analysis values; correct only governed fields (embed/tiedown counts,
+  format, cost rows, register) and propagate those counts.
+- **Hypothesis**: G11/G14 stay fixed and G3 recovers (p .651 → ≥.679, score
+  ≥.272), with F6/F4/F9/F10/F12 still the remaining gaps.
+- **Falsification**: ≤0.2603 or G3 still failing / G11/G14 lost → revert to
+  v11; next move is post-integrity v4 audit pass.
