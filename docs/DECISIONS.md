@@ -905,3 +905,23 @@ Template:
 - **Next**: with double audit kept, next workflow candidate is a **separate
   read-only review pass before fixes** (or a final schedule-integrity pass)
   aimed at G11/G14 + register precision, run once on flagship.
+
+## D039 — v11: add a final mechanical-integrity check pass — 2026-12-17
+
+- **Context**: v10 (double v4 audit) kept at 0.222 (p .556). Remaining
+  universal failures are mechanical: `G11_EMBED_SPACING` (under-counted
+  embeds: 2 vs 3 on 12-ft panels, 3 vs 4 on 24-ft), `G14_SCHEDULE`
+  (cost_rows 433,453 = 2× installed 216,727 — a TOTAL row was added to the
+  item Cost sheet), plus register precision .82 (9 wrong rows) and residual
+  agreement `F9/F10/F12`.
+- **Change (workflow, not analysis prompt rewrite)**: after the two v4 audit
+  passes, run a third short **mechanical-integrity** session (`INTEGRITY`):
+  check every required sheet is populated/parseable; item schedules contain
+  only item rows (remove appended TOTAL rows); verify every minimum-count
+  formula exactly including +1/ceil terms; check register citations against
+  source. Targeted fixes only.
+- **Hypothesis**: clears `G11` and `G14` (hard/soft), raises register
+  precision, and nudges p from .556 → ≥.65; flagship >0.222 (ideally ≥0.257).
+- **Falsification**: ≤0.222 with G11/G14 still failing → revert integrity
+  pass; next move is structural check inside the main audit or accept.
+- **Cost**: one flagship Kimi run with 2 audits + 1 integrity pass.
