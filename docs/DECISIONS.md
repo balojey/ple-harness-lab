@@ -873,3 +873,19 @@ Template:
   Kimi dev `maxTokens` from 524,288 to **65,536** (verified accepted; matches
   Gemini 4 Argon's 65,536 and is below Claude Opus 5.5's 128,000) while keeping
   1,000,000 context. Commit pushed; v9 run ingested/tagged/labelled.
+
+## D037 — v10: repeat the v4 audit pass (two fresh audit sessions) — 2026-12-17
+
+- **Context**: prompt edits v9/v8 both failed; current Kimi config is v4 prompt
+  + 1M/65,536 limits (maxTokens now aligned to final Gemini ceiling). Baseline
+  to beat: v7 flagship 0.1857; best v4 flagship 0.257.
+- **Change (structural workflow)**: run the validated v4 VERIFY session **twice**
+  (second fresh session after the first audit), with no prompt changes. Each
+  gets `VERIFY_MIN_SEC` time check; logs `pi: audit1:` / `pi: audit2:`.
+- **Hypothesis**: the second independent audit catches residual failures left
+  by the first (agreement families F9/F10/F12, embed count G11/F5, register
+  wrong rows) → flagship >0.1857, ideally ≥0.257.
+- **Falsification**: ≤0.1857 with the same failure families → revert to one
+  audit pass; next move is a different workflow (separate read-only review then
+  fix) or accept v4 ceiling.
+- **Cost**: one flagship Kimi run with 2 audits (~1.3–1.5×).
