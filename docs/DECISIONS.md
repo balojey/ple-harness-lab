@@ -978,3 +978,19 @@ Template:
   final validated v4 audit pass after it (audit1 → audit2 → integrity → audit3)
   to catch the Piers-geometry regression introduced by integrity while keeping
   its G11/G14 fixes.
+
+## D043 — v13: post-integrity v4 audit pass — 2026-12-17
+
+- **Context**: v11 (double v4 audit + integrity) is best at 0.2603; integrity
+  fixed G11/G14 but its regenerated Piers table added opening-interval pier
+  rows (G3 fail all 7). v12's read-only guard over-constrained integrity
+  (0.192). Current harness restored to v11 f1e0aea.
+- **Change (workflow)**: after the integrity pass, run one final validated v4
+  VERIFY audit session (`audit1 → audit2 → integrity → audit3`). No prompt
+  changes to the v4 audit; aim is to preserve G11/G14 and repair the Piers
+  geometry/G3 regression.
+- **Hypothesis**: flagship >0.2603 (goal ≥0.272: p .651 → ≥.679 with G3
+  cleared), ideally keeping F6/F4/F9/F10/F12 improvements.
+- **Falsification**: ≤0.2603 or G3 still failing / G11–G14 lost → revert to
+  v11; then accept v11 and work on agreement/F6/F4 families separately.
+- **Cost**: one flagship Kimi run with 3 audit sessions + integrity.
