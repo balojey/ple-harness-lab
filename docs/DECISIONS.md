@@ -824,3 +824,31 @@ Template:
   tokens you requested exceeds the model limit of 65535" because `maxTokens`
   was 65536; set to **65535** and moved the invalid run dir to
   `ple/runs-invalid/` (never ingested). Relaunched pilot as `nova2`.
+
+## D035 — Return to Kimi K3.1; single-task focus; v9 targeted audit bullets — 2026-12-17
+
+- **Access probe result**: OpenAI (GPT-5.x/6.x), Z.AI (GLM-5.3/5.4),
+  Anthropic (Opus/Sonnet/Fable 5.x) and xAI (Grok 4.6/4.7) are all
+  AccessDenied on this AWS account; AWS says contact Sales. Accessible capable
+  models: Kimi K3.1 (only 1M/524k one, proven 0.3699 full-dev), Qwen3-VL-235B,
+  MiniMax M2.5, Nemotron, Devstral, DeepSeek, Nova 2 Lite. So **Kimi K3.1 is the
+  sole viable capability proxy** on Bedrock.
+- **Budget/scope rule (user)**: AWS total cap $2k, ~$400 spent (~$1.6k left);
+  GCP still capped. Focus on **one task: flagship `wind-diaphragm-shear`**;
+  only occasionally run 2–3 tasks for generalization.
+- **Current Kimi baseline** (v4 prompt + corrected 1M/524k limits): flagship
+  0.1857 (v7), foundation 0.3531; full-dev v4 0.3699.
+- **v9 change** (VERIFY prompt only, harness commit pending): targeted audit
+  additions — (i) targeted fixes only, do not rewrite generator; (ii) apply
+  specified load distributions and derive boundary normal directions
+  (including re-entrant corners); omit neglected members from model and
+  schedules; (iii) do not optimize cost before every hard constraint is
+  satisfied; reopen final files and check populated, unit-consistent item
+  tables. This directly addresses the v7 root cause without v8's broad
+  regeneration instruction.
+- **Hypothesis**: flagship > 0.1857 (ideally ≥0.257) with `G3_PIERS`, `F4/F5/F6`,
+  `F9/F10/F12/F13`, `D1` improvements.
+- **Falsification**: ≤0.1857 with same families → revert v9; prompt tuning on
+  v4 audit exhausted, try structural workflow change (e.g., repeat audit) or
+  accept 0.257-class ceiling.
+- **Cost**: one flagship Kimi run (~$10–20).
