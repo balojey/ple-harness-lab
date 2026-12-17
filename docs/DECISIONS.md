@@ -786,3 +786,28 @@ Template:
 - **Hypothesis**: DeepSeek baseline is measurable/parseable across the 8 tasks
   (no image or Harness-level failures), giving a reference for screening
   structural changes and cross-model evidence at low cost.
+
+## D034 — Nova 2 Lite as dev proxy (model access verified; reasoning enabled) — 2026-12-17
+
+- **Why**: DeepSeek V3.2 baseline finished 8/8 at very low scores (mean
+  ~0.02; wind 0.011 mean_p 0.028; lv 0.091; roof 0.000 parse error; foundation
+  0.000 no submission; heat 0.000 DSML tool-call leak; solar 0.013; les 0.024;
+  data-center 0.000) — capability and tool-call format failures, not a harness
+  regression (same harness `a2365f1` scored 0.3699 on Kimi v4). It is retired
+  as a capability proxy.
+- **Nova 2 Lite verified available**: `aws bedrock list-foundation-models` /
+  `list-inference-profiles` show `amazon.nova-2-lite-v1:0`,
+  `us.amazon.nova-2-lite-v1:0`, `global.amazon.nova-2-lite-v1:0` ACTIVE; a
+  direct Converse call to `us.amazon.nova-2-lite-v1:0` returned `ok`.
+- **Spec matching target models**: 1,000,000 context / 65,536 max output
+  (Gemini 4 Argon 1,048,576 / 65,536; Claude Opus 5.5 1,000,000 / 128,000);
+  $0.30/$2.50 per 1M global ($0.33/$2.75 US), cached input $0.075, vs Kimi
+  list $4/$22.
+- **Changes**:
+  - `bedrock/proxy.yaml`: added `nova-2-lite` -> `bedrock/converse/us.amazon.nova-2-lite-v1:0`.
+  - `harness/harness.py`: `KNOWN_LIMITS["nova-2-lite"]` = 1,000,000 / 65,536 with
+    `reasoning: True` so Pi sends `reasoning_effort: high` (LiteLLM maps that
+    to Nova 2 `reasoningConfig`; Nova reasoning is off by default). Dev-only
+    model id; Kimi/target model paths unchanged.
+- **Next**: restart proxy, verify `/v1/models` + tool-call round trip and
+  reasoning, then one flagship pilot on Nova 2 Lite with frozen harness behavior.

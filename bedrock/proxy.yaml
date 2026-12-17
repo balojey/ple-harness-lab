@@ -24,6 +24,8 @@ model_list:
   - {model_name: qwen3-vl-235b, litellm_params: {model: bedrock/converse/qwen.qwen3-vl-235b-a22b, aws_region_name: us-east-1, additional_drop_params: ["temperature", "top_p", "top_k"]}}
   - {model_name: qwen3-next-80b, litellm_params: {model: bedrock/converse/qwen.qwen3-next-80b-a3b, aws_region_name: us-east-1, additional_drop_params: ["temperature", "top_p", "top_k"]}}
   - {model_name: deepseek-v3.2, litellm_params: {model: bedrock/converse/deepseek.v3.2, aws_region_name: us-east-1, additional_drop_params: ["temperature", "top_p", "top_k"]}}
+  # Amazon Nova 2 Lite: 1M context / 64K output, reasoning via reasoning_effort (low/medium/high)
+  - {model_name: nova-2-lite, litellm_params: {model: bedrock/converse/us.amazon.nova-2-lite-v1:0, aws_region_name: us-east-1, additional_drop_params: ["temperature", "top_p", "top_k"]}}
   - {model_name: minimax-m2.5, litellm_params: {model: bedrock/converse/minimax.minimax-m2.5, aws_region_name: us-east-1, additional_drop_params: ["temperature", "top_p", "top_k"]}}
   - {model_name: nemotron-super-120b, litellm_params: {model: bedrock/converse/nvidia.nemotron-super-3-120b, aws_region_name: us-east-1, additional_drop_params: ["temperature", "top_p", "top_k"]}}
   - {model_name: devstral-2-123b, litellm_params: {model: bedrock/converse/mistral.devstral-2-123b, aws_region_name: us-east-1, additional_drop_params: ["temperature", "top_p", "top_k"]}}
