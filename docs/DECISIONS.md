@@ -1080,3 +1080,23 @@ Template:
   and (b) fix the residual F9/F10/F12 analysis agreement (load model/report).
 - **Action**: reverted harness to v11 `f1e0aea` (best .2603); v15 run
   ingested/tagged/labelled; D048 recorded.
+
+## D049 — v16: constrained geometry + final analysis-consistency pass — 2026-12-18
+
+- **Context**: v15 (v11 + constrained geometry pass) showed all constraint
+  families except `F9_SHEAR_AGREE`/`F10_REACT_AGREE`/`F12_CHORD_AGREE` passed,
+  but register recall dropped and score was .192. v11 remains best .2603.
+- **v16 change (workflow)**: keep the constrained geometry pass (fixes G3 only
+  in geometry schedule) and add a final **ANALYSIS pass** that checks the
+  analysis implementation against the criteria (mesh/idealisation, supports,
+  exact piecewise spatial load distribution, inward boundary normals including
+  re-entrant corners, all load cases/factors, reporting basis) and regenerates
+  **only reported analysis schedule rows** (wall loads, diaphragm shears,
+  chord forces, drifts, convergence) and repeated numeric values in the PDF;
+  explicitly forbids changing geometry, design, connections/ties, cost,
+  register, or design-basis governing table.
+- **Hypothesis**: agreement families F9/F10/F12 clear while all other families
+  (already passing in v15's design) stay passing; feasibility becomes true,
+  score >>0.26.
+- **Falsification**: ≤0.2603 or any previously passing hard family lost /
+  agreement still failing → revert to v11.
