@@ -76,6 +76,8 @@
 <text x="164.9" y="294.5" fill="#333">alexandria-kimi-k3-1-20261216-014343</text>
 <circle cx="183.1" cy="304.3" r="5" fill="#2ca02c" opacity="0.85"/>
 <text x="190.1" y="298.3" fill="#333">+v7-aws-limits</text>
+<circle cx="193.0" cy="302.4" r="5" fill="#2ca02c" opacity="0.85"/>
+<text x="200.0" y="296.4" fill="#333">+v12-integrity-guard</text>
 <circle cx="205.4" cy="302.1" r="5" fill="#2ca02c" opacity="0.85"/>
 <text x="212.4" y="296.1" fill="#333">+baseline-8</text>
 <circle cx="211.1" cy="293.3" r="5" fill="#2ca02c" opacity="0.85"/>
@@ -90,8 +92,16 @@
 <text x="235.5" y="275.9" fill="#333">+v11-integrity-pass</text>
 <circle cx="271.9" cy="280.0" r="5" fill="#2ca02c" opacity="0.85"/>
 <text x="278.9" y="274.0" fill="#333">+v4-audit-pass</text>
+<circle cx="287.4" cy="294.8" r="5" fill="#2ca02c" opacity="0.85"/>
+<text x="294.4" y="288.8" fill="#333">+v14-geometry-pass</text>
+<circle cx="294.0" cy="280.5" r="5" fill="#2ca02c" opacity="0.85"/>
+<text x="301.0" y="274.5" fill="#333">+v16-analysis-pass</text>
 <circle cx="296.5" cy="131.1" r="5" fill="#2ca02c" opacity="0.85"/>
 <text x="303.5" y="125.1" fill="#333">+v4-audit-pass</text>
+<circle cx="315.4" cy="290.0" r="5" fill="#2ca02c" opacity="0.85"/>
+<text x="322.4" y="284.0" fill="#333">+v13-post-integrity-audit</text>
+<circle cx="326.9" cy="302.4" r="5" fill="#2ca02c" opacity="0.85"/>
+<text x="333.9" y="296.4" fill="#333">+v15-constrained-geometry</text>
 <circle cx="660.0" cy="254.1" r="5" fill="#2ca02c" opacity="0.85"/>
 <text x="667.0" y="248.1" fill="#333">+v7-aws-limits</text>
 <text x="360.0" y="402" text-anchor="middle" fill="#333">tokens (input + output)</text>

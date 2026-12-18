@@ -1100,3 +1100,18 @@ Template:
   score >>0.26.
 - **Falsification**: ≤0.2603 or any previously passing hard family lost /
   agreement still failing → revert to v11.
+
+## D050 — v16 (constrained geometry + analysis-consistency pass): **0.2651**, new best — 2026-12-18
+
+- **Run**: `alexandria-kimi-k3-1-20261218-115349` (`+v16-analysis-pass`),
+  flagship, 33.0 min, 39.3M in / 231k out.
+- **Result**: **0.2651**, p=0.663 (v11 .651/.2603), register precision .896
+  (5 wrong/48), recall_hard .909. New best; **keep v16**.
+- **What improved**: analysis pass kept geometry/design/cost/register/DXF/
+  design_basis unchanged and regenerated analysis schedules from a corrected
+  model; `F9_SHEAR_AGREE`/`F10_REACT_AGREE`/`F12_CHORD_AGREE` still fail most
+  scenarios (F10 only fails W10), F6 overturning W02/W08, F7 drift W02;
+  E201 base util 1.036 and drift 0.594 exceed limits and are disclosed but
+  design is protected by the pass (so feasibility remains false).
+- **Verdict**: marginally better than v11; harness v16 `8a27846` kept.
+  Next gap remains agreement (F9/F10/F12) and occasional F6/F7.

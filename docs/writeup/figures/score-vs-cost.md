@@ -36,6 +36,7 @@ Axis: **tokens (input + output)**. Mark on the final figure where accuracy plate
 | `alexandria-kimi-k3-1-20261215-163923` | 16,507,499 | 0.771 | +baseline-8 |
 | `alexandria-kimi-k3-1-20261216-014343` | 16,541,669 | 0.198 | — |
 | `alexandria-kimi-k3-1-20261216-162000` | 20,815,140 | 0.186 | +v7-aws-limits |
+| `alexandria-kimi-k3-1-20261217-152422` | 22,488,245 | 0.192 | +v12-integrity-guard |
 | `alexandria-kimi-k3-1-20261215-150421` | 24,574,413 | 0.193 | +baseline-8 |
 | `alexandria-kimi-k3-1-20261211-102748` | 25,546,036 | 0.222 | — |
 | `alexandria-kimi-k3-1-20261217-121443` | 25,931,233 | 0.162 | +v9-targeted-audit |
@@ -43,7 +44,11 @@ Axis: **tokens (input + output)**. Mark on the final figure where accuracy plate
 | `alexandria-kimi-k3-1-20261216-182955` | 27,751,091 | 0.149 | +v8-conformance-audit |
 | `alexandria-kimi-k3-1-20261217-141428` | 28,484,703 | 0.260 | +v11-integrity-pass |
 | `alexandria-kimi-k3-1-20261216-090630-2` | 35,824,037 | 0.267 | +v4-audit-pass |
+| `alexandria-kimi-k3-1-20261218-093813` | 38,436,107 | 0.217 | +v14-geometry-pass |
+| `alexandria-kimi-k3-1-20261218-115349` | 39,557,481 | 0.265 | +v16-analysis-pass |
 | `alexandria-kimi-k3-1-20261216-090630` | 39,982,386 | 0.763 | +v4-audit-pass |
+| `alexandria-kimi-k3-1-20261217-155646` | 43,180,627 | 0.233 | +v13-post-integrity-audit |
+| `alexandria-kimi-k3-1-20261218-105640` | 45,115,170 | 0.192 | +v15-constrained-geometry |
 | `alexandria-kimi-k3-1-20261216-162000-2` | 101,427,033 | 0.353 | +v7-aws-limits |
 
 - Plateau: **1.000**, first reached by `alexandria-kimi-k3-1-20261216-122143` at 5,639,798 tokens.
