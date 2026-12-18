@@ -1009,3 +1009,22 @@ Template:
   O_raw .614 vs v11 .748.
 - **Action**: reverted harness to v11 `f1e0aea` (best .2603); v13 run
   ingested/tagged/labelled; D044 recorded.
+
+## D045 — v14: focused geometry/set-out reconciliation pass (keep v11, fix G3) — 2026-12-18
+
+- **Context**: v11 best 0.2603; its only model-scope regression was G3_PIERS
+  (integrity pass recreated Piers rows and treated opening intervals as legs,
+  85 vs 73 reference). v13's full post-integrity v4 audit fixed G3/G11/G14 but
+  regressed other families/cost → 0.233. v12's read-only guard made integrity
+  a no-op → 0.192.
+- **v14 change (workflow)**: restore v11 (audit1 → audit2 → integrity), then
+  add a **focused GEOMETRY session** that reviews only geometry/set-out
+  schedules against the governing as-built source and criteria: remove rows
+  spanning openings or representing neglected elements; keep valid geometry,
+  stiffness and all analysis quantities unchanged; keep counts/totals
+  consistent. No generic re-audit of the whole package.
+- **Hypothesis**: G3 clears while keeping v11's G11/G14 and its agreement/cost
+  profile → p .651 → ≥.679, flagship ≥0.272.
+- **Falsification**: ≤0.2603 or G3 still failing / G11 or G14 lost → revert to
+  v11 and keep 0.2603 as best; then target agreement families only.
+- **Cost**: one flagship Kimi run with 2 audits + integrity + geometry.
