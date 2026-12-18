@@ -1046,3 +1046,21 @@ Template:
 - **Lesson**: changing one stage can fix its target family while damaging
   unrelated deliverables; any focused pass must be constrained to its own
   file/rows and must not edit narrative/register/design-basis tables.
+
+## D047 — v15: geometry pass constrained to geometry schedule rows only — 2026-12-18
+
+- **Context**: v11 best .2603; its G3 failure came from fake pier rows spanning
+  openings. v14 geometry pass fixed G3/G11/G14 and register precision (.952)
+  but edited narrative/design-basis/register/cost and broke `D1_GOVERNING` and
+  spread F4/F5/F6 → .217.
+- **v15 change (relative to v11)**: keep v11 (audit1 → audit2 → integrity) and
+  add a GEOMETRY session constrained to the geometry schedule sheet only:
+  remove/correct geometry rows spanning openings or neglected elements; keep
+  valid geometry/stiffness and each panel's embed/tie-down values on remaining
+  rows; forbid editing design_basis, calculations, constraint_register, cost
+  sheet, or any analysis value/schedule.
+- **Hypothesis**: G3 clears while v11's G11/G14, D1, register and cost remain
+  intact; p .651 → ≥.679, flagship ≥.272.
+- **Falsification**: ≤.2603 or any of G11/G14/D1 lost → revert to v11 and stop
+  adding sessions; then accept 0.2603 as the harness ceiling and focus on
+  evidence/submission.
