@@ -1133,3 +1133,19 @@ Template:
   at v16 levels → p ≥ .70, score ≥ .28, feasibility closer.
 - **Falsification**: ≤0.2651 or F6/F7 remain / agreement/register worse →
   revert to v16.
+
+## D052 — v17 design/connection fix pass: 0.203 (falsified); v16 0.2651 remains best — 2026-12-18
+
+- **Run**: `alexandria-kimi-k3-1-20261218-133657` (`+v17-design-pass`),
+  flagship, 45.6 min, 44.8M in / 285k out.
+- **Result**: **0.2032**, p=0.508 (v16 p=.663, .2651). Falsified per D051.
+- **Failures**: `G3_PIERS` and `D1_GOVERNING` regressed all 7, F4/F5/F6 spread
+  widely, F9/F10/F12 remain, register recall .758/precision .792. The added
+  design pass destabilised geometry/governing/register and cost; objective
+  still unpaid (O_raw .681).
+- **Action**: reverted harness to v16 `8a27846` (best .2651); v17 run synced,
+  ingested, tagged `+v17-design-pass`, labelled; D052 recorded.
+- **Stop rule**: no more added passes on the flagship for now — each additional
+  session after v16 has hurt on single-run variance/regressions (v12–v17).
+  Keep v16 (0.2651) as frozen harness; next work should be evidence/writeup or
+  a controlled multi-repeat comparison, not more workflow layering.
