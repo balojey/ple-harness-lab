@@ -1064,3 +1064,19 @@ Template:
 - **Falsification**: ≤.2603 or any of G11/G14/D1 lost → revert to v11 and stop
   adding sessions; then accept 0.2603 as the harness ceiling and focus on
   evidence/submission.
+
+## D048 — v15 constrained geometry pass: 0.192 (falsified); but only agreement families failed — 2026-12-18
+
+- **Run**: `alexandria-kimi-k3-1-20261218-105640` (`+v15-constrained-geometry`),
+  flagship, 40.0 min, 44.9M in / 227k out.
+- **Result**: **0.1921**, p=0.480 < v11 .651. Falsified per D047; reverted to v11.
+- **Key signal**: constrained geometry pass removed S14-P2 only; **all constraint
+  families except F9/F10/F12 passed** in every scenario — G3/G11/G14/D1/F4/F5/F6/
+  F7/F8/F13 all passed. The low score came from register: recall_hard .636
+  (v11 .818), rows 43, 10 wrong (precision .767), leaving many satisfied families
+  unregistered. Agreement families F9/F10/F12 remain the only unsatisfied ones.
+- **Implication**: the constraint geometry workflow is right; next work should
+  (a) stop audits/integrity from losing register rows (register completeness),
+  and (b) fix the residual F9/F10/F12 analysis agreement (load model/report).
+- **Action**: reverted harness to v11 `f1e0aea` (best .2603); v15 run
+  ingested/tagged/labelled; D048 recorded.
