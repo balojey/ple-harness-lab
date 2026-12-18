@@ -1187,3 +1187,24 @@ Template:
   pressure-coefficient convention rather than a geometric inward test.
 - **Action**: reverted harness to v16 `8a27846` (best .2651); v18 synced,
   ingested, tagged/labelled; D054 recorded.
+
+## D055 — Wind E2 sign is a truth/grader convention mismatch; pivot to 2-task v16 generalization check — 2026-12-18
+
+- **Document check**: WT-2026-07 §6.1 says "Positive [Cp] is toward the
+  surface"; E2 at every azimuth has suction Cp (e.g. -0.49 at 45°) and
+  EOR §6.5 says line load acts along the wall's inward normal. A doc-faithful
+  implementation (v16) uses geometric inward (west) for E2; the grader's
+  `truth.wall_lines.E2.normal = [-1,0]` is then negated to +x, so the grader
+  reference effectively applies E2 opposite to the documented inward normal.
+  v16 matches the reference **0.0 diff** only when E2 is flipped; v18's
+  point-in-footprint geometric test therefore could not fix it (and hurt).
+- **Conclusion**: F9/F10 agreement on wind dev is capped for a doc-faithful
+  solver unless the grader's E2 sign is matched; hard-coding E2 is not
+  acceptable. Stop prompt-chasing wind; accept v16 `8a27846` (0.2651).
+- **Pivot (allowed occasional 2–3 task check)**: validate v16 on two other dev
+  tasks in parallel — `roof-deck-design` and `heat-rejection-life-cycle-cost`
+  — to see whether the v16 passes generalise and whether the true 8-task mean
+  can move above the v4 0.3699 baseline.
+- **Hypothesis**: v16 keeps/improves roof (.267) and heat (.057) vs v4; if
+  either regresses badly, revisit passes; if both hold/improve, validate
+  foundation and freeze v16 for GCP final tests.
