@@ -1170,3 +1170,20 @@ Template:
   later, feasibility/objective may unlock.
 - **Falsification**: ≤0.2651 or E2/other agreement failures persist → revert to
   v16.
+
+## D054 — v18 point-in-footprint inward-normal test: 0.197 (falsified); revert v16 — 2026-12-18
+
+- **Run**: `alexandria-kimi-k3-1-20261218-144256` (`+v18-footprint-normal`),
+  flagship, 117.3 min, 48.0M? (tokens per results run), score **0.1968** vs v16
+  0.2651. Falsified per D053.
+- **Why**: the geometric point-in-footprint rule chose E2's geometric inward
+  west, while the grader's reference applies E2 load via `-truth.normal = +x`
+  (the compiled truth `wall_lines.E2.normal` is [-1,0]); so the E2 sign stayed
+  opposite to reference. F9/F10/F12 persisted; F6/F7/F4/F1 spread; register
+  recall .788 (41 rows). Objective still unpaid (O_raw .783).
+- **Insight**: for E2 the governing sign is the wind-study/truth wall-line
+  orientation convention, not naive interior geometry. Generic harness cannot
+  hard-code E2; next sign check should follow the criteria/wind study's signed
+  pressure-coefficient convention rather than a geometric inward test.
+- **Action**: reverted harness to v16 `8a27846` (best .2651); v18 synced,
+  ingested, tagged/labelled; D054 recorded.
