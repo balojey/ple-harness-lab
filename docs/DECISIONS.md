@@ -994,3 +994,18 @@ Template:
 - **Falsification**: ≤0.2603 or G3 still failing / G11–G14 lost → revert to
   v11; then accept v11 and work on agreement/F6/F4 families separately.
 - **Cost**: one flagship Kimi run with 3 audit sessions + integrity.
+
+## D044 — v13 (post-integrity audit) falsified at 0.233; revert to v11 (0.260) — 2026-12-18
+
+- **Run**: `alexandria-kimi-k3-1-20261217-155646` (`+v13-post-integrity-audit`),
+  flagship, 114.7 min, 42.9M in / 280k out.
+- **Result**: **0.2333**, p=0.583 (v11 p=.651, score .2603). Falsified per D043.
+- **Good**: the post-integrity audit fixed the Piers regression — `G3_PIERS`,
+  `G11_EMBED_SPACING`, `G14_SCHEDULE` all pass in every scenario now.
+- **Why score fell**: other hard families worsened/increased — `F9_SHEAR_AGREE`,
+  `F10_REACT_AGREE`, `F12_CHORD_AGREE` still fail all/most, `F6_OVERTURNING`
+  in W02/W03/W06, `F4_PIER_BASE` in W02/W05, `F13_DRIFT_AGREE` in W02/W08;
+  register 9 wrong rows/48, precision .8125; installed cost higher so
+  O_raw .614 vs v11 .748.
+- **Action**: reverted harness to v11 `f1e0aea` (best .2603); v13 run
+  ingested/tagged/labelled; D044 recorded.
