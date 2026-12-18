@@ -1028,3 +1028,21 @@ Template:
 - **Falsification**: ≤0.2603 or G3 still failing / G11 or G14 lost → revert to
   v11 and keep 0.2603 as best; then target agreement families only.
 - **Cost**: one flagship Kimi run with 2 audits + integrity + geometry.
+
+## D046 — v14 focused geometry pass: 0.217 (falsified); v11 0.260 remains best — 2026-12-18
+
+- **Run**: `alexandria-kimi-k3-1-20261218-093813` (`+v14-geometry-pass`),
+  flagship, 52.1 min, 38.2M in / 237k out.
+- **Result**: **0.2175**, p=0.544 (v11 p=.651, .2603). Falsified per D045.
+- **Good**: geometry pass fixed `G3_PIERS` (73 active piers, opening intervals
+  removed), kept `G11_EMBED_SPACING`/`G14_SCHEDULE` passing, register precision
+  improved .84→.952 (2 wrong rows/42).
+- **Regressions**: `D1_GOVERNING` failed all 7 (design_basis governing table
+  damaged by the geometry pass's edits); `F4/F5/F6` spread to more scenarios
+  (F4 W02/W05/W06/W08/W10, F5 W02/W05/W08/W10/F6 six); `F1_DECK_CAPACITY` W08;
+  F9/F10/F12 still all. Cost higher ($234k, O_raw .732).
+- **Action**: reverted harness to v11 `f1e0aea` (best .2603); v14 run
+  ingested/tagged/labelled; D046 recorded.
+- **Lesson**: changing one stage can fix its target family while damaging
+  unrelated deliverables; any focused pass must be constrained to its own
+  file/rows and must not edit narrative/register/design-basis tables.

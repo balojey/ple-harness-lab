@@ -50,5 +50,6 @@ alexandria-kimi-k3-1-20261217-131706,2026-12-17T13:51:02Z,alexandria-kimi-k3-1,o
 alexandria-kimi-k3-1-20261217-141428,2026-12-17T15:06:08Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.260317,1,1,28285457,27572074,199246,,3043,+v11-integrity-pass,,results.json
 alexandria-kimi-k3-1-20261217-152422,2026-12-17T15:45:20Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.192063,1,1,22285248,21679317,202997,,1201,+v12-integrity-guard,,results.json
 alexandria-kimi-k3-1-20261217-155646,2026-12-17T17:52:23Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.233333,1,1,42901101,42062206,279526,,6879,+v13-post-integrity-audit,,results.json
+alexandria-kimi-k3-1-20261218-093813,2026-12-18T10:31:17Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.21746,1,1,38198628,37341913,237479,,3126,+v14-geometry-pass,,results.json
 alexandria-nova-2-lite-20261217-114449,2026-12-17T11:55:05Z,alexandria-nova-2-lite,openai-compatible/nova-2-lite,,false,0.0,1,1,1292282,,66756,,561,+nova-2-lite-pilot,,results.json
 tpl-baseline,2026-10-20T03:33:56Z,my-harness,google-cloud/claude-opus-5-5,6ab05b9f5f256b4ce148c20498b255712fdfbf26,false,0.491242,29,29,,,,,,baseline,committed template artifacts (no token counts),manifest.json
