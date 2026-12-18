@@ -1115,3 +1115,21 @@ Template:
   design is protected by the pass (so feasibility remains false).
 - **Verdict**: marginally better than v11; harness v16 `8a27846` kept.
   Next gap remains agreement (F9/F10/F12) and occasional F6/F7.
+
+## D051 — v17: bounded design/connection fix pass before final analysis pass — 2026-12-18
+
+- **Context**: v16 new best 0.2651 (p .663). Remaining failures: agreement
+  F9/F10/F12 (F10 only W10), plus hard design exceedances F6 overturning
+  (W02/W08), F7 drift (W02), disclosed drift 0.594 > 0.55, E201 base util 1.036.
+  v16's analysis pass was forbidden from changing design.
+- **v17 change (workflow)**: insert DESIGN pass after constrained geometry and
+  before ANALYSIS: evaluate every hard design check with the criteria's own
+  analysis/load cases; where demand exceeds capacity/limit, upgrade only the
+  governing catalogue item with positive margin (stronger deck/chord/collector,
+  embeds ≥ exact minimum, tie-down where required) within cost cap; keep
+  geometry/set-out, governing table and register unchanged; propagate changed
+  design/cost/schedules and recompute analysis values for final design.
+- **Hypothesis**: F6/F7 (and any F1/F4/F5) clear while agreement/register stay
+  at v16 levels → p ≥ .70, score ≥ .28, feasibility closer.
+- **Falsification**: ≤0.2651 or F6/F7 remain / agreement/register worse →
+  revert to v16.
