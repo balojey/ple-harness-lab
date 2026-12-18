@@ -1149,3 +1149,24 @@ Template:
   session after v16 has hurt on single-run variance/regressions (v12–v17).
   Keep v16 (0.2651) as frozen harness; next work should be evidence/writeup or
   a controlled multi-repeat comparison, not more workflow layering.
+
+## D053 — v18: concrete point-in-footprint inward-normal test in ANALYSIS pass — 2026-12-18
+
+- **Diagnosis (breakthrough)**: v16 (best 0.2651) residual agreement failures
+  were tested against reference variants; the v16 submitted reactions and
+  stations match the reference **exactly (0.0 difference)** when only the
+  `E2` line-load direction is flipped. So the sole remaining analysis bug is
+  an inverted load direction on the E2 re-entrant boundary; all F9/F10/F12
+  agreement failures follow from it. v16's analysis prompt said "derive inward
+  normals" but the model still picked the wrong sign for E2.
+- **Change (v18, ANALYSIS prompt only)**: require a programmatic
+  point-in-footprint test for every boundary segment: offset a small distance
+  along each candidate perpendicular and test whether it lies inside the
+  roof/slab footprint polygon; inward is the inside one. Do it for every
+  segment including re-entrant corners, never from line name/assumed sign;
+  verify positive pressure acts along that inward normal.
+- **Hypothesis**: E2 direction corrected → F9/F10/F12 agreement clear → p from
+  .663 to ≥.78, score ≥.31 (before F6/F7 design limits). If F6/F7 also clear
+  later, feasibility/objective may unlock.
+- **Falsification**: ≤0.2651 or E2/other agreement failures persist → revert to
+  v16.
