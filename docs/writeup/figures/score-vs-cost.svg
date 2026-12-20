@@ -54,8 +54,12 @@
 <text x="74.5" y="354.0" fill="#333">+baseline-8</text>
 <circle cx="67.7" cy="60.0" r="5" fill="#2ca02c" opacity="0.85"/>
 <text x="74.7" y="54.0" fill="#333">+v4-audit-pass</text>
+<circle cx="68.7" cy="188.6" r="5" fill="#2ca02c" opacity="0.85"/>
+<text x="75.7" y="182.6" fill="#333">+v16-generalization</text>
 <circle cx="69.4" cy="360.0" r="5" fill="#d62728" opacity="0.85"/>
 <text x="76.4" y="354.0" fill="#333">+deepseek-v3.2-baseline</text>
+<circle cx="69.5" cy="60.0" r="5" fill="#2ca02c" opacity="0.85"/>
+<text x="76.5" y="54.0" fill="#333">+v16-generalization</text>
 <circle cx="70.2" cy="313.8" r="5" fill="#2ca02c" opacity="0.85"/>
 <text x="77.2" y="307.8" fill="#333">+baseline-8</text>
 <circle cx="72.3" cy="360.0" r="5" fill="#2ca02c" opacity="0.85"/>

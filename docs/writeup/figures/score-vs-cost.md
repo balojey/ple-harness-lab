@@ -25,7 +25,9 @@ Axis: **tokens (input + output)**. Mark on the final figure where accuracy plate
 | `alexandria-deepseek-v3-2-20261217-104851` | 5,414,188 | 0.013 | +deepseek-v3.2-baseline |
 | `alexandria-kimi-k3-1-20261215-161428` | 5,489,285 | 0.000 | +baseline-8 |
 | `alexandria-kimi-k3-1-20261216-122143` | 5,639,798 | 1.000 | +v4-audit-pass |
+| `alexandria-kimi-k3-1-20261220-194036-2` | 6,373,088 | 0.571 | +v16-generalization |
 | `alexandria-deepseek-v3-2-20261217-104138` | 6,934,446 | 0.000 | +deepseek-v3.2-baseline |
+| `alexandria-kimi-k3-1-20261220-194036` | 7,019,395 | 1.000 | +v16-generalization |
 | `alexandria-kimi-k3-1-20261215-123714` | 7,494,262 | 0.154 | +baseline-8 |
 | `alexandria-kimi-k3-1-20261211-163749` | 9,086,043 | 0.000 | — |
 | `alexandria-kimi-k3-1-20261216-111821` | 11,661,988 | 0.057 | +v4-audit-pass |

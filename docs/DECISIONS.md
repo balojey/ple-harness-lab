@@ -1245,3 +1245,20 @@ Template:
   6 of 8 tasks (wind, roof, heat, data-center, solar + foundation v7 limits).
 - **Falsification**: data-center <0.9 or solar <0.20 → v16 pass stack too
   expensive/risky on simple tasks; reconsider per-task pass configuration.
+
+## D058 — v16 validation on data-center (1.000) + solar (0.571 vs .286) — 2026-12-20/21
+
+- **Runs** (harness v16 `8a27846`):
+  - `alexandria-kimi-k3-1-20261220-194036` → `data-center-site-model`
+    **1.000** (v4 1.000; held), 20.9 min, 6.77M in / 253k out.
+  - `alexandria-kimi-k3-1-20261220-194036-2` → `solar-supplemental-review`
+    **0.5714** (v4 .2857; +0.286, doubled), 13.1 min, 6.25M in / 123k out.
+- **Projected 8-task mean** (current best per task):
+  data-center 1.000 + lv .763 + solar .571 + les .329 + wind .265 + foundation
+  .353 + heat .336 + roof .236 = 3.853/8 = **0.4817** (v4 .3699, +0.112).
+  5 tasks now validated under v16, foundation under v7 limits, lv/les still v4.
+- **Hypothesis confirmed**: v16 keeps the ceiling (data-center 1.0) and lifts
+  solar 2×; the pass stack is worth keeping as the frozen candidate. Both
+  runs were fast (~13–21 min, 6–7M tokens) unlike heat/roof.
+- **State**: both synced/ingested/tagged; figures regenerated; no labels needed
+  (scores ≥.5). Harness v16 `8a27846`.
