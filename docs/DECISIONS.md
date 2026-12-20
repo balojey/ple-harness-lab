@@ -1229,3 +1229,19 @@ Template:
 - **Verdict**: v16 generalizes on heat (+0.279) and only slightly regresses
   roof; overall projected gain large. Next: validate one or two remaining
   tasks (data-center/lv/solar/les) or freeze v16 for GCP final.
+
+## D057 — v16 validation on 2 remaining tasks: data-center-site-model + solar-supplemental-review — 2026-12-20
+
+- **Why these two**: remaining unvalidated tasks on v16 are data-center
+  (v4 1.000, 17 min), solar (v4 .286, 12 min), les-mesh (.329, 8 min),
+  lv-cable (.763, 130 min), foundation (v7 .353, 96 min). Pick **data-center**
+  to confirm the perfect ceiling does not regress under v16's five-session
+  stack, and **solar** as a mid-score electrical review task with headroom;
+  both are relatively short.
+- **Runs**: two parallel runners on EC2, separate entry dirs `~/ple-bench-g3`
+  (data-center) and `~/ple-bench-g4` (solar), harness v16 `8a27846`.
+- **Hypothesis**: data-center stays near 1.0 (>0.9); solar ≥ v4 .286; if both
+  hold/improve, projected 8-task mean stays ≥ .446 and v16 is validated on
+  6 of 8 tasks (wind, roof, heat, data-center, solar + foundation v7 limits).
+- **Falsification**: data-center <0.9 or solar <0.20 → v16 pass stack too
+  expensive/risky on simple tasks; reconsider per-task pass configuration.
