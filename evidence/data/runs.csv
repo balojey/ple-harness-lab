@@ -55,5 +55,7 @@ alexandria-kimi-k3-1-20261218-105640,2026-12-18T11:37:41Z,alexandria-kimi-k3-1,o
 alexandria-kimi-k3-1-20261218-115349,2026-12-18T12:27:50Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.265079,1,1,39326383,38484149,231098,,1983,+v16-analysis-pass,,results.json
 alexandria-kimi-k3-1-20261218-133657,2026-12-18T14:23:33Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.203175,1,1,44836595,43719864,285058,,2737,+v17-design-pass,,results.json
 alexandria-kimi-k3-1-20261218-144256,2026-12-18T16:40:15Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.196825,1,1,36371248,35571592,272971,,6979,+v18-footprint-normal,,results.json
+alexandria-kimi-k3-1-20261218-164632,2026-12-18T19:04:03Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.335714,1,1,440976222,438266323,455363,,8196,+v16-generalization,,results.json
+alexandria-kimi-k3-1-20261218-164632-2,2026-12-18T19:31:55Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.235714,1,1,111164667,110340444,324941,,9859,+v16-generalization,,results.json
 alexandria-nova-2-lite-20261217-114449,2026-12-17T11:55:05Z,alexandria-nova-2-lite,openai-compatible/nova-2-lite,,false,0.0,1,1,1292282,,66756,,561,+nova-2-lite-pilot,,results.json
 tpl-baseline,2026-10-20T03:33:56Z,my-harness,google-cloud/claude-opus-5-5,6ab05b9f5f256b4ce148c20498b255712fdfbf26,false,0.491242,29,29,,,,,,baseline,committed template artifacts (no token counts),manifest.json

@@ -44,12 +44,16 @@ Axis: **tokens (input + output)**. Mark on the final figure where accuracy plate
 | `alexandria-kimi-k3-1-20261216-182955` | 27,751,091 | 0.149 | +v8-conformance-audit |
 | `alexandria-kimi-k3-1-20261217-141428` | 28,484,703 | 0.260 | +v11-integrity-pass |
 | `alexandria-kimi-k3-1-20261216-090630-2` | 35,824,037 | 0.267 | +v4-audit-pass |
+| `alexandria-kimi-k3-1-20261218-144256` | 36,644,219 | 0.197 | +v18-footprint-normal |
 | `alexandria-kimi-k3-1-20261218-093813` | 38,436,107 | 0.217 | +v14-geometry-pass |
 | `alexandria-kimi-k3-1-20261218-115349` | 39,557,481 | 0.265 | +v16-analysis-pass |
 | `alexandria-kimi-k3-1-20261216-090630` | 39,982,386 | 0.763 | +v4-audit-pass |
 | `alexandria-kimi-k3-1-20261217-155646` | 43,180,627 | 0.233 | +v13-post-integrity-audit |
 | `alexandria-kimi-k3-1-20261218-105640` | 45,115,170 | 0.192 | +v15-constrained-geometry |
+| `alexandria-kimi-k3-1-20261218-133657` | 45,121,653 | 0.203 | +v17-design-pass |
 | `alexandria-kimi-k3-1-20261216-162000-2` | 101,427,033 | 0.353 | +v7-aws-limits |
+| `alexandria-kimi-k3-1-20261218-164632-2` | 111,489,608 | 0.236 | +v16-generalization |
+| `alexandria-kimi-k3-1-20261218-164632` | 441,431,585 | 0.336 | +v16-generalization |
 
 - Plateau: **1.000**, first reached by `alexandria-kimi-k3-1-20261216-122143` at 5,639,798 tokens.
 - Headroom: **0.000** of the 1.0 scale is still unclaimed.

@@ -1208,3 +1208,24 @@ Template:
 - **Hypothesis**: v16 keeps/improves roof (.267) and heat (.057) vs v4; if
   either regresses badly, revisit passes; if both hold/improve, validate
   foundation and freeze v16 for GCP final tests.
+
+## D056 — v16 generalizes: heat-rejection +0.279 (0.057→0.336), roof −0.031 (0.267→0.236) — 2026-12-20
+
+- **Runs** (harness v16 `8a27846`):
+  - `alexandria-kimi-k3-1-20261218-164632` → `heat-rejection-life-cycle-cost`
+    **0.3357** vs v4 0.0571 (+0.279), 136.6 min, 441.0M in (438.3M cache) /
+    455k out. Paper note: plants ANNEX 0.857, LAB 0.821; package_ok=False
+    remains; reward .336.
+  - `alexandria-kimi-k3-1-20261218-164632-2` → `roof-deck-design`
+    **0.2357** vs v4 0.2667 (−0.031), 164.3 min, 111.2M in / 325k out.
+    `mean_p` .589, `feasible_all=False`, O_raw .696; S04 gravity 227.5 psf vs
+    177 capacity and snow-only drift .394 vs .300 disclosed unchanged.
+- **Projected 8-task mean**: replace v4's wind/foundation/heat/roof with v16/v7
+  results: (1.000+0.763+0.286+0.329+0.265+0.353+0.336+0.236)/8 = **0.446**
+  (v4 0.3699; +0.076).
+- **Cost warning**: heat run consumed 441M input tokens (mostly cache) and
+  5 sessions; the v16 pass stack is expensive on long tasks (~2–2.7 h each).
+  Keep for final only if budget allows, or trim sessions for shorter tasks.
+- **Verdict**: v16 generalizes on heat (+0.279) and only slightly regresses
+  roof; overall projected gain large. Next: validate one or two remaining
+  tasks (data-center/lv/solar/les) or freeze v16 for GCP final.
