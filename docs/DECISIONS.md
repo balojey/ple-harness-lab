@@ -1262,3 +1262,16 @@ Template:
   runs were fast (~13–21 min, 6–7M tokens) unlike heat/roof.
 - **State**: both synced/ingested/tagged; figures regenerated; no labels needed
   (scores ≥.5). Harness v16 `8a27846`.
+
+## D059 — v16 validation on last 2 tasks: lv-cable-sizing + les-mesh-resolution — 2026-12-21
+
+- **Why**: only lv-cable (v4 .763, 130 min) and les-mesh (v4 .329, 8 min) lack
+  v16 measurements; validating both completes the 8-task set under v16 so the
+  projected mean (.482) is fully measured.
+- **Runs**: two parallel runners on EC2, entry dirs `~/ple-bench-g5` (lv) and
+  `~/ple-bench-g6` (les-mesh), harness v16 `8a27846`.
+- **Risk**: lv was long under v4 (130 min); v16 adds sessions and may approach
+  the 6 h task cap — if it times out, record the scored deliverable as-is and
+  note the cost/time.
+- **Hypothesis**: lv holds ≥.70, les-mesh holds/improves ≥.329 → measured 8-task
+  mean ≈ .48.
