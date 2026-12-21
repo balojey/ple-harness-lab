@@ -1,6 +1,6 @@
 # Failure breakdown (generated — do not edit)
 
-Focus run: `alexandria-kimi-k3-1-20261221-085953` (openai-compatible/kimi-k3.1, mean 0.336), 1 of 1 tasks below 0.5.
+Focus run: `alexandria-kimi-k3-1-20261221-143928` (openai-compatible/kimi-k3.1, mean 0.343), 1 of 1 tasks below 0.5.
 
 | label | group | what it means | count |
 |---|---|---|---|
@@ -14,4 +14,4 @@ Labelled 1 of 1 failures (100%).
 
 | domain | mean | tasks |
 |---|---|---|
-| Structural engineering | 0.336 | 1 |
+| Structural engineering | 0.343 | 1 |

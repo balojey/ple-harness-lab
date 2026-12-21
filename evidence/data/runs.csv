@@ -63,5 +63,6 @@ alexandria-kimi-k3-1-20261220-234021,2026-12-21T00:58:52Z,alexandria-kimi-k3-1,o
 alexandria-kimi-k3-1-20261220-234021-2,2026-12-21T00:29:23Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.512195,1,1,13556801,12809820,100746,,1714,+v16-generalization,,results.json
 alexandria-kimi-k3-1-20261221-085953,2026-12-21T10:57:18Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.335714,1,1,175181376,173690855,471228,,6983,+v19-generalization,,results.json
 alexandria-kimi-k3-1-20261221-085955,2026-12-21T09:37:57Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.848973,1,1,46568897,45449157,275674,,2176,+v19-generalization,,results.json
+alexandria-kimi-k3-1-20261221-143928,2026-12-21T16:47:13Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.342857,1,1,108290725,107010821,413516,,7627,+v21-definition-check,,results.json
 alexandria-nova-2-lite-20261217-114449,2026-12-17T11:55:05Z,alexandria-nova-2-lite,openai-compatible/nova-2-lite,,false,0.0,1,1,1292282,,66756,,561,+nova-2-lite-pilot,,results.json
 tpl-baseline,2026-10-20T03:33:56Z,my-harness,google-cloud/claude-opus-5-5,6ab05b9f5f256b4ce148c20498b255712fdfbf26,false,0.491242,29,29,,,,,,baseline,committed template artifacts (no token counts),manifest.json

@@ -11,7 +11,7 @@
 |---|---|---|---|
 | gpt-oss-120b | **0.000** | 154334/11542 | — |
 | openai-compatible/deepseek-v3.2 | **0.000** | 1142093/47597 | — |
-| openai-compatible/kimi-k3.1 | **0.336** | 175181376/471228 | — |
+| openai-compatible/kimi-k3.1 | **0.343** | 108290725/413516 | — |
 | openai-compatible/nova-2-lite | **0.000** | 1292282/66756 | — |
 
 Read the `spread` column: tasks where one model wins big are the ones your harness is not making model-independent. Tasks both score 0 on are harness problems, not model problems.

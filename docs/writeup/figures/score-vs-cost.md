@@ -57,6 +57,7 @@ Axis: **tokens (input + output)**. Mark on the final figure where accuracy plate
 | `alexandria-kimi-k3-1-20261218-133657` | 45,121,653 | 0.203 | +v17-design-pass |
 | `alexandria-kimi-k3-1-20261221-085955` | 46,844,571 | 0.849 | +v19-generalization |
 | `alexandria-kimi-k3-1-20261216-162000-2` | 101,427,033 | 0.353 | +v7-aws-limits |
+| `alexandria-kimi-k3-1-20261221-143928` | 108,704,241 | 0.343 | +v21-definition-check |
 | `alexandria-kimi-k3-1-20261218-164632-2` | 111,489,608 | 0.236 | +v16-generalization |
 | `alexandria-kimi-k3-1-20261221-085953` | 175,652,604 | 0.336 | +v19-generalization |
 | `alexandria-kimi-k3-1-20261218-164632` | 441,431,585 | 0.336 | +v16-generalization |

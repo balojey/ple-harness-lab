@@ -1417,3 +1417,19 @@ Template:
   (0.4p + 0.6 O_raw).
 - **Falsification**: ≤.3357 or H05/H19 remain → revert v21; next isolate roof
   analysis model differences (like wind E2).
+
+## D068 — v21 definition verification: 0.3429 (p .857), new best; H05 chord + one uplift remain — 2026-12-21
+
+- **Run**: `alexandria-kimi-k3-1-20261221-143928` (`+v21-definition-check`),
+  roof flagship, 127.1 min, 108.3M in (107.0M cache) / 414k out.
+- **Result**: **0.3429**, p .857 (v19 .839/.3357), register 141 rows,
+  precision .979 (3 wrong). Feasible false; O_raw .710. New best (small).
+- **Fixed vs v19**: S02 drawing now passes (zone polylines present);
+  H19 deflection mismatches gone (reported relative deformation now in band).
+- **Still failing**: H05 chord force every lateral scenario (reported
+  14.17 vs 8.0; 16.90 vs 24.2; 28.82 vs 14.0 kip — wrong perimeter set /
+  sign of direction); H19 uplift_demand on zone ZS reported 74.2 vs 67.92 psf;
+  register misses H05/H08/H11.
+- **Verdict**: keep v21 narrowly (.3429 > .3357), but definition prompt did not
+  fix chord extraction; need an exact chord-line extraction fix (like wind E2
+  diagnosis) and one uplift-demand formula check, then feasibility flips.
