@@ -55,8 +55,10 @@ Axis: **tokens (input + output)**. Mark on the final figure where accuracy plate
 | `alexandria-kimi-k3-1-20261217-155646` | 43,180,627 | 0.233 | +v13-post-integrity-audit |
 | `alexandria-kimi-k3-1-20261218-105640` | 45,115,170 | 0.192 | +v15-constrained-geometry |
 | `alexandria-kimi-k3-1-20261218-133657` | 45,121,653 | 0.203 | +v17-design-pass |
+| `alexandria-kimi-k3-1-20261221-085955` | 46,844,571 | 0.849 | +v19-generalization |
 | `alexandria-kimi-k3-1-20261216-162000-2` | 101,427,033 | 0.353 | +v7-aws-limits |
 | `alexandria-kimi-k3-1-20261218-164632-2` | 111,489,608 | 0.236 | +v16-generalization |
+| `alexandria-kimi-k3-1-20261221-085953` | 175,652,604 | 0.336 | +v19-generalization |
 | `alexandria-kimi-k3-1-20261218-164632` | 441,431,585 | 0.336 | +v16-generalization |
 
 - Plateau: **1.000**, first reached by `alexandria-kimi-k3-1-20261216-122143` at 5,639,798 tokens.

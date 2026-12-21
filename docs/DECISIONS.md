@@ -1342,3 +1342,19 @@ Template:
 - **State**: harness v19 `89717b8` unchanged; roof baseline still .236 (v16);
   lv v4 .763; no active evals. Retry roof v19 + lv v19 when Kimi endpoint
   responds normally (small probe first).
+
+## D064 — v19 register-completeness pass wins on new flagship `roof-deck-design` — 2026-12-21
+
+- **Run**: `alexandria-kimi-k3-1-20261221-085953` (`+v19-generalization`),
+  roof-deck-design flagship, 116.4 min, 175.2M in (173.7M cache) / 471k out.
+- **Result**: **0.3357** vs v16 **0.2357** (**+0.100**, best roof); p .839 (v16
+  .589). Register completeness pass worked: 149 populated rows (v16 72),
+  recall_hard .889 (v16 .778), precision .987 (2 wrong rows); files other than
+  register preserved byte-identical.
+- **Remaining roof failures**: `H05`/`H19` (chord/collector reported vs
+  re-derived forces; H1 227.5 vs 158.2 psf), `S02` (9 of 12 zone rectangles
+  missing S-DECK-ZONE closed polylines in DXF); register misses H05/H08/H12;
+  feasible_all=False, O_raw .709.
+- **Also validated**: lv-cable v19 **0.849** vs v4 .763 clean; roof v19 +.100.
+  v19 is a keeper (not just useful: raises two tasks). 8-task mean with roof
+  .336: (1+.849+.571+.512+.336+.265+.353+.336)/8 = **0.5278**.

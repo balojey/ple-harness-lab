@@ -58,12 +58,14 @@
 | `alexandria-kimi-k3-1-20261215-174109` | 12-15T17:49 | openai-compatible/kimi-k3.1 | — | +baseline-8 | **0.317** | 1/1 | 2131168/26757 | — |
 | `alexandria-kimi-k3-1-20261216-121855` | 12-16T12:28 | openai-compatible/kimi-k3.1 | — | +v4-audit-pass | **0.329** | 1/1 | 3868355/48701 | — |
 | `alexandria-kimi-k3-1-20261218-164632` | 12-18T19:04 | openai-compatible/kimi-k3.1 | — | +v16-generalization | **0.336** | 1/1 | 440976222/455363 | — |
+| `alexandria-kimi-k3-1-20261221-085953` | 12-21T10:57 | openai-compatible/kimi-k3.1 | — | +v19-generalization | **0.336** | 1/1 | 175181376/471228 | — |
 | `alexandria-kimi-k3-1-20261216-162000-2` | 12-16T17:57 | openai-compatible/kimi-k3.1 | — | +v7-aws-limits | **0.353** | 1/1 | 101256958/170075 | — |
 | `tpl-baseline` | 10-20T03:33 | claude-opus-5-5 | 6ab05b9f | baseline | **0.491** | 29/29 | — | — |
 | `alexandria-kimi-k3-1-20261220-234021-2` | 12-21T00:29 | openai-compatible/kimi-k3.1 | — | +v16-generalization | **0.512** | 1/1 | 13556801/100746 | — |
 | `alexandria-kimi-k3-1-20261220-194036-2` | 12-20T21:03 | openai-compatible/kimi-k3.1 | — | +v16-generalization | **0.571** | 1/1 | 6250094/122994 | — |
 | `alexandria-kimi-k3-1-20261216-090630` | 12-16T11:18 | openai-compatible/kimi-k3.1 | — | +v4-audit-pass | **0.763** | 1/1 | 39745486/236900 | — |
 | `alexandria-kimi-k3-1-20261215-163923` | 12-15T17:16 | openai-compatible/kimi-k3.1 | — | +baseline-8 | **0.771** | 1/1 | 16353005/154494 | — |
+| `alexandria-kimi-k3-1-20261221-085955` | 12-21T09:37 | openai-compatible/kimi-k3.1 | — | +v19-generalization | **0.849** | 1/1 | 46568897/275674 | — |
 | `alexandria-kimi-k3-1-20261216-122143` | 12-16T12:39 | openai-compatible/kimi-k3.1 | — | +v4-audit-pass | **1.000** | 1/1 | 5505492/134306 | — |
 | `alexandria-kimi-k3-1-20261220-194036` | 12-20T20:02 | openai-compatible/kimi-k3.1 | — | +v16-generalization | **1.000** | 1/1 | 6766791/252604 | — |
 
