@@ -1327,3 +1327,18 @@ Template:
   and register recall improved); no new Bedrock 400 abort.
 - **Falsification**: score <.70 or another abort → record failure/infra limit;
   check lv-specific analysis/report regression.
+
+## D063 — Bedrock Kimi outage invalidates v19 roof + lv rerun runs — 2026-12-21
+
+- **Two runs launched** at 01:11–01:12 UTC: roof v19
+  (`alexandria-kimi-k3-1-20261221-011152`) and lv v19 rerun
+  (`…-011224`). Both died after repeated 400
+  `Bedrock serviceUnavailableException` ("Bedrock is unable to process your
+  request") with retries exhausted; scores 0.0, no valid deliverables.
+- **Quarantined** both raw run dirs to `ple/runs-invalid/`; not ingested into
+  the local ledger. A direct probe at 01:41 UTC also fails (us and global
+  `moonshotai.kimi-k3.1` profiles) → provider/model outage, not a harness
+  result. (Earlier v16 lv abort had the same exception.)
+- **State**: harness v19 `89717b8` unchanged; roof baseline still .236 (v16);
+  lv v4 .763; no active evals. Retry roof v19 + lv v19 when Kimi endpoint
+  responds normally (small probe first).
