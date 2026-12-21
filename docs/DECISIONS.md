@@ -1375,3 +1375,18 @@ Template:
   disturbing register .987 / analysis passes.
 - **Falsification**: ≤.3357 or S02 persists / register or other families lost
   → revert v20; next attack H05/H19 analysis reconciliation.
+
+## D066 — v20 roof run aborted at 3h22 (over-budget optimization); v19 remains best — 2026-12-21
+
+- **Run**: `alexandria-kimi-k3-1-20261221-110802` (v20 `4973bb8`, roof
+  flagship). Stopped at **3 h 22 min** when no new deliverables had appeared
+  since 14:05 and the first-pass/audit stage was still in zone/deck
+  optimization (`milp_search2.py`, `max_cover_milp.py`,
+  `optimize_coupled_layout.py`); the new DRAWING pass never ran. Not a valid
+  score; raw dir moved to `ple/runs-invalid/`, killed evals/containers.
+- **Lesson**: v19 roof took 1h56; v20's audit-stage exhaustive optimization
+  blew past 3h without reaching the register/drawing passes. Need a time-box
+  or explicit "deliver/verify first, optimize cost only within a short budget"
+  safeguard before retrying v20.
+- **State**: harness reverted to validated v19 `89717b8` (roof .3357,
+  lv .849; 8-task mean ≈.528); v20 `4973bb8` unvalidated; no evals running.
