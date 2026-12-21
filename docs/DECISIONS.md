@@ -1455,3 +1455,19 @@ Template:
 - **Hypothesis**: H05 chord force and H19 ZS uplift clear; all 21 hard families
   pass -> feasible_all true -> score jumps from .343 to ~.8.
 - **Falsification**: <=.3429 or H05/H19 remain -> revert v22.
+
+## D070 — v22 chord rule works (H05 cleared) but score .314 < v21 .343 — 2026-12-21
+
+- **Run**: `alexandria-kimi-k3-1-20261221-165901` (`+v22-chord-uplift`), roof
+  flagship, 121.0 min, 93.5M in / 450k out.
+- **Result**: **0.3143**, p .786 (v21 .857/.3429). Falsified on score.
+- **Win**: **H05 chord force fixed in all lateral scenarios** (scen failure
+  list empty); chord-line geometric rule works.
+- **Remaining**: H19 uplift Z02 reported 74.2 vs re-derived 67.92 psf (still
+  missing 0.9D resist/zone deck-weight term), S07 governing scenario Z01
+  reported S02 vs re-derived S08; register recall .852/precision .965 (v21
+  .889/.979).
+- **Action**: reverted harness to v21 `b1d7617` (best .3429); v22 synced,
+  ingested, tagged/labelled. Next (v23): keep v22 chord rule + add explicit
+  net uplift formula term-by-term + governing-scenario ratio recompute, and
+  preserve v21 register quality.
