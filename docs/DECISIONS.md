@@ -1358,3 +1358,20 @@ Template:
 - **Also validated**: lv-cable v19 **0.849** vs v4 .763 clean; roof v19 +.100.
   v19 is a keeper (not just useful: raises two tasks). 8-task mean with roof
   .336: (1+.849+.571+.512+.336+.265+.353+.336)/8 = **0.5278**.
+
+## D065 — v20: final DXF/drawing completeness pass (target roof S02) — 2026-12-21
+
+- **Context**: v19 roof flagship .3357 (p .839; register recall .889, precision
+  .987, 149 rows). Remaining failures: **S02** — 9 of 12 zone rectangles have
+  no matching closed polyline on layer S-DECK-ZONE; plus H05/H19 reported-vs-
+  rederived chord/deflection mismatches; register misses H05/H08/H12.
+- **Change (workflow, DXF only)**: add DRAWING session after register:
+  read plan-drawing requirements; verify required layers/content, every
+  roof/deck zone rectangle as a closed polyline on the specified layer with
+  correct coordinates/labels, grids/directions/ASD notes; add/correct only
+  missing/malformed drawing entities; preserve valid drawing content and all
+  other files; parse-check DXF.
+- **Hypothesis**: S02 clears (p +0.036 → ≥.875, score .336 → ≥.35) without
+  disturbing register .987 / analysis passes.
+- **Falsification**: ≤.3357 or S02 persists / register or other families lost
+  → revert v20; next attack H05/H19 analysis reconciliation.
