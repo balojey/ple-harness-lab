@@ -1315,3 +1315,15 @@ Template:
   p .589 → ≥.70 and score .236 → ≥.28 (new flagship gain).
 - **Falsification**: ≤0.236 or precision drops below .85 / recall not improved
   → revert v19; next target roof's demanded/analysis mismatch H19/H05/H06.
+
+## D062 — Rerun lv-cable-sizing after Bedrock 400 abort (v19) — 2026-12-21
+
+- **Why**: previous v16 lv run aborted mid-analysis after repeated Bedrock 400
+  `serviceUnavailableException`, scoring .258 vs v4 .763; not a harness verdict.
+- **Run**: restart `lv-cable-sizing` on current harness v19 `89717b8`
+  (v16 + register-completeness pass), entry `~/ple-bench-r2`, in parallel with
+  the roof v19 flagship run (separate entry dir).
+- **Hypothesis**: clean run recovers v4-class performance (≥.70; ideally ≥.763
+  and register recall improved); no new Bedrock 400 abort.
+- **Falsification**: score <.70 or another abort → record failure/infra limit;
+  check lv-specific analysis/report regression.
