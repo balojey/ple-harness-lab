@@ -1433,3 +1433,25 @@ Template:
 - **Verdict**: keep v21 narrowly (.3429 > .3357), but definition prompt did not
   fix chord extraction; need an exact chord-line extraction fix (like wind E2
   diagnosis) and one uplift-demand formula check, then feasibility flips.
+
+## D069 — v22: chord-line geometry + uplift combination formula in ANALYSIS — 2026-12-21
+
+- **Diagnosis from v21** (.3429, p .857): final workbook still reported chord force
+  equal to the collector value / maximum over edge bars aligned with the load
+  (`14.17` vs ref 8.0 kip S05; `28.82` vs 14.0 S07/S10). Root cause in the
+  agent's model: chord extraction loop took edge bars with `direction ==
+  load_direction` instead of the chord lines parallel to the diaphragm span
+  (perpendicular to the load axis). Reference `chord_force_kip` uses JY edge
+  bars for X loads / GX edge bars for Y loads; collector is a different set.
+  Also H19 zone ZS uplift reported 74.2 vs 67.92: difference 6.28 psf =
+  0.9*(roofing 4.5 + deck self-weight ~2.48), i.e. the 0.9D / zone deck-weight
+  resistance term was not applied for that zone.
+- **v22 change (ANALYSIS prompt only, no extra session)**: add concrete
+  geometric rule for chord lines (perimeter lines parallel to diaphragm span =
+  perpendicular to load axis; X load -> Y-direction boundary lines; never alias
+  chord and collector extraction) and exact term-by-term gravity/uplift load
+  combination including per-zone deck self-weight, 0.9D resistance and GCpi
+  term.
+- **Hypothesis**: H05 chord force and H19 ZS uplift clear; all 21 hard families
+  pass -> feasible_all true -> score jumps from .343 to ~.8.
+- **Falsification**: <=.3429 or H05/H19 remain -> revert v22.
