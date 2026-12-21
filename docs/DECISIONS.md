@@ -1295,3 +1295,23 @@ Template:
 - **Action**: ingest/tag both `+v16-generalization`; figures; no change to
   harness (v16 stays frozen candidate). Next: switch flagship to
   `roof-deck-design` (v16 .236) and/or rerun lv once if budget desired.
+
+## D061 — New flagship: `roof-deck-design`; v19 = final register-completeness pass — 2026-12-21
+
+- **Flagship switch**: retire `wind-diaphragm-shear` from optimization (E2 grader
+  sign convention caps agreement; D055). New flagship is **`roof-deck-design`**
+  (`checks`, structural, detailed verifier), v16 baseline **0.236**, p .589,
+  dtr: failures H05/H06 (chord/collector force agreement & S10 collector 61.5 >
+  58 kip), H12 (28 zone cells inside framed opening), H19 (reported demands vs
+  re-derived), S04 (18-gage deck area 34,992 vs 36,000 sf), S06 (SCR-N grid
+  position not stated), S07 (governing scenario S04 vs re-derived S08);
+  register misses H01/H05/H08/H11/H12/H15/H21 (recall .778, precision .986).
+- **v19 change (workflow)**: after analysis, add a final **REGISTER** session
+  operating on the constraint register file only: validate every cited
+  doc/clause/number (remove/correct wrong rows, keep valid rows), and add
+  missing governing requirements for families the design satisfies using exact
+  document/clause/value—no other deliverable touched.
+- **Hypothesis**: roof register recall .778 → ≥.95 with precision ≥.9, lifting
+  p .589 → ≥.70 and score .236 → ≥.28 (new flagship gain).
+- **Falsification**: ≤0.236 or precision drops below .85 / recall not improved
+  → revert v19; next target roof's demanded/analysis mismatch H19/H05/H06.
