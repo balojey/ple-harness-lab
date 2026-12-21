@@ -1471,3 +1471,22 @@ Template:
   ingested, tagged/labelled. Next (v23): keep v22 chord rule + add explicit
   net uplift formula term-by-term + governing-scenario ratio recompute, and
   preserve v21 register quality.
+
+## D071 — v23: combine v22 chord rule + explicit net-uplift formula, governing ratio, register restoration — 2026-12-21
+
+- **Context**: v22 (.314) fixed H05 chord energy in all scenarios but H19 Z02
+  uplift (74.2 vs 67.92 psf), S07 governing scenario (Z01 S02 vs S08), and
+  register recall (.852 vs .889) dragged score below v21 (.343).
+- **v23 changes (prompt details only, same sessions as v22)**:
+  1. net uplift demand term-by-term: gross uplift from qh/GCp minus GCpi minus
+     0.9*(actual zone deck self-weight + roofing dead load), floored at zero,
+     max over zone cells;
+  2. governing_scenario = scenario with largest demand/capacity ratio over all
+     gravity/uplift/lateral shear checks per zone (not raw demand/gravity only);
+  3. REGISTER pass must restore/cover every satisfied constraint family and
+     preserve previously valid rows/values.
+- **Hypothesis**: H05 stays cleared, H19 Z02 and S07 clear, register recall
+  returns to ≥.88; all hard families pass -> feasible_all true -> roof score
+  ~0.8 (from .343).
+- **Falsification**: ≤.3429 or H19/S07 remain / register < .85 -> revert and
+  accept v21; investigate deeper implementation discrepancy.
