@@ -1275,3 +1275,23 @@ Template:
   note the cost/time.
 - **Hypothesis**: lv holds ≥.70, les-mesh holds/improves ≥.329 → measured 8-task
   mean ≈ .48.
+
+## D060 — Last-2 v16 validation: les .512 (+.183), lv .258 (infra-aborted) — 2026-12-21
+
+- **Runs** (harness v16 `8a27846`):
+  - `…-20261220-234021-2` → `les-mesh-resolution` **0.5122** vs v4 .3293
+    (+0.183, +56%), 28.6 min, 13.56M in / 101k out. Strong gain.
+  - `…-20261220-234021` → `lv-cable-sizing` **0.2577** vs v4 .763. **Not a
+    harness verdict**: the agent log shows repeated 400
+    `Bedrock serviceUnavailableException` errors, 6 retries, then Pi stopped
+    mid-thought (“...before regenerating only the analysis outputs”); the
+    final analysis pass never completed. Earlier v4 scored .763 in 130 min.
+    Label `premature_done` with note.
+- **Measured 8-task picture (v16-vs-v4)**: data-center 1.000 (held), solar
+  .571 (+.286), heat .336 (+.279), les .512 (+.183), wind .265 (+.008),
+  roof .236 (−.031), foundation .353 (v7), lv .258 (infra-aborted; v4 .763).
+  Strict measured mean with aborted lv = **0.441**; using v4 lv .763 /
+  assuming rerun recovers = **0.5045**.
+- **Action**: ingest/tag both `+v16-generalization`; figures; no change to
+  harness (v16 stays frozen candidate). Next: switch flagship to
+  `roof-deck-design` (v16 .236) and/or rerun lv once if budget desired.

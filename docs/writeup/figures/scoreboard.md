@@ -50,6 +50,7 @@
 | `alexandria-kimi-k3-1-20261218-164632-2` | 12-18T19:31 | openai-compatible/kimi-k3.1 | — | +v16-generalization | **0.236** | 1/1 | 111164667/324941 | — |
 | `alexandria-kimi-k3-1-20261215-153243` | 12-15T16:42 | openai-compatible/kimi-k3.1 | — | +baseline-8 | **0.247** | 1/1 | 2807414/55956 | — |
 | `alexandria-kimi-k3-1-20261216-004813` | 12-16T01:33 | openai-compatible/kimi-k3.1 | — | +v4-audit-pass | **0.257** | 1/1 | 14095137/138210 | — |
+| `alexandria-kimi-k3-1-20261220-234021` | 12-21T00:58 | openai-compatible/kimi-k3.1 | — | +v16-generalization | **0.258** | 1/1 | 15924477/107178 | — |
 | `alexandria-kimi-k3-1-20261217-141428` | 12-17T15:06 | openai-compatible/kimi-k3.1 | — | +v11-integrity-pass | **0.260** | 1/1 | 28285457/199246 | — |
 | `alexandria-kimi-k3-1-20261218-115349` | 12-18T12:27 | openai-compatible/kimi-k3.1 | — | +v16-analysis-pass | **0.265** | 1/1 | 39326383/231098 | — |
 | `alexandria-kimi-k3-1-20261216-090630-2` | 12-16T11:04 | openai-compatible/kimi-k3.1 | — | +v4-audit-pass | **0.267** | 1/1 | 35537137/286900 | — |
@@ -59,6 +60,7 @@
 | `alexandria-kimi-k3-1-20261218-164632` | 12-18T19:04 | openai-compatible/kimi-k3.1 | — | +v16-generalization | **0.336** | 1/1 | 440976222/455363 | — |
 | `alexandria-kimi-k3-1-20261216-162000-2` | 12-16T17:57 | openai-compatible/kimi-k3.1 | — | +v7-aws-limits | **0.353** | 1/1 | 101256958/170075 | — |
 | `tpl-baseline` | 10-20T03:33 | claude-opus-5-5 | 6ab05b9f | baseline | **0.491** | 29/29 | — | — |
+| `alexandria-kimi-k3-1-20261220-234021-2` | 12-21T00:29 | openai-compatible/kimi-k3.1 | — | +v16-generalization | **0.512** | 1/1 | 13556801/100746 | — |
 | `alexandria-kimi-k3-1-20261220-194036-2` | 12-20T21:03 | openai-compatible/kimi-k3.1 | — | +v16-generalization | **0.571** | 1/1 | 6250094/122994 | — |
 | `alexandria-kimi-k3-1-20261216-090630` | 12-16T11:18 | openai-compatible/kimi-k3.1 | — | +v4-audit-pass | **0.763** | 1/1 | 39745486/236900 | — |
 | `alexandria-kimi-k3-1-20261215-163923` | 12-15T17:16 | openai-compatible/kimi-k3.1 | — | +baseline-8 | **0.771** | 1/1 | 16353005/154494 | — |
