@@ -1390,3 +1390,30 @@ Template:
   safeguard before retrying v20.
 - **State**: harness reverted to validated v19 `89717b8` (roof .3357,
   lv .849; 8-task mean ≈.528); v20 `4973bb8` unvalidated; no evals running.
+
+## D067 — v21: analysis definition-verification in ANALYSIS (roof H05/H19) — 2026-12-21
+
+- **Diagnosis of v19 roof H05/H19** (from roof task/lateral report + agent's own
+  trajectory):
+  - **H19 deflection**: the agent's model computed both raw max total
+    displacement and relative deformation (removing rigid translation/rotation)
+    — e.g. S05 raw 1.428 in vs relative 0.318 in; reference re-derives 0.435 in.
+    The final workbook reported the **raw** value (1.428), failing H19; the
+    relative value is within tolerance.
+  - **H05 chord force**: agent took the maximum force over all edge bars
+    oriented with the load direction (e.g. 13.56 / 28.03 kip); the LAT report
+    §8.2 defines chord lines as the **two perimeter lines parallel to the
+    diaphragm span** (for an X load the Y-direction boundary lines), reference
+    chord forces are 7.68 / 13.79 kip. The agent's chord values matched a
+    different perimeter set (collector-like).
+- **Change (v21, ANALYSIS prompt only, no extra session)**: require per-scalar
+  definition verification: find the criteria clause defining each reported
+  scalar; verify which members/lines count (chord lines only defined chord
+  lines, collector only defined collector set), direction/amplification, and
+  displacement datum (deflection relative to supports/frame line, not absolute
+  or raw displacement); recompute/overwrite accordingly.
+- **Hypothesis**: H05 and H19 clear (hard families) while register/other
+  families stay → feasibility true → score jumps from .336 to ~0.8
+  (0.4p + 0.6 O_raw).
+- **Falsification**: ≤.3357 or H05/H19 remain → revert v21; next isolate roof
+  analysis model differences (like wind E2).
