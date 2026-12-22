@@ -1507,3 +1507,25 @@ Template:
   ingested, tagged/labelled; D072 recorded.
 - **Pattern**: roof prompt additions fix one analysis item while the next
   stochastic first pass/pass can regress others; v21's total .343 remains best.
+
+## D073 — v24: narrow repair pass for chord_force_kip + uplift_demand_psf only — 2026-12-22
+
+- **Context**: v21 best .3429; only H05 (chord) and H19 (ZS uplift) fail. v22
+  chord rule and v23 uplift formula each fixed their target but their broad
+  ANALYSIS prompt caused collateral regressions (H21/S04/gravity/governing).
+- **v24 change**: keep v21 passes intact and add one final REPAIR session that
+  may edit ONLY two reported fields:
+  1. `chord_force_kip` rows in lateral/diaphragm schedule: recompute from final
+     in-plane model over the defined chord lines (perimeter lines parallel to
+     diaphragm span = perpendicular to load axis), not collectors/parallel edge
+     set;
+  2. `uplift_demand_psf` cells in zone summary: max over zone cells of
+     max(negated q_h*(GCp-GCpi) where negative − 0.9*(zone actual deck
+     self-weight for gage + roofing dead load), 0).
+  Everything else (zones, design, DXF, PDF/md, register, BOM, governing
+  scenario) must remain byte-identical.
+- **Hypothesis**: H05/H19 clear with no collateral regressions -> all 21 hard
+  families pass -> feasible_all true -> roof score ~0.8 (from .343); 8-task
+  mean ~.59.
+- **Falsification**: <=.3429 or H05/H19 remain -> revert to v21 and stop roof
+  prompt iterations; move to freeze/evidence/submission.
