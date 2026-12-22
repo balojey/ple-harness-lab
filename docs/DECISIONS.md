@@ -1569,3 +1569,18 @@ Template:
   `images yes`, `thinking no` (proxy supplies HIGH).
 - **Files**: `harness/harness.py` (vision config only, Kimi path untouched),
   `harness/submission.yaml` model_api set to `google-cloud/gemini-4-neon`.
+
+## D076 — Prices filled for Gemini models (official Model Garden page) — 2026-12-22
+
+- Fetched `https://cloud.google.com/model-garden/pricing` on 2026-12-22 and
+  filled standard Global USD/1M-token rates in `evidence/prices.json` for
+  Gemini 4 Neon (3.00 / cache 0.15 / output 15.00), Hydrogen (1.50 / 0.075 /
+  7.50), Carbon and Argon (4.00 / 0.20 / 20.00, post-Dec-1 rates), Gemini 3.8
+  Flash (0.75 / 0.075 / 3.75 introductory through 2026-12-31; 1.50 / 0.15 /
+  7.50 from 2027-01-01), and Gemini 3.1 Pro Preview (2.00 / 0.20 / 12.00).
+- **Cost note**: Gemini 4 cache writes are listed as $3.75/M from 2027-01-12;
+  pricing page also notes long-context (>200K input) rates for some Gemini
+  families. Our Pi google provider reports uncached input and cache read
+  separately, so a roof run's ~89M total input (87.7M cached) at Neon standard
+  rates is roughly $23 in model tokens. Full 29-task Neon dev artifacts will
+  need budget monitoring against the $300 GCP credit.
