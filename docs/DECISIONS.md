@@ -1529,3 +1529,43 @@ Template:
   mean ~.59.
 - **Falsification**: <=.3429 or H05/H19 remain -> revert to v21 and stop roof
   prompt iterations; move to freeze/evidence/submission.
+
+## D074 — v24 narrow two-field repair: H05 + ZS uplift fixed, but gravity/governing regressed -> .329; revert v21, stop roof prompt tuning — 2026-12-22
+
+- **Run**: `alexandria-kimi-k3-1-20261222-085852` (`+v24-narrow-repair`),
+  roof flagship, 112.8 min, 89.2M in (87.7M cache) / 383k out.
+- **Result**: **0.3286**, p .821 vs v21 .343/.857. Falsified per D073.
+- **Wins**: H05 chord force passes all scenarios; H19 ZS uplift passes.
+- **New regressions**: H19 Z01 gravity demand reported 227.48 vs 158.2 psf;
+  S07 Z01 governing scenario S04 vs S08; register recall .889, precision .98,
+  3 wrong (H05/H08/H11). The narrow REPAIR pass still let the fresh sessions
+  re-derive other quantities differently.
+- **Decision**: stop roof prompt iterations for good; restore **v21 `b1d7617`**
+  (.3429 best valid roof). v24 synced, ingested, tagged, labelled
+  `arithmetic_error`; D074 recorded.
+- **Lesson**: across v21-v24 the same prompt fixes move one analysis family at
+  a time; fresh-session stochastic re-derivation causes approximately equal
+  collateral regressions, so further prompt tuning on one task overfits.
+
+## D075 — Gemini 4 Neon offline configuration audit + vision capability fix — 2026-12-22
+
+- **No GCP calls made**; verified against kit proxy source and Pi 1.1.0 source.
+- **Reasoning**: `ple/kit/model_proxy/effort_default.py` injects
+  `generationConfig.thinkingConfig.thinkingLevel = "HIGH"` into Gemini 3+
+  native requests that set neither level nor budget, and adds highest
+  `reasoning_effort` for other routes. Pi's pinned catalog lacks Gemini 4, so
+  our `KNOWN_LIMITS` entry deliberately leaves `reasoning` unset: Pi then sends
+  no `thinkingConfig`, the proxy supplies HIGH, and Pi avoids the token-budget
+  path (`thinkingBudget`, rejected by Gemini 4 Argon with 400 per pi-opus
+  README). Verified offline with a localhost mock Gemini endpoint that the
+  request contains no `thinkingConfig`.
+- **Bug found and fixed**: Pi downgrades every tool-result image to
+  "(image omitted: model does not support images)" unless the model entry's
+  `input` includes `"image"`. Our Gemini 4 entries inherited `input: ["text"]`
+  from `UNKNOWN_MODEL`, which would blind Neon to drawings/photos. Added
+  `input: ["text", "image"]` and the same image resize/max-request limits as
+  Pi's Gemini 3.8 catalog entry (`GEMINI_IMAGE_LIMITS`) to all four Gemini 4
+  entries. Offline `pi --offline --list-models gemini-4-neon` now reports
+  `images yes`, `thinking no` (proxy supplies HIGH).
+- **Files**: `harness/harness.py` (vision config only, Kimi path untouched),
+  `harness/submission.yaml` model_api set to `google-cloud/gemini-4-neon`.
