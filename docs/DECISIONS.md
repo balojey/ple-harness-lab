@@ -1584,3 +1584,21 @@ Template:
   separately, so a roof run's ~89M total input (87.7M cached) at Neon standard
   rates is roughly $23 in model tokens. Full 29-task Neon dev artifacts will
   need budget monitoring against the $300 GCP credit.
+
+## D077 — Switch flagship to foundation-strategy; launch v21 baseline — 2026-12-22
+
+- **Why switch**: roof best v21 .3429 and every further prompt change (v22-v24)
+  fixed its target but caused collateral regressions; wind .265 retired for the
+  grader E2 sign mismatch (D055); data-center is 1.000 ceiling. Roof and wind
+  flagship tuning is exhausted.
+- **New flagship**: `foundation-strategy` (checks-judge, 6 data-campus pads,
+  deliverables spreadsheet + memo). Best recorded run is v7
+  `alexandria-kimi-k3-1-20261216-162000-2`: score **.353125**, mean_p .883,
+  register 1.0/1.0, 3/4 pads improved, but every pad fails the same hard
+  families (F12/F14/F24/J2), so full_compliance=0 and the objective is gated to
+  zero. v7 predates v16-v21 improvements, so v21 may already change this.
+- **Hypothesis**: frozen v21 `47bbf27` on foundation-strategy should be >= .353
+  and may clear some hard families through its definition/analysis passes.
+- **Run policy**: single task only (no full dev set; no GCP). If v21 still
+  misses hard families, make one generic hard-compliance verification change
+  and A/B on this flagship; keep only if score improves.
