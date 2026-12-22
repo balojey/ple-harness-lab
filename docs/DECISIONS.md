@@ -1490,3 +1490,20 @@ Template:
   ~0.8 (from .343).
 - **Falsification**: ≤.3429 or H19/S07 remain / register < .85 -> revert and
   accept v21; investigate deeper implementation discrepancy.
+
+## D072 — v23: H05 chord fixed + uplift passed, but new regressions -> .271; revert v21 — 2026-12-22
+
+- **Run**: `alexandria-kimi-k3-1-20261221-222343` (`+v23-uplift-governing`),
+  roof flagship, 70.3 min, 83.1M in / 375k out.
+- **Result**: **0.2714**, p .679 (v21 .857/.3429). Falsified per D071.
+- **Wins**: H05 chord force passes all lateral cases; H19 ZS uplift passed
+  (net uplift formula fixed).
+- **New regressions**: H19 Z18-EAST gravity demand 160.94 vs 133.7 psf; H21
+  drift bands shifted (MEP-PH-1 W 60–78.8 vs 41.2–60; SCR-N S 163.7–179.8 vs
+  147.6–163.8; RTU-1 E 18.3–36 vs 36–53.7); S04 BOM support fasteners 8876 vs
+  17752 and sidelap connectors 3639 vs 7278 (half); S07 governing Z18-EAST S04
+  vs S08; register recall .852/precision .987.
+- **Action**: reverted harness to v21 `b1d7617` (best .3429); v23 synced,
+  ingested, tagged/labelled; D072 recorded.
+- **Pattern**: roof prompt additions fix one analysis item while the next
+  stochastic first pass/pass can regress others; v21's total .343 remains best.
