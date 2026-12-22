@@ -1602,3 +1602,34 @@ Template:
 - **Run policy**: single task only (no full dev set; no GCP). If v21 still
   misses hard families, make one generic hard-compliance verification change
   and A/B on this flagship; keep only if score improves.
+
+## D078 — v21 foundation-strategy baseline: .420 (up from v7 .353); diagnose residual failures — 2026-12-22
+
+- **Run**: `alexandria-kimi-k3-1-20261222-112943` (`+v21-foundation-baseline`),
+  74.3 min, 108.8M in (107.1M cache) / 280k out.
+- **Result**: **0.420383** vs v7 **.353125** (+.067). mean_p .914 (v7 .883),
+  hard_pass_rate .5 (2/4 qualified pads fully compliant), register
+  recall/precision 1.0/1.0 (85 rows). Confirms v21 improvements transfer to
+  the new flagship.
+- **Residual failures**:
+  - All pads fail **D2**: `afi_100yr_F_days` 556, frost 42, superseded 1951 /
+    416 are correct, but `afi_product_period` was written
+    "1981-2010 normals period" while the grader compares it to canonical
+    `"1981-2010"` (space-stripped exact string).
+  - All pads fail **J2**: narrative adopts 1/500 and says "any competing
+    bridge-manual movement criterion were rejected" but does not explicitly
+    name/reject the FHWA shallow-foundations bridge criterion (0.004), so the
+    judge requires an explicit rejection quote.
+  - **CR-P4** fails hard **F02** (bearing capacity) and **D3** (chose SPREAD;
+    truth gold has IMPROVED_SPREAD at ~$40.4k vs our improved estimate
+    $53.4k — improved alternative was not optimized down to a compliant
+    cheaper design).
+  - **CR-P6** fails hard **F05** (total settlement slightly exceeds 1.0 in).
+- **Diagnosis**: remaining issues are generic process gaps, not task-specific
+  knowledge: exact schema/identifier conformance, explicit naming/rejection
+  of competing criteria, full optimization of BOTH alternatives before
+  selecting, and hard-check verification margin for the selected design.
+- **Next**: v25 generic prompt additions (exact JSON identifiers; explicitly
+  reject competing criteria with numbers; optimize both alternatives and
+  verify all hard checks/margins before packaging), then one A/B run on
+  foundation-strategy.
