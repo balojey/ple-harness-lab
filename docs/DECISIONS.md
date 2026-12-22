@@ -1633,3 +1633,28 @@ Template:
   reject competing criteria with numbers; optimize both alternatives and
   verify all hard checks/margins before packaging), then one A/B run on
   foundation-strategy.
+
+## D079 — v25: generic full-alternative optimization + exact identifiers + competing-criteria rejection — 2026-12-22
+
+- **Context**: foundation-strategy v21 baseline scored .420 (D078). Residual
+  failures are generic process gaps: all pads fail D2 (non-canonical
+  `afi_product_period` string), all fail J2 (competing FHWA bridge movement
+  criterion not explicitly rejected with its 0.004 value), CR-P4 fails F02/D3
+  because its improved alternative was not optimized to a compliant cheaper
+  design before choosing SPREAD, and CR-P6 fails F05 (settlement > 1 in).
+- **v25 change**: extend the generic VERIFY pass with three task-agnostic
+  rules:
+  1. never compare an unoptimized alternative; optimize every alternative to
+     its own compliant best-objective design over all allowed discrete
+     variables, and re-check every hard limit on the selected design with
+     positive margin;
+  2. copy structured identifiers/periods/edition labels/enums/schema values
+     exactly as governing sources and templates define them, without appended
+     words, and validate required JSON fields;
+  3. when adopting a criterion, explicitly name and reject competing criteria
+     from other referenced sources with their numeric limits and why they do
+     not govern.
+  No task names, answers, clauses, or numbers are hard-coded.
+- **Hypothesis**: clears D2/J2 on all pads and the P4/P6 hard failures so all
+  scored pads reach G=1; foundation score rises from .420 toward ~.65-.75.
+- **Falsification**: <= .420 or D2/J2/P4/P6 failures remain -> revert v21.
