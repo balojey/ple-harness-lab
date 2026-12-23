@@ -1716,3 +1716,13 @@ Template:
   ~.537; replaces prior wind/heat bests only for reporting, not tuning);
   run synced, ingested, tagged, both tasks labelled `scope_miss`; no code
   change; no GCP spend.
+
+## D083 — Continue frozen v21 validation: solar-supplemental-review + les-mesh-resolution — 2026-12-23
+
+- Harness frozen at **v21 `47bbf27`** (unchanged).
+- Two remaining 8-task-subset tasks not yet re-run under v21:
+  `solar-supplemental-review` (rubric, best v16 .571429) and
+  `les-mesh-resolution` (rubric, best v16 .512195). Chosen for quick runtime
+  and coverage of the rubric-graded tasks.
+- **Expected**: near those bests; any material drop diagnoses a frozen-v21
+  regression. No full dev set, no GCP spend.
