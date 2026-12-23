@@ -1824,3 +1824,14 @@ Template:
   foundation .420383, roof .342857, heat .335714, wind .265079).
 - **Template 29-task baseline**: .491242.
 - Action: keep frozen v21; run synced/ingested/tagged/labelled; figures update.
+
+## D091 — Run v19 on the six remaining 8-task-subset tasks — 2026-12-23
+
+- **Why**: v19 has only roof (.335714) and lv (.848973) measured; to compare
+  v4/v16/v19/v21 fairly, run v19 on the remaining six subset tasks:
+  data-center-site-model, solar-supplemental-review, les-mesh-resolution,
+  wind-diaphragm-shear, foundation-strategy, heat-rejection-life-cycle-cost.
+- **Harness**: v19 commit `89717b8` (harness.py sha256 a476606a...), Kimi K3.1
+  via AWS proxy, one invocation; no full 29-task dev set; no GCP spend.
+- **Expected**: direct 8-task means for v19 vs v21/v16/v4; if v19 is stronger
+  overall, consider freezing v19 (+Gemini vision config) for submission.

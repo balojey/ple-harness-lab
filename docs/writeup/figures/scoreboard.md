@@ -56,6 +56,7 @@
 | `alexandria-kimi-k3-1-20261216-090630-2` | 12-16T11:04 | openai-compatible/kimi-k3.1 | — | +v4-audit-pass | **0.267** | 1/1 | 35537137/286900 | — |
 | `alexandria-kimi-k3-1-20261223-094355` | 12-23T11:48 | openai-compatible/kimi-k3.1 | — | +v21-freeze-wind-heat | **0.267** | 2/2 | 143190987/600306 | — |
 | `alexandria-kimi-k3-1-20261221-222343` | 12-21T23:34 | openai-compatible/kimi-k3.1 | — | +v23-uplift-governing | **0.271** | 1/1 | 83072192/374986 | — |
+| `alexandria-kimi-k3-1-20261223-145727` | 12-23T15:34 | openai-compatible/kimi-k3.1 | — | +v21-freeze-roof | **0.271** | 1/1 | 67298477/304991 | — |
 | `alexandria-kimi-k3-1-20261216-135331` | 12-16T15:04 | openai-compatible/kimi-k3.1 | — | +v4-audit-pass | **0.286** | 1/1 | 5158857/93103 | — |
 | `alexandria-kimi-k3-1-20261221-165901` | 12-21T19:00 | openai-compatible/kimi-k3.1 | — | +v22-chord-uplift | **0.314** | 1/1 | 93529151/449593 | — |
 | `alexandria-kimi-k3-1-20261215-174109` | 12-15T17:49 | openai-compatible/kimi-k3.1 | — | +baseline-8 | **0.317** | 1/1 | 2131168/26757 | — |
