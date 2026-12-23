@@ -120,6 +120,8 @@
 <text x="130.7" y="99.3" fill="#333">+v19-generalization</text>
 <circle cx="173.4" cy="278.6" r="5" fill="#2ca02c" opacity="0.85"/>
 <text x="180.4" y="272.6" fill="#333">+v23-uplift-governing</text>
+<circle cx="181.1" cy="156.9" r="5" fill="#2ca02c" opacity="0.85"/>
+<text x="188.1" y="150.9" fill="#333">+v21-freeze-dc-lv</text>
 <circle cx="181.7" cy="261.4" r="5" fill="#2ca02c" opacity="0.85"/>
 <text x="188.7" y="255.4" fill="#333">+v24-narrow-repair</text>
 <circle cx="187.7" cy="265.7" r="5" fill="#2ca02c" opacity="0.85"/>

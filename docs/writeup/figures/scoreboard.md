@@ -71,6 +71,7 @@
 | `alexandria-kimi-k3-1-20261220-234021-2` | 12-21T00:29 | openai-compatible/kimi-k3.1 | — | +v16-generalization | **0.512** | 1/1 | 13556801/100746 | — |
 | `alexandria-kimi-k3-1-20261220-194036-2` | 12-20T21:03 | openai-compatible/kimi-k3.1 | — | +v16-generalization | **0.571** | 1/1 | 6250094/122994 | — |
 | `alexandria-kimi-k3-1-20261223-122743` | 12-23T13:15 | openai-compatible/kimi-k3.1 | — | +v21-freeze-solar-les | **0.656** | 2/2 | 33404699/271526 | — |
+| `alexandria-kimi-k3-1-20261223-132448` | 12-23T14:42 | openai-compatible/kimi-k3.1 | — | +v21-freeze-dc-lv | **0.677** | 2/2 | 88596781/505484 | — |
 | `alexandria-kimi-k3-1-20261216-090630` | 12-16T11:18 | openai-compatible/kimi-k3.1 | — | +v4-audit-pass | **0.763** | 1/1 | 39745486/236900 | — |
 | `alexandria-kimi-k3-1-20261215-163923` | 12-15T17:16 | openai-compatible/kimi-k3.1 | — | +baseline-8 | **0.771** | 1/1 | 16353005/154494 | — |
 | `alexandria-kimi-k3-1-20261221-085955` | 12-21T09:37 | openai-compatible/kimi-k3.1 | — | +v19-generalization | **0.849** | 1/1 | 46568897/275674 | — |

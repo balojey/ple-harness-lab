@@ -1778,3 +1778,10 @@ Template:
   .848973). Note the v21-vs-v19 lv gap: v19's relative improvements to lv
   did not all persist through v21, or this run's tray/chain/hard compliance
   search missed; no lv-specific tuning now.
+
+## D088 — Last 8-task subset validation under frozen v21: roof-deck-design — 2026-12-23
+
+- Remaining task of the 8-task subset: `roof-deck-design` (checks, v21 best
+  .342857 recorded 2026-12-21 under v21 code). Re-run on the frozen harness
+  `47bbf27` (v21 + Gemini 4 vision config) to confirm reproducibility.
+- Single task only; no harness change; no full dev set; no GCP spend.
