@@ -1680,3 +1680,17 @@ Template:
   foundation; roof .343 best; overall best-valid mean ~.537 on 8-task subset).
   Exhaustive alternative optimization is too expensive and destabilizing as a
   generic pass; do not repeat.
+
+## D081 — Freeze harness at v21 (`47bbf27`, incl. Gemini 4 vision config); validate on wind + heat — 2026-12-23
+
+- **Decision**: harness is frozen at **v21 `47bbf27`** (best validated:
+  foundation .420, roof .343, lv .849, data-center 1.000, solar .571,
+  les .512, heat .336, wind .265 → 8-task best-valid mean ~.537). v25
+  exhausted optimization was falsified (D080); no more harness/flag-ship
+  prompt changes for now.
+- **Validation run**: frozen v21 on `wind-diaphragm-shear` and
+  `heat-rejection-life-cycle-cost` (two tasks, one eval invocation) on AWS
+  Kimi to confirm the frozen harness behavior on tasks not re-run since v16.
+- **Expected**: wind around its validated ~.265 (D055 grader sign mismatch
+  remains, no tuning), heat around its v16 ~.336; any regression below those
+  flags a frozen-harness issue to diagnose. No full dev set, no GCP spend.
