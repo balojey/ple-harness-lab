@@ -1731,11 +1731,20 @@ Template:
 
 - **Run**: `alexandria-kimi-k3-1-20261223-122743` (`+v21-freeze-solar-les`),
   harness v21 `47bbf27`, two rubric tasks run sequentially (~21.3 + 14.1 min).
-- **solar-supplemental-review**: **0.46104**, 16.9M in / 16.2M cache / 142k
-  out vs v16 best **.57143** (−.110). Rubric judge result; labelled
-  `scope_miss`.
-- **les-mesh-resolution**: **0.65616**, 16.5M in / 15.6M cache / 130k out vs
-  v16 best **.51220** (**+0.144**, new best). No harness change; likely judge
-  variance/compliance.
+- **solar-supplemental-review**: **0.92208**, 16.9M in / 16.2M cache / 142k
+  out vs v16 best **.57143** (**+0.351**, new best). Rubric judge result.
+- **les-mesh-resolution**: **0.39024**, 16.5M in / 15.6M cache / 130k out vs
+  v16 best **.51220** (−.122 regression). Labelled `scope_miss`.
 - **Action**: keep frozen v21 `47bbf27`; run synced/ingested/tagged; D084.
-  Current 8-task best-valid mean improves to ~.552 (les .656 replaces .512).
+  Current 8-task best-valid mean improves to ~.581 (solar .922 replaces .571;
+  foundation .420 replaces .353).
+
+## D085 — Correction to D084 task-score mapping — 2026-12-23
+
+- D084 initially swapped the two task scores when reading the run's top-level
+  mean (0.656161). Correct per-task values from `results.json`:
+  **solar-supplemental-review = 0.922078** (new best, +.351 over v16 .571429)
+  and **les-mesh-resolution = 0.390244** (−.122 vs v16 .512195).
+- Corrected the `solar` label (removed) and labelled `les` `scope_miss`.
+- Current 8-task best-valid mean: **(1.000 + .848973 + .922078 + .512195 +
+  .342857 + .335714 + .265079 + .420383) / 8 = 0.58091**.

@@ -4,14 +4,15 @@
 |---|---|---|---|---|---|
 | `data-center-site-model` | — | 0.00 | — | — | 0.00 |
 | `foundation-strategy` | 0.00 | — | — | — | 0.00 |
-| `heat-rejection-life-cycle-cost` | — | — | 0.32 | — | 0.00 |
-| `wind-diaphragm-shear` | 0.00 | — | 0.21 | 0.00 | 0.21 |
+| `les-mesh-resolution` | — | — | 0.39 | — | 0.00 |
+| `solar-supplemental-review` | — | — | 0.92 | — | 0.00 |
+| `wind-diaphragm-shear` | 0.00 | — | — | 0.00 | 0.00 |
 
 | model | mean | tokens in/out | cost |
 |---|---|---|---|
 | gpt-oss-120b | **0.000** | 154334/11542 | — |
 | openai-compatible/deepseek-v3.2 | **0.000** | 1142093/47597 | — |
-| openai-compatible/kimi-k3.1 | **0.267** | 143190987/600306 | — |
+| openai-compatible/kimi-k3.1 | **0.656** | 33404699/271526 | — |
 | openai-compatible/nova-2-lite | **0.000** | 1292282/66756 | — |
 
 Read the `spread` column: tasks where one model wins big are the ones your harness is not making model-independent. Tasks both score 0 on are harness problems, not model problems.

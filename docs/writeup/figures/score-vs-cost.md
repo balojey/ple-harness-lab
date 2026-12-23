@@ -47,6 +47,7 @@ Axis: **tokens (input + output)**. Mark on the final figure where accuracy plate
 | `alexandria-kimi-k3-1-20261217-131706` | 27,647,682 | 0.222 | +v10-double-audit |
 | `alexandria-kimi-k3-1-20261216-182955` | 27,751,091 | 0.149 | +v8-conformance-audit |
 | `alexandria-kimi-k3-1-20261217-141428` | 28,484,703 | 0.260 | +v11-integrity-pass |
+| `alexandria-kimi-k3-1-20261223-122743` | 33,676,225 | 0.656 | +v21-freeze-solar-les |
 | `alexandria-kimi-k3-1-20261216-090630-2` | 35,824,037 | 0.267 | +v4-audit-pass |
 | `alexandria-kimi-k3-1-20261218-144256` | 36,644,219 | 0.197 | +v18-footprint-normal |
 | `alexandria-kimi-k3-1-20261218-093813` | 38,436,107 | 0.217 | +v14-geometry-pass |

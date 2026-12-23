@@ -1,18 +1,20 @@
 # Failure breakdown (generated — do not edit)
 
-Focus run: `alexandria-kimi-k3-1-20261223-094355` (openai-compatible/kimi-k3.1, mean 0.267), 2 of 2 tasks below 0.5.
+Focus run: `alexandria-kimi-k3-1-20261223-122743` (openai-compatible/kimi-k3.1, mean 0.656), 1 of 2 tasks below 0.5.
 
-| label | group | what it means | count |
-|---|---|---|---|
-| `scope_miss` | process | Did part of the ask and not the rest | 2 |
+No failure labels on this run yet.
 
-By group: **process** 2.
 
-Labelled 2 of 2 failures (100%).
+Unlabelled failures (label these before the writeup):
+
+| task | domain | score |
+|---|---|---|
+| `les-mesh-resolution` | Mechanical engineering | 0.390 |
+
 
 ## By domain
 
 | domain | mean | tasks |
 |---|---|---|
-| Structural engineering | 0.213 | 1 |
-| Mechanical engineering | 0.321 | 1 |
+| Mechanical engineering | 0.390 | 1 |
+| Electrical engineering | 0.922 | 1 |
