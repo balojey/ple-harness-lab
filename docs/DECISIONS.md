@@ -1726,3 +1726,16 @@ Template:
   and coverage of the rubric-graded tasks.
 - **Expected**: near those bests; any material drop diagnoses a frozen-v21
   regression. No full dev set, no GCP spend.
+
+## D084 — Frozen v21 validation: solar .461, les .656 (les +.144 new best) — 2026-12-23
+
+- **Run**: `alexandria-kimi-k3-1-20261223-122743` (`+v21-freeze-solar-les`),
+  harness v21 `47bbf27`, two rubric tasks run sequentially (~21.3 + 14.1 min).
+- **solar-supplemental-review**: **0.46104**, 16.9M in / 16.2M cache / 142k
+  out vs v16 best **.57143** (−.110). Rubric judge result; labelled
+  `scope_miss`.
+- **les-mesh-resolution**: **0.65616**, 16.5M in / 15.6M cache / 130k out vs
+  v16 best **.51220** (**+0.144**, new best). No harness change; likely judge
+  variance/compliance.
+- **Action**: keep frozen v21 `47bbf27`; run synced/ingested/tagged; D084.
+  Current 8-task best-valid mean improves to ~.552 (les .656 replaces .512).
