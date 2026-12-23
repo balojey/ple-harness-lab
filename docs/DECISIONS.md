@@ -1756,3 +1756,25 @@ Template:
   (checks-judge, v19 best .848973).
 - Harness frozen at v21 `47bbf27`; single invocation, sequential Harbor
   concurrency per default resource sizing. No full dev set, no GCP spend.
+
+## D087 — Frozen v21 validation: data-center 1.000 confirmed, lv .354 regression — 2026-12-23
+
+- **Run**: `alexandria-kimi-k3-1-20261223-132448` (`+v21-freeze-dc-lv`),
+  harness v21 `47bbf27`.
+- **data-center-site-model**: verifier reward **1.000** (841 s, 2.70M in /
+  2.48M cache / 150k out) — matches v16 best 1.000. Note: while the run was
+  still partial, `results.json` transiently showed top-level 0.5; the final
+  verifier reward is 1.000.
+- **lv-cable-sizing**: **0.354286** (3,734 s = 62.2 min, 85.9M in / 84.7M
+  cache / 356k out) vs v19 best **.848973** (−.495).
+  - `combined_score .3138`, mean_p .886, register recall/precision 1.0/1.0
+    (161 rows), sheet agreement 1.0, but **hard_pass_rate 0 /
+    full_compliance 0**: families F21, D3, J1, J2 fail on every item;
+    package total $160,317 vs reference $150,679 (certified bound $35,994;
+    naive $185,680), so objective credit is zero.
+  - Labelled `scope_miss`.
+- **Action**: keep frozen v21 `47bbf27`; run synced/ingested/tagged. 8-task
+  best-valid mean stays **.581** (data-center 1.000; lv best remains v19
+  .848973). Note the v21-vs-v19 lv gap: v19's relative improvements to lv
+  did not all persist through v21, or this run's tray/chain/hard compliance
+  search missed; no lv-specific tuning now.
