@@ -1699,7 +1699,7 @@ Template:
 
 - **Run**: `alexandria-kimi-k3-1-20261223-094355` (`+v21-freeze-wind-heat`),
   harness v21 `47bbf27`, 2 tasks run sequentially (~2 h 03 min task time).
-- **wind-diaphragm-shear**: **0.10635** (51.2 min, 52.1M in / 51.0M cache /
+- **wind-diaphragm-shear**: **0.212698** (51.2 min, 52.1M in / 51.0M cache /
   289k out) vs v16 best **.26508**.
   - `O_raw` .734 vs .747 (design essentially same); regression is compliance:
     mean_p .532 vs .663, register precision .638 with **21 wrong rows / 58**,
@@ -1707,7 +1707,7 @@ Template:
     F9_SHEAR_AGREE/F10_REACT_AGREE/F12_CHORD_AGREE fail in every scenario
     (known wind grader E2 sign issue, D055; register pass v19-v21 over-edits).
   - Wind stays retired; no wind-specific tuning.
-- **heat-rejection-life-cycle-cost**: **0.26706** (72.1 min, 91.0M in /
+- **heat-rejection-life-cycle-cost**: **0.321429** (72.1 min, 91.0M in /
   89.2M cache / 311k out) vs v16 **.33571**.
   - Paper reward .321 vs .336; grader combined .194 vs .211; mean_O 0 both
     (`package_ok=False` both). Plant tuples: ANNEX .857→.786 (checks loss),
@@ -1785,3 +1785,22 @@ Template:
   .342857 recorded 2026-12-21 under v21 code). Re-run on the frozen harness
   `47bbf27` (v21 + Gemini 4 vision config) to confirm reproducibility.
 - Single task only; no harness change; no full dev set; no GCP spend.
+
+## D089 — Correct multi-task score extraction; full run stats audit — 2026-12-23
+
+- For multi-task `results.json`, the top-level `score` is the **mean over the
+  requested tasks** (including unscored/`not run` placeholders during partial
+  runs), while each `tasks[]` entry carries that task's own score. Correct
+  per-task numbers:
+  - wind+heat `20261223-094355`: wind **.212698**, heat **.321429**, mean .267064
+    (D082 text/labels corrected here);
+  - solar+les `20261223-122743`: solar **.922078**, les **.390244**, mean
+    .656161 (D085);
+  - data-center+lv `20261223-132448`: data-center **1.000**, lv **.354286**,
+    mean .677143 (D087).
+- **Frozen v21 8-task validation mean** (latest v21 run per task, roof pending
+  rerun so using 2026-12-21 roof .342857): **0.495497**.
+- **8-task best-valid mean** (best score per task across all versions):
+  **0.580910** (data-center 1.000, solar .922078, lv .848973, les .512195,
+  foundation .420383, roof .342857, heat .335714, wind .265079).
+- Template 29-task baseline: .491242.
