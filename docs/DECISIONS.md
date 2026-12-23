@@ -1694,3 +1694,25 @@ Template:
 - **Expected**: wind around its validated ~.265 (D055 grader sign mismatch
   remains, no tuning), heat around its v16 ~.336; any regression below those
   flags a frozen-harness issue to diagnose. No full dev set, no GCP spend.
+
+## D082 — Frozen v21 check on wind + heat: .106 / .267; wind reporting regression, heat near v16 — 2026-12-23
+
+- **Run**: `alexandria-kimi-k3-1-20261223-094355` (`+v21-freeze-wind-heat`),
+  harness v21 `47bbf27`, 2 tasks run sequentially (~2 h 03 min task time).
+- **wind-diaphragm-shear**: **0.10635** (51.2 min, 52.1M in / 51.0M cache /
+  289k out) vs v16 best **.26508**.
+  - `O_raw` .734 vs .747 (design essentially same); regression is compliance:
+    mean_p .532 vs .663, register precision .638 with **21 wrong rows / 58**,
+    13 requirement families unregistered in every scenario, and
+    F9_SHEAR_AGREE/F10_REACT_AGREE/F12_CHORD_AGREE fail in every scenario
+    (known wind grader E2 sign issue, D055; register pass v19-v21 over-edits).
+  - Wind stays retired; no wind-specific tuning.
+- **heat-rejection-life-cycle-cost**: **0.26706** (72.1 min, 91.0M in /
+  89.2M cache / 311k out) vs v16 **.33571**.
+  - Paper reward .321 vs .336; grader combined .194 vs .211; mean_O 0 both
+    (`package_ok=False` both). Plant tuples: ANNEX .857→.786 (checks loss),
+    LAB unchanged (.821/.8). Slight regression only; no hard feasibility.
+- **Action**: keep harness frozen at v21 `47bbf27` (8-task best-valid mean
+  ~.537; replaces prior wind/heat bests only for reporting, not tuning);
+  run synced, ingested, tagged, both tasks labelled `scope_miss`; no code
+  change; no GCP spend.
