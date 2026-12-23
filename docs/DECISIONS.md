@@ -1658,3 +1658,25 @@ Template:
 - **Hypothesis**: clears D2/J2 on all pads and the P4/P6 hard failures so all
   scored pads reach G=1; foundation score rises from .420 toward ~.65-.75.
 - **Falsification**: <= .420 or D2/J2/P4/P6 failures remain -> revert v21.
+
+## D080 — v25 foundation: .331 < .420, 5h58m cap; D2/D3/campus optimization worked, hard families regressed -> revert v21 — 2026-12-23
+
+- **Run**: `alexandria-kimi-k3-1-20261222-125919` (`+v25-exhaustive-opt`),
+  foundation-strategy, **21,515 s = 5 h 58 min 35 s** (hit near 6h cap),
+  325.1M in (323.7M cache) / 344k out.
+- **Result**: **0.33125** vs v21 **0.420383**. Falsified per D079.
+- **What worked**:
+  - **D2 cleared on all pads** (`afi_product_period` canonical "1981-2010");
+  - **D3 cleared on all pads**, campus selection fixed to gold's four improved
+    pads CR-P1/P2/P4/P6;
+  - candidate cost **$372,412** vs lower bound $366,971 (very close to
+    optimal); register recall/precision 1.0/1.0 (80 rows).
+- **What regressed**: hard_pass_rate 0 (v21 .5): F02 0, F03 .25, F18 .25,
+  F19 .25, F24 0 across pads; P6 also F05; J2 still failed (narrative did not
+  explicitly name/reject FHWA 0.004). The exhaustive re-optimization consumed
+  nearly all 6h and left deliverables internally inconsistent / hard families
+  failing; mean_p .828 vs v21 .914.
+- **Decision**: revert to **v21 + Gemini vision `47bbf27`** (.420 best
+  foundation; roof .343 best; overall best-valid mean ~.537 on 8-task subset).
+  Exhaustive alternative optimization is too expensive and destabilizing as a
+  generic pass; do not repeat.
