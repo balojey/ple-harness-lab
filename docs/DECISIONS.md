@@ -1748,3 +1748,11 @@ Template:
 - Corrected the `solar` label (removed) and labelled `les` `scope_miss`.
 - Current 8-task best-valid mean: **(1.000 + .848973 + .922078 + .512195 +
   .342857 + .335714 + .265079 + .420383) / 8 = 0.58091**.
+
+## D086 — Continue frozen v21 validation: data-center-site-model + lv-cable-sizing — 2026-12-23
+
+- Remaining 8-task-subset tasks not re-run under v21:
+  `data-center-site-model` (checks, v16 best 1.000) and `lv-cable-sizing`
+  (checks-judge, v19 best .848973).
+- Harness frozen at v21 `47bbf27`; single invocation, sequential Harbor
+  concurrency per default resource sizing. No full dev set, no GCP spend.

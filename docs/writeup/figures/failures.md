@@ -2,15 +2,13 @@
 
 Focus run: `alexandria-kimi-k3-1-20261223-122743` (openai-compatible/kimi-k3.1, mean 0.656), 1 of 2 tasks below 0.5.
 
-No failure labels on this run yet.
+| label | group | what it means | count |
+|---|---|---|---|
+| `scope_miss` | process | Did part of the ask and not the rest | 1 |
 
+By group: **process** 1.
 
-Unlabelled failures (label these before the writeup):
-
-| task | domain | score |
-|---|---|---|
-| `les-mesh-resolution` | Mechanical engineering | 0.390 |
-
+Labelled 1 of 1 failures (100%).
 
 ## By domain
 
