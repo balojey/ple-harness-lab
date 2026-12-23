@@ -72,5 +72,6 @@ alexandria-kimi-k3-1-20261222-125919,2026-12-22T18:59:27Z,alexandria-kimi-k3-1,o
 alexandria-kimi-k3-1-20261223-094355,2026-12-23T11:48:29Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.267064,2,2,143190987,140245948,600306,,7399,+v21-freeze-wind-heat,,results.json
 alexandria-kimi-k3-1-20261223-122743,2026-12-23T13:15:26Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.656161,2,2,33404699,31847121,271526,,2128,+v21-freeze-solar-les,,results.json
 alexandria-kimi-k3-1-20261223-132448,2026-12-23T14:42:48Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.677143,2,2,88596781,87153923,505484,,4575,+v21-freeze-dc-lv,,results.json
+alexandria-kimi-k3-1-20261223-145727,2026-12-23T15:34:10Z,alexandria-kimi-k3-1,openai-compatible/kimi-k3.1,,false,0.271429,1,1,67298477,66151013,304991,,2166,+v21-freeze-roof,,results.json
 alexandria-nova-2-lite-20261217-114449,2026-12-17T11:55:05Z,alexandria-nova-2-lite,openai-compatible/nova-2-lite,,false,0.0,1,1,1292282,,66756,,561,+nova-2-lite-pilot,,results.json
 tpl-baseline,2026-10-20T03:33:56Z,my-harness,google-cloud/claude-opus-5-5,6ab05b9f5f256b4ce148c20498b255712fdfbf26,false,0.491242,29,29,,,,,,baseline,committed template artifacts (no token counts),manifest.json

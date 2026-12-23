@@ -1804,3 +1804,23 @@ Template:
   **0.580910** (data-center 1.000, solar .922078, lv .848973, les .512195,
   foundation .420383, roof .342857, heat .335714, wind .265079).
 - Template 29-task baseline: .491242.
+
+## D090 — Frozen v21 roof replay .271; 8-task frozen validation matrix complete — 2026-12-23
+
+- **Run**: `alexandria-kimi-k3-1-20261223-145727` (`+v21-freeze-roof`),
+  harness v21 `47bbf27`, roof-deck-design single task, 36.1 min, 67.3M in /
+  66.15M cache / 305k out.
+- **Result**: **0.271429** vs v21 best **.342857** (2026-12-21) and template
+  roof .285714. mean_p .679, feasible false, O_raw .6994; register recall
+  .778 / precision .973 (4 wrong of 146). Residual failures: H19 Z03 uplift
+  32.3 vs 26.83 psf; S07 Z01 governing S02 vs S08. Replay stochasticity
+  produced different failures than the v21 best run (H05/H19).
+- **Frozen v21 8-task validation matrix complete**:
+  data-center 1.000, solar .922078, foundation .420383, les .390244,
+  lv .354286, heat .321429, wind .212698, roof .271429 →
+  **mean 0.486568**.
+- **Best-valid 8-task mean across mixed versions: 0.580910**
+  (data-center 1.000, solar .922078, lv .848973, les .512195,
+  foundation .420383, roof .342857, heat .335714, wind .265079).
+- **Template 29-task baseline**: .491242.
+- Action: keep frozen v21; run synced/ingested/tagged/labelled; figures update.
