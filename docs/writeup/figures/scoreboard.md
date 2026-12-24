@@ -70,6 +70,7 @@
 | `alexandria-kimi-k3-1-20261222-112943` | 12-22T12:45 | openai-compatible/kimi-k3.1 | — | +v21-foundation-baseline | **0.420** | 1/1 | 108781848/280334 | — |
 | `tpl-baseline` | 10-20T03:33 | claude-opus-5-5 | 6ab05b9f | baseline | **0.491** | 29/29 | — | — |
 | `alexandria-kimi-k3-1-20261220-234021-2` | 12-21T00:29 | openai-compatible/kimi-k3.1 | — | +v16-generalization | **0.512** | 1/1 | 13556801/100746 | — |
+| `alexandria-kimi-k3-1-20261223-155820` | 12-23T23:34 | openai-compatible/kimi-k3.1 | — | +v19-generalization-6 | **0.520** | 6/6 | 998600521/1611260 | — |
 | `alexandria-kimi-k3-1-20261220-194036-2` | 12-20T21:03 | openai-compatible/kimi-k3.1 | — | +v16-generalization | **0.571** | 1/1 | 6250094/122994 | — |
 | `alexandria-kimi-k3-1-20261223-122743` | 12-23T13:15 | openai-compatible/kimi-k3.1 | — | +v21-freeze-solar-les | **0.656** | 2/2 | 33404699/271526 | — |
 | `alexandria-kimi-k3-1-20261223-132448` | 12-23T14:42 | openai-compatible/kimi-k3.1 | — | +v21-freeze-dc-lv | **0.677** | 2/2 | 88596781/505484 | — |

@@ -1862,3 +1862,18 @@ Template:
 - **Action**: restored EC2 harness.py to v21 backup for now; consider freezing
   **v19 + Gemini 4 vision config** for final submission (decision pending).
   Run synced/ingested/tagged; 4 failing labels added (`scope_miss`).
+
+## D093 — Freeze harness at v19 + Gemini 4 Neon vision config (`928a80e`) — 2026-12-24
+
+- **Decision**: switch frozen submission harness from v21 to **v19**
+  (`89717b8` + Gemini 4 vision config fix, new commit **`928a80e`**) because
+  v19 has the best complete 8-task validation mean **.538142** vs v21
+  .486568 frozen (.495497 best-v21 roof); v19 wins lv .849 vs .354, heat
+  .357 vs .321, wind .251 vs .213, roof .336 vs .271; v21 definition pass
+  wins solar/foundation/les/best roof but not overall.
+- **Config**: `submission.yaml` model_api `google-cloud/gemini-4-neon`;
+  Gemini 4 vision input + resize limits retained (Pi `input: text,image`);
+  `reasoning` left unset (proxy injects thinkingLevel HIGH). Verified offline
+  with mock Pi (`images yes`) and `./x validate`/`./x build`; synced to EC2.
+- **Next**: final artifact generation with Neon still needs GCP setup and a
+  budgeted subset; writeup/evidence to be completed before submission.

@@ -70,6 +70,7 @@ Axis: **tokens (input + output)**. Mark on the final figure where accuracy plate
 | `alexandria-kimi-k3-1-20261221-085953` | 175,652,604 | 0.336 | +v19-generalization |
 | `alexandria-kimi-k3-1-20261222-125919` | 325,444,258 | 0.331 | +v25-exhaustive-opt |
 | `alexandria-kimi-k3-1-20261218-164632` | 441,431,585 | 0.336 | +v16-generalization |
+| `alexandria-kimi-k3-1-20261223-155820` | 1,000,211,781 | 0.520 | +v19-generalization-6 |
 
 - Plateau: **1.000**, first reached by `alexandria-kimi-k3-1-20261216-122143` at 5,639,798 tokens.
 - Headroom: **0.000** of the 1.0 scale is still unclaimed.
