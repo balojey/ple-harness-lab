@@ -1835,3 +1835,30 @@ Template:
   via AWS proxy, one invocation; no full 29-task dev set; no GCP spend.
 - **Expected**: direct 8-task means for v19 vs v21/v16/v4; if v19 is stronger
   overall, consider freezing v19 (+Gemini vision config) for submission.
+
+## D092 — v19 six-task validation complete: v19 8-task mean .5381 > v21 .4866; v19 emerges as best single-version harness — 2026-12-24
+
+- **Run**: `alexandria-kimi-k3-1-20261223-155820` (`+v19-generalization-6`),
+  harness v19 `89717b8`, 6 tasks, ~7 h 20 min sequential (~Yun 2026-12-23/24).
+- **Per task (v19)**:
+  - data-center **1.000** (23.2 min)
+  - solar **.870130** (15.8 min)
+  - les **.304878** (15.8 min)
+  - wind **.250794** (43.5 min)
+  - foundation **.3375** (87.8 min; 192.2M in)
+  - heat **.357143** (254.1 min = 4.24 h; **717.2M in** — new best, vs v16 .3357/v21 .3214)
+  - together with prior v19 roof **.335714** and lv **.848973**
+  - **v19 full 8-task mean = 0.538142**.
+- **Version comparison (full 8-task subsets)**:
+  - v4 **.369866**
+  - v16 **.441365** (8 with v7 foundation carry-forward; .453970 over 7)
+  - **v19 .538142 (best single version, all 8 measured)**
+  - v21 frozen **.486568** (latest; .495497 using best v21 roof .342857)
+- **Best-valid mixed-version mean** rises to **.583589** (heat v19 .357143 replaces v16 .335714).
+- **Diagnosis**: v21 definition pass helped solar (.922 vs .870), foundation
+  (.420 vs .338), les (.390 vs .305), roof best .343 vs .336; v19 register
+  pass + v16 analysis wins lv (.849 vs .354) and heat (.357 vs .321) and wind
+  (.251 vs .213), giving v19 the best complete 8-task mean.
+- **Action**: restored EC2 harness.py to v21 backup for now; consider freezing
+  **v19 + Gemini 4 vision config** for final submission (decision pending).
+  Run synced/ingested/tagged; 4 failing labels added (`scope_miss`).
