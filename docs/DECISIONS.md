@@ -1877,3 +1877,22 @@ Template:
   with mock Pi (`images yes`) and `./x validate`/`./x build`; synced to EC2.
 - **Next**: final artifact generation with Neon still needs GCP setup and a
   budgeted subset; writeup/evidence to be completed before submission.
+
+## D094 — EC2 storage + GCP/Neon instance readiness — 2026-12-25
+
+- **Storage**: created 1 TB gp3 EBS volume `vol-0cb725ab018e6c73a` in
+  us-east-1a, attached to i-004af49322ccf63af (`/dev/sdf` -> `/dev/nvme1n1`),
+  formatted ext4 label `ple-data`, mounted at `/data` (956G free) with fstab
+  UUID persistence; Docker data-root moved to `/data/docker`.
+- **GCP/Neon on EC2**: copied ADC credentials to
+  `~/.config/gcloud/application_default_credentials.json` (0600); synced
+  frozen harness `928a80e`, queue scripts; EC2 `~/ple.env` set
+  `MODEL_PROXY_URL=http://localhost:4100`, `VERTEXAI_PROJECT=physical-engineering`,
+  `JUDGE_MODEL=gemini-3.8-flash`. Started kit Vertex proxy on :4100 while
+  Bedrock proxy remains on :4000.
+- **Smoke tests**: direct `gemini-4-neon` returned OK (2.9 s through proxy);
+  `gemini-3.8-flash-judge` returned OK; `claude-opus-5-5` judge failed 429
+  `Quota exceeded ... base model anthropic-claude-opus` (project quota 0), so
+  local judge uses Gemini 3.8 Flash. EC2 `./x check` PASSED model/listen/smoke/
+  MCP (Neon 2.9 s, smoke 4939/142, MCP 16716/750), only old-artifact warnings;
+  ready to submit. Queue not started yet.
