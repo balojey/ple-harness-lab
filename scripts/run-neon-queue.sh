@@ -25,7 +25,7 @@ if ! curl -sf -H "Authorization: Bearer ${MODEL_PROXY_KEY:-}" "$MODEL_PROXY_URL/
   exit 2
 fi
 # Judge for rubric/checks-judge tasks: valid google-cloud model served by the kit proxy.
-export JUDGE_MODEL="${JUDGE_MODEL_OVERRIDE:-gemini-3.8-flash}"
+export JUDGE_MODEL="${JUDGE_MODEL_OVERRIDE:-gemini-4-neon}"
 
 MODEL=$(sed -n 's/^model_api: *//p' "$HARNESS/submission.yaml" | head -1)
 [ "$MODEL" = "google-cloud/gemini-4-neon" ] || { echo "unexpected submission model_api: $MODEL" >&2; exit 2; }
