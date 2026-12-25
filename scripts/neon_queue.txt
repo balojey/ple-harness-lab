@@ -1,0 +1,32 @@
+# Neon artifact queue — ordered for early tangible compliant artifacts.
+# Order: cheapest tested high-value first, then rubric tasks (likely cheap),
+# then checks, then expensive / low-value outliers last.
+data-center-site-model
+solar-supplemental-review
+les-mesh-resolution
+backfeed-energization-reply
+permission-to-operate-memo
+fire-test-validation-memo
+landscape-sheet-revision
+fill-compaction-acceptance
+engineers-estimate-check
+footing-settlement-verification
+emergency-spillway-check
+fire-solve-convergence
+shoring-design-verification
+pre-application-capacity-response
+solar-witness-test-package
+lv-cable-sizing
+cooling-water-flush-plan
+frame-extension-method
+division-26-specifications
+data-hall-device-takeoff
+mv-conveyance-study
+seismic-diaphragm-shear
+wind-diaphragm-shear
+roof-deck-design
+eor-review-corrections
+data-hall-mep-routing
+data-hall-mep-routing-offset
+foundation-strategy
+heat-rejection-life-cycle-cost
