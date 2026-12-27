@@ -1,151 +1,112 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" font-family="sans-serif" font-size="12">
-<rect width="720" height="420" fill="white"/>
-<line x1="60" y1="360" x2="660" y2="360" stroke="#444"/>
-<line x1="60" y1="60" x2="60" y2="360" stroke="#444"/>
-<line x1="60" y1="360.0" x2="660" y2="360.0" stroke="#eee"/>
-<text x="52" y="364.0" text-anchor="end" fill="#666">0.00</text>
-<line x1="60" y1="285.0" x2="660" y2="285.0" stroke="#eee"/>
-<text x="52" y="289.0" text-anchor="end" fill="#666">0.25</text>
-<line x1="60" y1="210.0" x2="660" y2="210.0" stroke="#eee"/>
-<text x="52" y="214.0" text-anchor="end" fill="#666">0.50</text>
-<line x1="60" y1="135.0" x2="660" y2="135.0" stroke="#eee"/>
-<text x="52" y="139.0" text-anchor="end" fill="#666">0.75</text>
-<line x1="60" y1="60.0" x2="660" y2="60.0" stroke="#eee"/>
-<text x="52" y="64.0" text-anchor="end" fill="#666">1.00</text>
-<circle cx="60.0" cy="360.0" r="5" fill="#1f77b4" opacity="0.85"/>
-<text x="67.0" y="354.0" fill="#333">alexandria-20261210-161626</text>
-<circle cx="60.1" cy="360.0" r="5" fill="#1f77b4" opacity="0.85"/>
-<text x="67.1" y="354.0" fill="#333">+first-measured</text>
-<circle cx="60.2" cy="360.0" r="5" fill="#1f77b4" opacity="0.85"/>
-<text x="67.2" y="354.0" fill="#333">alexandria-20261210-161706</text>
-<circle cx="60.6" cy="360.0" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="67.6" y="354.0" fill="#333">+baseline-8</text>
-<circle cx="60.7" cy="360.0" r="5" fill="#d62728" opacity="0.85"/>
-<text x="67.7" y="354.0" fill="#333">+deepseek-v3.2-baseline</text>
-<circle cx="60.7" cy="360.0" r="5" fill="#d62728" opacity="0.85"/>
-<text x="67.7" y="354.0" fill="#333">+deepseek-v3.2-baseline</text>
-<circle cx="60.8" cy="360.0" r="5" fill="#9467bd" opacity="0.85"/>
-<text x="67.8" y="354.0" fill="#333">+nova-2-lite-pilot</text>
-<circle cx="61.3" cy="264.9" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="68.3" y="258.9" fill="#333">+baseline-8</text>
-<circle cx="61.4" cy="356.7" r="5" fill="#d62728" opacity="0.85"/>
-<text x="68.4" y="350.7" fill="#333">+deepseek-v3.2-baseline</text>
-<circle cx="61.7" cy="360.0" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="68.7" y="354.0" fill="#333">alexandria-kimi-k3-1-20261210-171348</text>
-<circle cx="61.7" cy="352.7" r="5" fill="#d62728" opacity="0.85"/>
-<text x="68.7" y="346.7" fill="#333">+deepseek-v3.2-baseline</text>
-<circle cx="61.7" cy="286.0" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="68.7" y="280.0" fill="#333">+baseline-8</text>
-<circle cx="61.9" cy="332.6" r="5" fill="#d62728" opacity="0.85"/>
-<text x="68.9" y="326.6" fill="#333">+deepseek-v3.2-baseline</text>
-<circle cx="62.0" cy="360.0" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="69.0" y="354.0" fill="#333">+baseline-8</text>
-<circle cx="62.3" cy="261.2" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="69.3" y="255.2" fill="#333">+v4-audit-pass</text>
-<circle cx="62.9" cy="360.0" r="5" fill="#d62728" opacity="0.85"/>
-<text x="69.9" y="354.0" fill="#333">+deepseek-v3.2-baseline</text>
-<circle cx="63.2" cy="274.3" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="70.2" y="268.3" fill="#333">+v4-audit-pass</text>
-<circle cx="63.2" cy="360.0" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="70.2" y="354.0" fill="#333">+baseline-8</text>
-<circle cx="63.2" cy="356.1" r="5" fill="#d62728" opacity="0.85"/>
-<text x="70.2" y="350.1" fill="#333">+deepseek-v3.2-baseline</text>
-<circle cx="63.3" cy="360.0" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="70.3" y="354.0" fill="#333">+baseline-8</text>
-<circle cx="63.4" cy="60.0" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="70.4" y="54.0" fill="#333">+v4-audit-pass</text>
-<circle cx="63.8" cy="188.6" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="70.8" y="182.6" fill="#333">+v16-generalization</text>
-<circle cx="64.2" cy="360.0" r="5" fill="#d62728" opacity="0.85"/>
-<text x="71.2" y="354.0" fill="#333">+deepseek-v3.2-baseline</text>
-<circle cx="64.2" cy="60.0" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="71.2" y="54.0" fill="#333">+v16-generalization</text>
-<circle cx="64.5" cy="313.8" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="71.5" y="307.8" fill="#333">+baseline-8</text>
-<circle cx="65.5" cy="360.0" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="72.5" y="354.0" fill="#333">alexandria-kimi-k3-1-20261211-163749</text>
-<circle cx="67.0" cy="342.9" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="74.0" y="336.9" fill="#333">+v4-audit-pass</text>
-<circle cx="67.2" cy="331.9" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="74.2" y="325.9" fill="#333">+v3-all-families</text>
-<circle cx="68.2" cy="206.3" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="75.2" y="200.3" fill="#333">+v16-generalization</text>
-<circle cx="68.5" cy="282.9" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="75.5" y="276.9" fill="#333">+v4-audit-pass</text>
-<circle cx="69.6" cy="282.7" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="76.6" y="276.7" fill="#333">+v16-generalization</text>
-<circle cx="69.6" cy="340.5" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="76.6" y="334.5" fill="#333">+v2-early-write</text>
-<circle cx="69.7" cy="360.0" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="76.7" y="354.0" fill="#333">+v4-audit-pass</text>
-<circle cx="69.9" cy="128.7" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="76.9" y="122.7" fill="#333">+baseline-8</text>
-<circle cx="69.9" cy="300.5" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="76.9" y="294.5" fill="#333">alexandria-kimi-k3-1-20261216-014343</text>
-<circle cx="72.5" cy="304.3" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="79.5" y="298.3" fill="#333">+v7-aws-limits</text>
-<circle cx="73.5" cy="302.4" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="80.5" y="296.4" fill="#333">+v12-integrity-guard</text>
-<circle cx="74.7" cy="302.1" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="81.7" y="296.1" fill="#333">+baseline-8</text>
-<circle cx="75.3" cy="293.3" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="82.3" y="287.3" fill="#333">alexandria-kimi-k3-1-20261211-102748</text>
-<circle cx="75.6" cy="311.4" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="82.6" y="305.4" fill="#333">+v9-targeted-audit</text>
-<circle cx="76.6" cy="293.3" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="83.6" y="287.3" fill="#333">+v10-double-audit</text>
-<circle cx="76.6" cy="315.2" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="83.6" y="309.2" fill="#333">+v8-conformance-audit</text>
-<circle cx="77.1" cy="281.9" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="84.1" y="275.9" fill="#333">+v11-integrity-pass</text>
-<circle cx="80.2" cy="163.2" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="87.2" y="157.2" fill="#333">+v21-freeze-solar-les</text>
-<circle cx="81.5" cy="280.0" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="88.5" y="274.0" fill="#333">+v4-audit-pass</text>
-<circle cx="82.0" cy="301.0" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="89.0" y="295.0" fill="#333">+v18-footprint-normal</text>
-<circle cx="83.1" cy="294.8" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="90.1" y="288.8" fill="#333">+v14-geometry-pass</text>
-<circle cx="83.7" cy="280.5" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="90.7" y="274.5" fill="#333">+v16-analysis-pass</text>
-<circle cx="84.0" cy="131.1" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="91.0" y="125.1" fill="#333">+v4-audit-pass</text>
-<circle cx="85.9" cy="290.0" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="92.9" y="284.0" fill="#333">+v13-post-integrity-audit</text>
-<circle cx="87.1" cy="302.4" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="94.1" y="296.4" fill="#333">+v15-constrained-geometry</text>
-<circle cx="87.1" cy="299.0" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="94.1" y="293.0" fill="#333">+v17-design-pass</text>
-<circle cx="88.1" cy="105.3" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="95.1" y="99.3" fill="#333">+v19-generalization</text>
-<circle cx="100.6" cy="278.6" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="107.6" y="272.6" fill="#333">+v21-freeze-roof</text>
-<circle cx="110.1" cy="278.6" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="117.1" y="272.6" fill="#333">+v23-uplift-governing</text>
-<circle cx="113.5" cy="156.9" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="120.5" y="150.9" fill="#333">+v21-freeze-dc-lv</text>
-<circle cx="113.7" cy="261.4" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="120.7" y="255.4" fill="#333">+v24-narrow-repair</text>
-<circle cx="116.4" cy="265.7" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="123.4" y="259.7" fill="#333">+v22-chord-uplift</text>
-<circle cx="120.8" cy="254.1" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="127.8" y="248.1" fill="#333">+v7-aws-limits</text>
-<circle cx="125.2" cy="257.1" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="132.2" y="251.1" fill="#333">+v21-definition-check</text>
-<circle cx="125.4" cy="233.9" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="132.4" y="227.9" fill="#333">+v21-foundation-baseline</text>
-<circle cx="126.9" cy="289.3" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="133.9" y="283.3" fill="#333">+v16-generalization</text>
-<circle cx="146.3" cy="279.9" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="153.3" y="273.9" fill="#333">+v21-freeze-wind-heat</text>
-<circle cx="165.4" cy="259.3" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="172.4" y="253.3" fill="#333">+v19-generalization</text>
-<circle cx="255.2" cy="260.6" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="262.2" y="254.6" fill="#333">+v25-exhaustive-opt</text>
-<circle cx="324.8" cy="259.3" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="331.8" y="253.3" fill="#333">+v16-generalization</text>
-<circle cx="660.0" cy="204.0" r="5" fill="#2ca02c" opacity="0.85"/>
-<text x="667.0" y="198.0" fill="#333">+v19-generalization-6</text>
-<text x="360.0" y="402" text-anchor="middle" fill="#333">tokens (input + output)</text>
-<text x="18" y="210.0" text-anchor="middle" fill="#333" transform="rotate(-90 18 210.0)">dev-set mean score</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" font-family="sans-serif" font-size="12">
+<rect width="960" height="600" fill="white"/>
+<text x="78" y="28" font-size="17" font-weight="bold" fill="#111">Score vs compute budget (logged dev runs)</text>
+<text x="78" y="47" font-size="11" fill="#555">Colours = model; dots hoverable with run id; selected runs annotated</text>
+<line x1="78" y1="532.0" x2="924" y2="532.0" stroke="#e8e8e8"/>
+<text x="70" y="536.0" text-anchor="end" fill="#555">0.0</text>
+<line x1="78" y1="440.0" x2="924" y2="440.0" stroke="#e8e8e8"/>
+<text x="70" y="444.0" text-anchor="end" fill="#555">0.2</text>
+<line x1="78" y1="348.0" x2="924" y2="348.0" stroke="#e8e8e8"/>
+<text x="70" y="352.0" text-anchor="end" fill="#555">0.4</text>
+<line x1="78" y1="256.0" x2="924" y2="256.0" stroke="#e8e8e8"/>
+<text x="70" y="260.0" text-anchor="end" fill="#555">0.6</text>
+<line x1="78" y1="164.0" x2="924" y2="164.0" stroke="#e8e8e8"/>
+<text x="70" y="168.0" text-anchor="end" fill="#555">0.8</text>
+<line x1="78" y1="72.0" x2="924" y2="72.0" stroke="#e8e8e8"/>
+<text x="70" y="76.0" text-anchor="end" fill="#555">1.0</text>
+<line x1="357.5" y1="72" x2="357.5" y2="532" stroke="#f0f0f0"/>
+<text x="357.5" y="550" text-anchor="middle" fill="#555">10M</text>
+<line x1="640.8" y1="72" x2="640.8" y2="532" stroke="#f0f0f0"/>
+<text x="640.8" y="550" text-anchor="middle" fill="#555">100M</text>
+<line x1="924.0" y1="72" x2="924.0" y2="532" stroke="#f0f0f0"/>
+<text x="924.0" y="550" text-anchor="middle" fill="#555">1B</text>
+<line x1="78" y1="532" x2="924" y2="532" stroke="#444"/>
+<line x1="78" y1="72" x2="78" y2="532" stroke="#444"/>
+<text x="501.0" y="580" text-anchor="middle" fill="#333">tokens (input + output) (log scale)</text>
+<text x="22" y="302.0" text-anchor="middle" fill="#333" transform="rotate(-90 22 302.0)">dev-set mean score</text>
+<circle cx="754" cy="16" r="5" fill="#1f77b4"/>
+<text x="764" y="20" fill="#333" font-size="11">Kimi K3.1</text>
+<circle cx="754" cy="33" r="5" fill="#d62728"/>
+<text x="764" y="37" fill="#333" font-size="11">DeepSeek V3.2</text>
+<circle cx="754" cy="50" r="5" fill="#2ca02c"/>
+<text x="764" y="54" fill="#333" font-size="11">Nova 2 Lite</text>
+<circle cx="78.0" cy="532.0" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261215-163318 | +baseline-8 | score 0.000 | 1,030,408</title></circle>
+<circle cx="95.7" cy="532.0" r="5" fill="#d62728" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-deepseek-v3-2-20261217-110923 | +deepseek-v3.2-baseline | score 0.000 | 1,189,690</title></circle>
+<circle cx="97.0" cy="532.0" r="5" fill="#d62728" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-deepseek-v3-2-20261217-103346 | +deepseek-v3.2-baseline | score 0.000 | 1,202,203</title></circle>
+<circle cx="112.0" cy="532.0" r="5" fill="#2ca02c" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-nova-2-lite-20261217-114449 | +nova-2-lite-pilot | score 0.000 | 1,359,038</title></circle>
+<circle cx="168.9" cy="386.1" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261215-174109 | +baseline-8 | score 0.317 | 2,157,925</title></circle>
+<circle cx="175.9" cy="526.9" r="5" fill="#d62728" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-deepseek-v3-2-20261217-101056 | +deepseek-v3.2-baseline | score 0.011 | 2,283,956</title></circle>
+<circle cx="199.5" cy="532.0" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261210-171348 | — | score 0.000 | 2,767,999</title></circle>
+<circle cx="201.6" cy="520.8" r="5" fill="#d62728" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-deepseek-v3-2-20261217-110837 | +deepseek-v3.2-baseline | score 0.024 | 2,814,162</title></circle>
+<circle cx="203.7" cy="418.5" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261215-153243 | +baseline-8 | score 0.247 | 2,863,370</title></circle>
+<circle cx="218.5" cy="489.9" r="5" fill="#d62728" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-deepseek-v3-2-20261217-101056-2 | +deepseek-v3.2-baseline | score 0.091 | 3,228,350</title></circle>
+<circle cx="225.1" cy="532.0" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261215-164202 | +baseline-8 | score 0.000 | 3,408,353</title></circle>
+<circle cx="242.3" cy="380.5" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261216-121855 | +v4-audit-pass | score 0.329 | 3,917,056</title></circle>
+<circle cx="268.6" cy="532.0" r="5" fill="#d62728" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-deepseek-v3-2-20261217-103010 | +deepseek-v3.2-baseline | score 0.000 | 4,852,318</title></circle>
+<circle cx="278.3" cy="400.6" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261216-135331 | +v4-audit-pass | score 0.286 | 5,251,960</title></circle>
+<circle cx="281.0" cy="532.0" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261215-171607 | +baseline-8 | score 0.000 | 5,366,000</title></circle>
+<circle cx="282.1" cy="526.0" r="5" fill="#d62728" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-deepseek-v3-2-20261217-104851 | +deepseek-v3.2-baseline | score 0.013 | 5,414,188</title></circle>
+<circle cx="283.8" cy="532.0" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261215-161428 | +baseline-8 | score 0.000 | 5,489,285</title></circle>
+<circle cx="287.1" cy="72.0" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261216-122143 | +v4-audit-pass | score 1.000 | 5,639,798</title></circle>
+<circle cx="302.1" cy="269.1" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261220-194036-2 | +v16-generalization | score 0.571 | 6,373,088</title></circle>
+<circle cx="312.5" cy="532.0" r="5" fill="#d62728" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-deepseek-v3-2-20261217-104138 | +deepseek-v3.2-baseline | score 0.000 | 6,934,446</title></circle>
+<circle cx="314.0" cy="72.0" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261220-194036 | +v16-generalization | score 1.000 | 7,019,395</title></circle>
+<circle cx="322.1" cy="461.2" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261215-123714 | +baseline-8 | score 0.154 | 7,494,262</title></circle>
+<circle cx="345.7" cy="532.0" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261211-163749 | — | score 0.000 | 9,086,043</title></circle>
+<circle cx="376.4" cy="505.7" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261216-111821 | +v4-audit-pass | score 0.057 | 11,661,988</title></circle>
+<circle cx="379.1" cy="488.9" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261215-235911 | +v3-all-families | score 0.094 | 11,920,804</title></circle>
+<circle cx="395.9" cy="296.4" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261220-234021-2 | +v16-generalization | score 0.512 | 13,657,547</title></circle>
+<circle cx="401.0" cy="413.7" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261216-004813 | +v4-audit-pass | score 0.257 | 14,233,347</title></circle>
+<circle cx="415.6" cy="413.5" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261220-234021 | +v16-generalization | score 0.258 | 16,031,655</title></circle>
+<circle cx="415.9" cy="502.1" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261214-095331 | +v2-early-write | score 0.065 | 16,074,601</title></circle>
+<circle cx="416.2" cy="532.0" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261216-110429 | +v4-audit-pass | score 0.000 | 16,114,301</title></circle>
+<circle cx="419.2" cy="177.4" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261215-163923 | +baseline-8 | score 0.771 | 16,507,499</title></circle>
+<circle cx="419.4" cy="440.7" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261216-014343 | — | score 0.198 | 16,541,669</title></circle>
+<circle cx="447.7" cy="446.6" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261216-162000 | +v7-aws-limits | score 0.186 | 20,815,140</title></circle>
+<circle cx="457.2" cy="443.7" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261217-152422 | +v12-integrity-guard | score 0.192 | 22,488,245</title></circle>
+<circle cx="468.1" cy="443.3" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261215-150421 | +baseline-8 | score 0.193 | 24,574,413</title></circle>
+<circle cx="472.9" cy="429.7" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261211-102748 | — | score 0.222 | 25,546,036</title></circle>
+<circle cx="474.7" cy="457.5" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261217-121443 | +v9-targeted-audit | score 0.162 | 25,931,233</title></circle>
+<circle cx="482.6" cy="429.8" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261217-131706 | +v10-double-audit | score 0.222 | 27,647,682</title></circle>
+<circle cx="483.1" cy="463.4" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261216-182955 | +v8-conformance-audit | score 0.149 | 27,751,091</title></circle>
+<circle cx="486.3" cy="412.3" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261217-141428 | +v11-integrity-pass | score 0.260 | 28,484,703</title></circle>
+<circle cx="506.9" cy="230.2" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261223-122743 | +v21-freeze-solar-les | score 0.656 | 33,676,225</title></circle>
+<circle cx="514.5" cy="409.3" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261216-090630-2 | +v4-audit-pass | score 0.267 | 35,824,037</title></circle>
+<circle cx="517.3" cy="441.5" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261218-144256 | +v18-footprint-normal | score 0.197 | 36,644,219</title></circle>
+<circle cx="523.1" cy="432.0" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261218-093813 | +v14-geometry-pass | score 0.217 | 38,436,107</title></circle>
+<circle cx="526.7" cy="410.1" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261218-115349 | +v16-analysis-pass | score 0.265 | 39,557,481</title></circle>
+<circle cx="528.0" cy="181.0" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261216-090630 | +v4-audit-pass | score 0.763 | 39,982,386</title></circle>
+<circle cx="537.5" cy="424.7" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261217-155646 | +v13-post-integrity-audit | score 0.233 | 43,180,627</title></circle>
+<circle cx="542.9" cy="443.7" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261218-105640 | +v15-constrained-geometry | score 0.192 | 45,115,170</title></circle>
+<circle cx="542.9" cy="438.5" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261218-133657 | +v17-design-pass | score 0.203 | 45,121,653</title></circle>
+<circle cx="547.5" cy="141.5" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261221-085955 | +v19-generalization | score 0.849 | 46,844,571</title></circle>
+<circle cx="592.6" cy="407.1" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261223-145727 | +v21-freeze-roof | score 0.271 | 67,603,468</title></circle>
+<circle cx="618.5" cy="407.1" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261221-222343 | +v23-uplift-governing | score 0.271 | 83,447,178</title></circle>
+<circle cx="626.6" cy="220.5" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261223-132448 | +v21-freeze-dc-lv | score 0.677 | 89,102,265</title></circle>
+<circle cx="627.2" cy="380.9" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261222-085852 | +v24-narrow-repair | score 0.329 | 89,539,326</title></circle>
+<circle cx="633.1" cy="387.4" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261221-165901 | +v22-chord-uplift | score 0.314 | 93,978,744</title></circle>
+<circle cx="642.5" cy="369.6" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261216-162000-2 | +v7-aws-limits | score 0.353 | 101,427,033</title></circle>
+<circle cx="651.0" cy="374.3" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261221-143928 | +v21-definition-check | score 0.343 | 108,704,241</title></circle>
+<circle cx="651.4" cy="338.6" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261222-112943 | +v21-foundation-baseline | score 0.420 | 109,062,182</title></circle>
+<circle cx="654.1" cy="423.6" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261218-164632-2 | +v16-generalization | score 0.236 | 111,489,608</title></circle>
+<circle cx="685.4" cy="409.2" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261223-094355 | +v21-freeze-wind-heat | score 0.267 | 143,791,293</title></circle>
+<circle cx="710.0" cy="377.6" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261221-085953 | +v19-generalization | score 0.336 | 175,652,604</title></circle>
+<circle cx="785.9" cy="379.6" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261222-125919 | +v25-exhaustive-opt | score 0.331 | 325,444,258</title></circle>
+<circle cx="823.4" cy="377.6" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261218-164632 | +v16-generalization | score 0.336 | 441,431,585</title></circle>
+<circle cx="924.0" cy="292.8" r="5" fill="#1f77b4" opacity="0.72" stroke="white" stroke-width="0.8"><title>alexandria-kimi-k3-1-20261223-155820 | +v19-generalization-6 | score 0.520 | 1,000,211,781</title></circle>
+<line x1="287.1" y1="72.0" x2="297.1" y2="90.0" stroke="#999" stroke-width="0.8"/>
+<rect x="295.1" y="74.0" width="247.2" height="18.0" fill="white" opacity="0.88" stroke="#ddd" rx="3"/>
+<text x="299.1" y="88.0" font-size="11" fill="#222">+v4-audit-pass (best Kimi K3.1: 1.000)</text>
+<line x1="218.5" y1="489.9" x2="228.5" y2="475.9" stroke="#999" stroke-width="0.8"/>
+<rect x="226.5" y="459.9" width="254.0" height="18.0" fill="white" opacity="0.88" stroke="#ddd" rx="3"/>
+<text x="230.5" y="473.9" font-size="11" fill="#222">+deepseek-v3.2-baseline (best DeepSeek V3.2: 0.091)</text>
+<line x1="112.0" y1="532.0" x2="122.0" y2="518.0" stroke="#999" stroke-width="0.8"/>
+<rect x="120.0" y="502.0" width="254.0" height="18.0" fill="white" opacity="0.88" stroke="#ddd" rx="3"/>
+<text x="124.0" y="516.0" font-size="11" fill="#222">+nova-2-lite-pilot (best Nova 2 Lite: 0.000)</text>
+<line x1="168.9" y1="386.1" x2="178.9" y2="372.1" stroke="#999" stroke-width="0.8"/>
+<rect x="176.9" y="356.1" width="208.8" height="18.0" fill="white" opacity="0.88" stroke="#ddd" rx="3"/>
+<text x="180.9" y="370.1" font-size="11" fill="#222">+baseline-8 (cheapest >0: 0.317)</text>
+<line x1="924.0" y1="292.8" x2="670.0" y2="278.8" stroke="#999" stroke-width="0.8"/>
+<rect x="668.0" y="262.8" width="254.0" height="18.0" fill="white" opacity="0.88" stroke="#ddd" rx="3"/>
+<text x="672.0" y="276.8" font-size="11" fill="#222">+v19-generalization-6 (largest budget: 0.520)</text>
 </svg>

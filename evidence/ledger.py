@@ -474,40 +474,140 @@ def efficiency() -> str:
 
 
 def scatter(rows: List[Dict[str, str]], value, xlabel: str, axis: str) -> str:
-  """A small SVG scatter, enough to read the shape of the curve."""
-  w, h, pad = 720, 420, 60
-  xs = [value(r) for r in rows]
-  if len(set(xs)) < 2:
+  """Clean SVG scatter: log budget axis, model colours, collision-free callouts."""
+  models = {
+      "openai-compatible/kimi-k3.1": ("Kimi K3.1", "#1f77b4"),
+      "openai-compatible/deepseek-v3.2": ("DeepSeek V3.2", "#d62728"),
+      "openai-compatible/nova-2-lite": ("Nova 2 Lite", "#2ca02c"),
+  }
+  rows = [r for r in rows if r["model_api"] in models and value(r) > 0]
+  if len(rows) < 2 or len({value(r) for r in rows}) < 2:
     return ""
-  xmax = max(xs) or 1.0
-  def px(x: float) -> float: return pad + (w - 2 * pad) * (x / xmax)
-  def py(y: float) -> float: return h - pad - (h - 2 * pad) * max(0.0, min(1.0, y))
-  models = sorted({r["model_api"] for r in rows})
-  palette = ["#1f77b4", "#d62728", "#2ca02c", "#9467bd", "#ff7f0e", "#8c564b"]
+  w, h = 960, 600
+  left, right, top, bottom = 78, 36, 72, 68
+  pw, ph = w - left - right, h - top - bottom
+  xs = [value(r) for r in rows]
+  logx = axis == "tokens"
+  if logx:
+    import math
+    lo, hi = min(xs), max(xs)
+    lo, hi = math.log10(lo), math.log10(hi)
+    if lo == hi:
+      lo, hi = lo - 0.5, hi + 0.5
+    def px(x): return left + (math.log10(x) - lo) / (hi - lo) * pw
+    xticks = []
+    for e in range(int(math.ceil(lo)), int(math.floor(hi)) + 1):
+      xticks.append((10 ** e, e))
+  else:
+    lo, hi = min(xs), max(xs)
+    if lo == hi:
+      hi = lo + 1
+    def px(x): return left + (x - lo) / (hi - lo) * pw
+    xticks = [(lo + (hi - lo) * k / 5, None) for k in range(6)]
+  def py(y): return top + ph - max(0.0, min(1.0, y)) * ph
   parts = [
       f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
       f'viewBox="0 0 {w} {h}" font-family="sans-serif" font-size="12">',
       f'<rect width="{w}" height="{h}" fill="white"/>',
-      f'<line x1="{pad}" y1="{h-pad}" x2="{w-pad}" y2="{h-pad}" stroke="#444"/>',
-      f'<line x1="{pad}" y1="{pad}" x2="{pad}" y2="{h-pad}" stroke="#444"/>',
+      f'<text x="{left}" y="28" font-size="17" font-weight="bold" fill="#111">'
+      'Score vs compute budget (logged dev runs)</text>',
+      f'<text x="{left}" y="47" font-size="11" fill="#555">'
+      'Colours = model; dots hoverable with run id; selected runs annotated</text>',
   ]
-  for tick in (0.0, 0.25, 0.5, 0.75, 1.0):
+  # horizontal grid + y ticks
+  for tick in (0.0, 0.2, 0.4, 0.6, 0.8, 1.0):
     y = py(tick)
-    parts.append(f'<line x1="{pad}" y1="{y:.1f}" x2="{w-pad}" y2="{y:.1f}" stroke="#eee"/>')
-    parts.append(f'<text x="{pad-8}" y="{y+4:.1f}" text-anchor="end" fill="#666">{tick:.2f}</text>')
+    parts.append(f'<line x1="{left}" y1="{y:.1f}" x2="{w-right}" y2="{y:.1f}" stroke="#e8e8e8"/>')
+    parts.append(f'<text x="{left-8}" y="{y+4:.1f}" text-anchor="end" fill="#555">{tick:.1f}</text>')
+  # vertical grid + x ticks
+  for xv, exp in xticks:
+    x = px(xv)
+    parts.append(f'<line x1="{x:.1f}" y1="{top}" x2="{x:.1f}" y2="{h-bottom}" stroke="#f0f0f0"/>')
+    if logx:
+      names = {4: "10k", 5: "100k", 6: "1M", 7: "10M", 8: "100M", 9: "1B", 10: "10B"}
+      lab = names.get(exp, f"1e{exp}")
+    else:
+      lab = f"${xv:,.0f}"
+    parts.append(f'<text x="{x:.1f}" y="{h-bottom+18}" text-anchor="middle" fill="#555">{lab}</text>')
+  # axes
+  parts += [
+      f'<line x1="{left}" y1="{h-bottom}" x2="{w-right}" y2="{h-bottom}" stroke="#444"/>',
+      f'<line x1="{left}" y1="{top}" x2="{left}" y2="{h-bottom}" stroke="#444"/>',
+      f'<text x="{left+pw/2:.1f}" y="{h-20}" text-anchor="middle" fill="#333">'
+      f'{xlabel}{" (log scale)" if logx else ""}</text>',
+      f'<text x="22" y="{top+ph/2:.1f}" text-anchor="middle" fill="#333" '
+      f'transform="rotate(-90 22 {top+ph/2:.1f})">dev-set mean score</text>',
+  ]
+  # model legend (top right inside plot)
+  lx = w - right - 170
+  for i, (mid, (name, colour)) in enumerate(models.items()):
+    yy = 20 + i * 17
+    parts.append(f'<circle cx="{lx}" cy="{yy-4}" r="5" fill="{colour}"/>')
+    parts.append(f'<text x="{lx+10}" y="{yy}" fill="#333" font-size="11">{name}</text>')
+  # points with hover title
   for r in rows:
     x, y = px(value(r)), py(num(r["mean_score"]) or 0.0)
-    colour = palette[models.index(r["model_api"]) % len(palette)]
-    parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="{colour}" opacity="0.85"/>')
-    parts.append(f'<text x="{x+7:.1f}" y="{y-6:.1f}" fill="#333">{r["tag"] or r["run_id"]}</text>')
-  parts += [
-      f'<text x="{(w)/2}" y="{h-18}" text-anchor="middle" fill="#333">{xlabel}</text>',
-      f'<text x="18" y="{h/2}" text-anchor="middle" fill="#333" '
-      f'transform="rotate(-90 18 {h/2})">dev-set mean score</text>',
-      "</svg>",
-  ]
+    _, colour = models[r["model_api"]]
+    xv = f"{int(value(r)):,}" if logx else f"${value(r):.2f}"
+    parts.append(
+        f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5" fill="{colour}" opacity="0.72" stroke="white" stroke-width="0.8">'
+        f'<title>{r["run_id"]} | {(r["tag"] or "—")} | score {fmt(r["mean_score"])} | {xv}</title></circle>'
+    )
+  # choose key points to annotate (dedupe by run id)
+  def best_of(rs):
+    return max(rs, key=lambda r: (num(r["mean_score"]) or 0, -value(r))) if rs else None
+  picks = []
+  for mid in models:
+    b = best_of([r for r in rows if r["model_api"] == mid])
+    if b:
+      picks.append((b, f"best {models[mid][0]}: {fmt(b['mean_score'])}"))
+  best_overall = best_of(rows)
+  if best_overall:
+    picks.append((best_overall, f"best overall: {fmt(best_overall['mean_score'])}"))
+  scored = [r for r in rows if (num(r["mean_score"]) or 0) > 0]
+  if scored:
+    cheap = min(scored, key=value)
+    picks.append((cheap, f"cheapest >0: {fmt(cheap['mean_score'])}"))
+  big = max(rows, key=value)
+  picks.append((big, f"largest budget: {fmt(big['mean_score'])}"))
+  # dedupe, keep order
+  seen = set(); callouts = []
+  for r, text in picks:
+    if r["run_id"] in seen:
+      continue
+    seen.add(r["run_id"])
+    tag = (r["tag"] or r["run_id"].replace("alexandria-", "").replace("kimi-k3-1-", ""))
+    callouts.append((r, f"{tag} ({text})"))
+  placed = []
+  # reserved legend box
+  placed.append((lx - 8, 8, lx + 170, 70))
+  for r, label in callouts[:8]:
+    x, y = px(value(r)), py(num(r["mean_score"]) or 0.0)
+    tw, th = max(120, min(250, len(label) * 6.4)), 18
+    candidates = [
+        (x + 10, y - 28),
+        (x + 10, y + 14),
+        (x - tw - 10, y - 28),
+        (x - tw - 10, y + 14),
+    ]
+    chosen = None
+    for bx, by in candidates:
+      bx = max(left + 4, min(w - right - tw - 4, bx))
+      by = max(top + 4, min(h - bottom - th - 4, by))
+      box = (bx - 2, by - 2, bx + tw + 2, by + th + 2)
+      if any(not (box[2] < p[0] or box[0] > p[2] or box[3] < p[1] or box[1] > p[3]) for p in placed):
+        continue
+      chosen = (bx, by, box)
+      break
+    if not chosen:
+      continue
+    bx, by, box = chosen
+    placed.append(box)
+    parts.append(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{bx:.1f}" y2="{by+th-4:.1f}" stroke="#999" stroke-width="0.8"/>')
+    parts.append(f'<rect x="{bx-2:.1f}" y="{by-2:.1f}" width="{tw+4:.1f}" height="{th:.1f}" fill="white" opacity="0.88" stroke="#ddd" rx="3"/>')
+    parts.append(f'<text x="{bx+2:.1f}" y="{by+12:.1f}" font-size="11" fill="#222">{label}</text>')
+  parts.append('</svg>')
   return "\n".join(parts)
-
 
 def failures() -> str:
   """Failure breakdown: the rubric's 'insight & failure analysis' row."""
