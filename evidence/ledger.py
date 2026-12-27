@@ -477,8 +477,6 @@ def scatter(rows: List[Dict[str, str]], value, xlabel: str, axis: str) -> str:
   """Clean SVG scatter: log budget axis, model colours, collision-free callouts."""
   models = {
       "openai-compatible/kimi-k3.1": ("Kimi K3.1", "#1f77b4"),
-      "openai-compatible/deepseek-v3.2": ("DeepSeek V3.2", "#d62728"),
-      "openai-compatible/nova-2-lite": ("Nova 2 Lite", "#2ca02c"),
   }
   rows = [r for r in rows if r["model_api"] in models and value(r) > 0]
   if len(rows) < 2 or len({value(r) for r in rows}) < 2:
