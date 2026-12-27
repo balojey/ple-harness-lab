@@ -1,6 +1,6 @@
 # alexandria — verification-first agent harness: .370→.538 on 8 Kimi tasks, .656 on 14 Neon tasks
 
-**Commit**: `20f33426a01e5cb13d1e3ecfef4cc073cd03f702` · **Model**: `google-cloud/gemini-4-neon` · **Dev mean**: `0.656140` over the **14** Neon dev tasks completed (remaining 15 tasks were not run within budget and are excluded, not scored as zero)
+**Commit**: `20f33426a01e5cb13d1e3ecfef4cc073cd03f702` · **Entry**: `balojey/alexandria-ple` (public) · **Model**: `google-cloud/gemini-4-neon` · **Dev mean**: `0.656140` over the **14** Neon dev tasks completed (remaining 15 tasks were not run within budget and are excluded, not scored as zero)
 
 ---
 
