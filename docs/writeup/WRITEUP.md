@@ -18,7 +18,7 @@ This division is the intervention, not the model list. The fresh audit session a
 
 ## 2. Insight and failure analysis
 
-Across all logged dev runs (including early pilot screens), 49 failures were diagnosed with the frozen taxonomy (`evidence/data/labels.csv`); the model-mix comparison in §4 focuses on Kimi and Neon. **46 process failures** dominate: `scope_miss` (29) and `premature_done` (17); only 2 are `arithmetic_error` and 1 `tool_misuse` (Figure 3). This is not primarily a numerical-reasoning problem: agents stop early, skip part of the ask, or submit a package that was never tested against the named governing source.
+Across all logged dev runs (including early pilot screens), 49 failures were diagnosed with the frozen taxonomy (`evidence/data/labels.csv`); the model-mix comparison in §4 focuses on Kimi and Neon. **47 process failures** dominate: `scope_miss` (29), `premature_done` (17), and `tool_misuse` (1); only 2 are `arithmetic_error` (Figure 3). This is not primarily a numerical-reasoning problem: agents stop early, skip part of the ask, or submit a package that was never tested against the named governing source.
 
 ![Figure 3 — dev-set failure breakdown by department and label](https://raw.githubusercontent.com/balojey/ple-harness-lab/master/docs/writeup/figures/failures.svg)
 
